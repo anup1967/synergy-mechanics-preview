@@ -218,10 +218,19 @@ function rows() {
   const revealWords = (text) => `<span class="sr-only">${esc(text)}</span><span class="word-run" aria-hidden="true">${text.split(/\s+/).map((word, i) => `<span class="reveal-word" style="--word-index:${i}">${esc(word)}</span>`).join(' ')}</span>`;
   return `<ul class="solution-grid">${products
     .map((p) => `<li><a class="solution-card" href="/solutions/${p.slug}/">
+      <span class="solution-card-stage" aria-hidden="true"><span class="solution-card-stage-glow"></span><img class="solution-product-object" src="${productImage(p.slug)}" alt="" loading="lazy" decoding="async"><span class="solution-card-note">Illustrative concept image</span></span>
       <span class="solution-card-copy"><span class="solution-card-kicker">Fluid handling solution</span><h3>${revealWords(p.title)}</h3><span class="solution-card-description">${revealWords(p.lead)}</span><span class="solution-card-link">Explore solution <span aria-hidden="true">↗</span></span></span>
-      <span class="solution-card-stage" aria-hidden="true"><span class="solution-card-stage-glow"></span><img class="solution-product-object" src="${productImage(p.slug)}" alt="" loading="lazy" decoding="async"><span class="solution-card-note">Illustrative cutout</span></span>
     </a></li>`)
     .join('')}</ul>`;
+}
+
+function applicationRibbon(p) {
+  const applications = (p.applications || []).filter((item) => !isPending(item)).slice(0, 4);
+  if (!applications.length) return '';
+  return `<section class="product-applications" aria-labelledby="applications-heading">
+    <div class="product-applications-heading"><span>At a glance</span><h2 id="applications-heading">Listed applications</h2></div>
+    <ol>${applications.map((item, index) => `<li><span class="application-index">0${index + 1}</span><span>${esc(textOf(item))}</span></li>`).join('')}</ol>
+  </section>`;
 }
 
 /* ---------- pages ---------- */
@@ -263,7 +272,7 @@ add('/', layout({
 
 <section class="section">
   <div class="wrap">
-    <div class="rail">
+    <div class="rail solutions-rail">
       <h2>Solutions</h2>
       <div class="rail-body">${rows()}</div>
     </div>
@@ -313,7 +322,7 @@ add('/solutions/', layout({
     <p class="lead">${esc(sol.lead)}</p>
   </div>
 </section>
-<section class="wrap" style="padding-bottom:var(--section)">
+<section class="wrap solutions-overview" style="padding-bottom:var(--section)">
   ${rows()}
   <p style="margin-top:2rem">${esc(sol.note)} <a href="/contact/">Contact us</a>.</p>
 </section>
@@ -357,6 +366,7 @@ for (const p of products) {
       </div>
       ${productPhoto(p.slug)}
     </div>
+    ${applicationRibbon(p)}
   </div>
 </section>
 <div class="wrap spec">
