@@ -1,0 +1,215 @@
+/* Synergy Mechanics site script. No dependencies. The site works without it:
+   the menu is a plain list and the form posts to the same endpoint. */
+(function () {
+  'use strict';
+  var root = document.documentElement;
+
+  /* Mobile menu */
+  var toggle = document.querySelector('[data-nav-toggle]');
+  var nav = document.getElementById('site-nav');
+  if (toggle && nav) {
+    var small = window.matchMedia('(max-width: 760px)');
+    var sync = function () {
+      if (small.matches) {
+        nav.hidden = toggle.getAttribute('aria-expanded') !== 'true';
+      } else {
+        nav.hidden = false;
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    };
+    toggle.addEventListener('click', function () {
+      var open = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', open ? 'false' : 'true');
+      sync();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        toggle.setAttribute('aria-expanded', 'false');
+        sync();
+        toggle.focus();
+      }
+    });
+    small.addEventListener('change', sync);
+    sync();
+  }
+
+  /* Pause or resume all animation on the page */
+  var buttons = document.querySelectorAll('[data-motion-toggle]');
+  var paused = false;
+  try { paused = sessionStorage.getItem('sm-motion') === 'paused'; } catch (e) {}
+  function applyMotion() {
+    if (paused) root.setAttribute('data-motion', 'paused'); else root.removeAttribute('data-motion');
+    buttons.forEach(function (b) {
+      b.textContent = paused ? 'Play animation' : 'Pause animation';
+      b.setAttribute('aria-pressed', paused ? 'true' : 'false');
+    });
+  }
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      paused = !paused;
+      try { sessionStorage.setItem('sm-motion', paused ? 'paused' : 'playing'); } catch (e) {}
+      applyMotion();
+    });
+  });
+  applyMotion();
+
+  /* Product reveal: the isolated object opens the split card and follows pointer tilt. */
+  var productCards = document.querySelectorAll('.solution-card');
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (!reduceMotion.matches) {
+    productCards.forEach(function (card) {
+      var object = card.querySelector('.solution-product-object');
+      var stage = card.querySelector('.solution-card-stage');
+      if (!object || !stage) return;
+
+      object.addEventListener('pointerenter', function (e) {
+        if (e.pointerType !== 'touch') card.classList.add('is-open');
+      });
+      card.addEventListener('pointermove', function (e) {
+        if (!card.classList.contains('is-open') || e.pointerType === 'touch') return;
+        var rect = stage.getBoundingClientRect();
+        var x = ((e.clientX - rect.left) / rect.width - .5) * 2;
+        var y = ((e.clientY - rect.top) / rect.height - .5) * 2;
+        card.style.setProperty('--tilt-y', (Math.max(-1, Math.min(1, x)) * 4).toFixed(1) + 'deg');
+        card.style.setProperty('--tilt-x', (Math.max(-1, Math.min(1, y)) * -3).toFixed(1) + 'deg');
+      });
+      card.addEventListener('pointerleave', function () {
+        card.classList.remove('is-open');
+        card.style.removeProperty('--tilt-x');
+        card.style.removeProperty('--tilt-y');
+      });
+      card.addEventListener('focusin', function () { card.classList.add('is-open'); });
+      card.addEventListener('focusout', function (e) {
+        if (!card.contains(e.relatedTarget)) card.classList.remove('is-open');
+      });
+    });
+  }
+
+  /* Gentle cursor tilt for illustrative product cutouts (never implies hidden product details). */
+  if (!reduceMotion.matches && window.matchMedia('(hover: hover)').matches) {
+    document.querySelectorAll('[data-tilt-view]').forEach(function (stage) {
+      var image = stage.querySelector('img');
+      if (!image) return;
+      stage.addEventListener('pointermove', function (event) {
+        var rect = stage.getBoundingClientRect();
+        var x = (event.clientX - rect.left) / rect.width - .5;
+        var y = (event.clientY - rect.top) / rect.height - .5;
+        image.style.setProperty('--tilt-x', (-y * 5).toFixed(2) + 'deg');
+        image.style.setProperty('--tilt-y', (x * 7).toFixed(2) + 'deg');
+      });
+      stage.addEventListener('pointerleave', function () {
+        image.style.removeProperty('--tilt-x');
+        image.style.removeProperty('--tilt-y');
+      });
+    });
+  }
+
+  /* Contact form */
+  var form = document.getElementById('inquiry-form');
+  if (!form) return;
+  var started = Date.now();
+  var statusOk = document.getElementById('form-ok');
+  var statusErr = document.getElementById('form-error');
+  var submitBtn = form.querySelector('[type="submit"]');
+  var fallback = form.getAttribute('data-fallback') || '';
+
+  var wanted = new URLSearchParams(window.location.search).get('product');
+  var select = form.elements['interest'];
+  if (wanted && select) {
+    for (var i = 0; i < select.options.length; i++) {
+      if (select.options[i].value === wanted) { select.value = wanted; break; }
+    }
+  }
+
+  function setError(field, message) {
+    var id = field.id + '-error';
+    var box = document.getElementById(id);
+    if (message) {
+      field.setAttribute('aria-invalid', 'true');
+      field.setAttribute('aria-describedby', id);
+      box.textContent = message;
+      box.hidden = false;
+    } else {
+      field.removeAttribute('aria-invalid');
+      field.removeAttribute('aria-describedby');
+      box.textContent = '';
+      box.hidden = true;
+    }
+  }
+
+  function validate() {
+    var first = null;
+    var rules = [
+      ['name', function (v) { return v.trim() ? '' : 'Enter your name.'; }],
+      ['email', function (v) {
+        if (!v.trim()) return 'Enter your email address.';
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? '' : 'Enter an email address like name@company.com.';
+      }],
+      ['message', function (v) { return v.trim().length >= 10 ? '' : 'Tell us a little about what you need (at least a sentence).'; }]
+    ];
+    rules.forEach(function (r) {
+      var f = form.elements[r[0]];
+      var msg = r[1](f.value);
+      setError(f, msg);
+      if (msg && !first) first = f;
+    });
+    return first;
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    statusErr.hidden = true;
+    var bad = validate();
+    if (bad) { bad.focus(); return; }
+
+    var data = {
+      name: form.elements['name'].value.trim(),
+      company: form.elements['company'].value.trim(),
+      email: form.elements['email'].value.trim(),
+      phone: form.elements['phone'].value.trim(),
+      interest: form.elements['interest'].value,
+      message: form.elements['message'].value.trim(),
+      hp: form.elements['hp_field'].value,
+      elapsed: Date.now() - started
+    };
+    var ts = form.querySelector('[name="cf-turnstile-response"]');
+    if (ts) data.turnstile = ts.value;
+
+    submitBtn.disabled = true;
+    var label = submitBtn.textContent;
+    submitBtn.textContent = 'Sending';
+
+    var ctl = new AbortController();
+    var timer = setTimeout(function () { ctl.abort(); }, 20000);
+
+    fetch(form.getAttribute('action'), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(data),
+      signal: ctl.signal
+    })
+      .then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (body) { return { res: res, body: body }; });
+      })
+      .then(function (r) {
+        if (r.res.ok && r.body && r.body.ok === true) {
+          form.hidden = true;
+          statusOk.hidden = false;
+          statusOk.focus();
+        } else {
+          throw new Error((r.body && r.body.error) || 'failed');
+        }
+      })
+      .catch(function (err) {
+        var msg = err && err.message && err.message !== 'failed' && err.name !== 'AbortError' && err.name !== 'TypeError' ? err.message + ' ' : '';
+        statusErr.querySelector('p').textContent = msg + 'Your inquiry was not sent. Please try again, or contact us directly: ' + fallback;
+        statusErr.hidden = false;
+        statusErr.focus();
+      })
+      .then(function () {
+        clearTimeout(timer);
+        submitBtn.disabled = false;
+        submitBtn.textContent = label;
+      });
+  });
+})();

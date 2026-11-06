@@ -1,0 +1,27 @@
+{
+  "slug": "mixing",
+  "title": "Mixing solutions",
+  "short": "Mixing",
+  "art": "mixing",
+  "metaDescription": "Single-use and reusable mixing solutions for BioPharma: the Mixed4Sure small-volume single-use mixing platform from SaniSure, and SS316L mixing systems.",
+  "lead": "Single-use and reusable mixing for BioPharma processes.",
+  "what": [
+    "Mixed4Sure™ is a small-volume single-use mixing platform from SaniSure, a next-generation single-use mixing solution.",
+    "For reusable mixing, Synergy Mechanics also offers stainless steel mixing systems with magnetically coupled tank-bottom mixers."
+  ],
+  "applications": ["Small-volume single-use mixing", "Reusable stainless steel mixing"],
+  "materials": ["Single-use mixing platform from SaniSure", "SS316L stainless steel for reusable systems"],
+  "options": ["Single-use or reusable", "Magnetic agitation"],
+  "documentation": [
+    { "text": "Ask us which documentation is available for the mixing system you are considering.", "always": true },
+    {
+      "text": "Mixed4Sure: closed system with no cleaning required, set up in under two minutes, 50 mL to 20 L mix volumes, low-shear magnetic agitation",
+      "pending": "Specifications from the live site. Confirm each against SaniSure's current product literature, and confirm the Mixed4Sure name may be used on this site."
+    },
+    {
+      "text": "Synergy Mechanics manufactures SS316L mixing systems",
+      "pending": "Confirm this is a current in-house manufacturing capability, and give tank sizes and finish options if they are to be stated."
+    }
+  ],
+  "inquire": ["Batch volume range", "Fluid, viscosity and any shear sensitivity", "Single-use or reusable preference", "Process conditions", "Documentation your quality team needs"]
+}

@@ -1,0 +1,549 @@
+#!/usr/bin/env node
+// Static site build. No dependencies. Node 18+.
+//   node build.mjs             production build  -> dist/
+//   node build.mjs --preview   preview build     -> dist-preview/  (shows items pending company confirmation)
+import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, readdirSync, existsSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { pumpArt, icons } from './src/art.mjs';
+
+const ROOT = dirname(fileURLToPath(import.meta.url));
+const PREVIEW = process.argv.includes('--preview');
+const OUT = join(ROOT, PREVIEW ? 'dist-preview' : 'dist');
+const read = (p) => JSON.parse(readFileSync(join(ROOT, p), 'utf8'));
+
+const site = read('content/site.json');
+const home = read('content/home.json');
+const pages = read('content/pages.json');
+const products = readdirSync(join(ROOT, 'content/products'))
+  .filter((f) => f.endsWith('.json'))
+  .sort()
+  .map((f) => read(`content/products/${f}`));
+
+const year = new Date().getFullYear();
+const today = new Date().toISOString().slice(0, 10);
+
+/* ---------- helpers ---------- */
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const paras = (arr) => arr.map((p) => `<p>${esc(p)}</p>`).join('\n');
+const isPending = (i) => typeof i === 'object' && i && i.pending;
+const textOf = (i) => (typeof i === 'string' ? i : i.text);
+
+/** Render list items. Pending claims are left out of the production build and marked in the preview build. */
+function items(list, cls = '') {
+  const out = [];
+  for (const i of list || []) {
+    if (isPending(i)) {
+      if (PREVIEW) out.push(`<li class="pending">${esc(textOf(i))}<span class="pending-note">Pending confirmation: ${esc(i.pending)}</span></li>`);
+    } else {
+      out.push(`<li>${esc(textOf(i))}</li>`);
+    }
+  }
+  return out.length ? `<ul class="plain-list ${cls}">${out.join('')}</ul>` : '';
+}
+
+/** Preview only: a block listing pending items that are not inside a list. */
+function pendingBlock(list) {
+  if (!PREVIEW) return '';
+  const ps = (list || []).filter(isPending);
+  if (!ps.length) return '';
+  return `<section class="wrap section"><h2>Awaiting confirmation (not published)</h2><ul class="plain-list one">${ps
+    .map((i) => `<li class="pending">${esc(textOf(i))}<span class="pending-note">Pending confirmation: ${esc(i.pending)}</span></li>`)
+    .join('')}</ul></section>`;
+}
+
+const pendingIn = (sections) => sections.flatMap((s) => (s.items || []).filter(isPending));
+
+const url = (path) => `${site.domain}${path}`;
+const phonesText = site.contact.phones.map((p) => p.label).join(' or ');
+const fallbackText = `email ${site.contact.email} or call ${phonesText}.`;
+
+/* ---------- layout ---------- */
+function layout({ path, title, description, body, noindex = false, ogTitle, extraHead = '', current = '' }) {
+  const fullTitle = path === '/' ? `${site.name} | ${site.tagline}` : `${title} | ${site.name}`;
+  const robots = PREVIEW || noindex ? '<meta name="robots" content="noindex,nofollow">' : '';
+  const nav = site.nav
+    .map((n) => `<li><a href="${n.href}"${current === n.href ? ' aria-current="page"' : ''}>${esc(n.label)}</a></li>`)
+    .join('');
+  const solLinks = products.map((p) => `<li><a href="/solutions/${p.slug}/">${esc(p.title)}</a></li>`).join('');
+  const turnstile = site.turnstileSiteKey && path === '/contact/' ? '<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>' : '';
+
+  return `<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(fullTitle)}</title>
+<meta name="description" content="${esc(description)}">
+${robots}
+<link rel="canonical" href="${url(path)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="${esc(site.name)}">
+<meta property="og:title" content="${esc(ogTitle || fullTitle)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:url" content="${url(path)}">
+<meta property="og:image" content="${url('/og.png')}">
+<meta property="og:image:alt" content="Synergy Mechanics: fluid handling for BioPharma">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f3a3c">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/InterDisplay-ExtraBold.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/fonts/Lora-Variable.woff" as="font" type="font/woff" crossorigin>
+<script src="/js/flag.js"></script>
+<link rel="stylesheet" href="/css/main.css">
+${extraHead}
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+${PREVIEW ? '<div class="preview-bar">Preview build. Dashed items are waiting for company confirmation and are not in the public site.</div>' : ''}
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="/" aria-label="Synergy Mechanics home"><img src="/synergy-logo.png" alt="Synergy Mechanics"></a>
+    <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <ul class="nav-list">${nav}</ul>
+      <a class="btn btn-small" href="/contact/"${current === '/contact/' ? ' aria-current="page"' : ''}>${esc(site.ctaLabel)}</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+${body}
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-brand">${esc(site.name)}</p>
+        <p>${esc(site.tagline)}. India partner for SaniSure USA.</p>
+      </div>
+      <div>
+        <h2>Solutions</h2>
+        <ul>${solLinks}</ul>
+      </div>
+      <div>
+        <h2>Company</h2>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/quality-support/">Quality and support</a></li>
+          <li><a href="/inclusion/">Inclusion and community</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Get in touch</h2>
+        <address>
+          ${site.contact.head.lines.map(esc).join('<br>')}
+        </address>
+        <ul style="margin-top:.75rem">
+          ${site.contact.phones.map((p) => `<li><a href="tel:${p.tel}">${esc(p.label)}</a></li>`).join('')}
+          <li><a href="mailto:${site.contact.email}">${esc(site.contact.email)}</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>&copy; ${year} ${esc(site.name)}. All rights reserved.</span>
+      <ul>
+        <li><a href="/privacy/">Privacy policy</a></li>
+        <li><a href="/terms/">Terms of service</a></li>
+        <li class="motion-control"><button class="linklike" type="button" data-motion-toggle aria-pressed="false">Pause animation</button></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+${turnstile}
+<script src="/js/main.js" defer></script>
+</body>
+</html>
+`;
+}
+
+const cta = (c, href = '/contact/') => `
+<section class="cta section">
+  <div class="wrap">
+    <h2>${esc(c.heading)}</h2>
+    <p>${esc(c.text)}</p>
+    <div class="actions"><a class="btn" href="${href}">${esc(c.button)}</a></div>
+  </div>
+</section>`;
+
+const figure = (svg, caption) => `
+<figure class="panel">
+  ${svg}
+  <figcaption>${esc(caption)} <span class="motion-control"><button class="linklike" type="button" data-motion-toggle aria-pressed="false">Pause animation</button></span></figcaption>
+</figure>`;
+
+const completeProductImages = {
+  'pharma-grade-tubing': '/images/products/pharma-grade-tubing-complete.png',
+  'synsil-silicone-tubing': '/images/products/synsil-silicone-tubing-complete.png',
+  'mixing': '/images/products/mixing-complete.png',
+  'pumps-pump-tubing': '/images/products/pumps-pump-tubing-complete.png',
+  'hose-assemblies': '/images/products/hose-assemblies-complete.png'
+};
+const productImage = (slug) => completeProductImages[slug] || `/images/products/${slug}-cutout.webp`;
+
+const productPhoto = (slug, caption = 'Illustrative concept image, not a photograph of an actual Synergy Mechanics product.') => `
+<figure class="product-photo">
+  <div class="product-photo-stage" data-tilt-view><img src="${esc(productImage(slug))}" alt="" loading="eager" decoding="async"></div>
+  <figcaption>${esc(caption)}</figcaption>
+</figure>`;
+
+/* ---------- fluid path (order: prepare, move, carry, join, connect) ---------- */
+const pathOrder = ['mixing', 'pumps-pump-tubing', 'pharma-grade-tubing', 'synsil-silicone-tubing', 'gaskets-fittings', 'hose-assemblies'];
+const bySlug = Object.fromEntries(products.map((p) => [p.slug, p]));
+const iconFor = (p) => icons[p.art] || '';
+
+function pathDiagram() {
+  const nodes = pathOrder
+    .map((slug) => bySlug[slug])
+    .map((p) => `<li><a href="/solutions/${p.slug}/"><span class="node">${iconFor(p)}</span><span class="label">${esc(p.short)}</span></a></li>`)
+    .join('');
+  return `<ol class="path" aria-label="Solution families, shown in the order they appear along a typical fluid path">
+    <svg class="path-ribbon path-ribbon-wide" viewBox="0 0 1200 92" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <defs><linearGradient id="ribbon-surface" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9fff5"/><stop offset=".18" stop-color="#258d9a"/><stop offset=".5" stop-color="#123f54"/><stop offset=".78" stop-color="#071923"/><stop offset="1" stop-color="#4be8df"/></linearGradient><linearGradient id="ribbon-glint"><stop stop-color="#255cff"/><stop offset=".45" stop-color="#e5ffff"/><stop offset="1" stop-color="#28ead7"/></linearGradient></defs>
+      <path class="ribbon-shadow" d="M25 39 C80 39 95 18 155 18 S230 50 265 39 S340 20 395 29 S470 51 505 39 S580 18 635 29 S710 51 745 39 S820 18 875 29 S950 51 985 39 S1060 18 1175 39"/>
+      <path class="ribbon-body" d="M25 35 C80 35 95 14 155 14 S230 46 265 35 S340 16 395 25 S470 47 505 35 S580 14 635 25 S710 47 745 35 S820 14 875 25 S950 47 985 35 S1060 14 1175 35"/>
+      <path class="ribbon-edge" d="M25 31 C80 31 95 10 155 10 S230 42 265 31 S340 12 395 21 S470 43 505 31 S580 10 635 21 S710 43 745 31 S820 10 875 21 S950 43 985 31 S1060 10 1175 31"/>
+      <path class="ribbon-runner" d="M25 35 C80 35 95 14 155 14 S230 46 265 35 S340 16 395 25 S470 47 505 35 S580 14 635 25 S710 47 745 35 S820 14 875 25 S950 47 985 35 S1060 14 1175 35"/>
+    </svg>
+    <svg class="path-ribbon path-ribbon-tall" viewBox="0 0 100 600" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <defs><linearGradient id="ribbon-surface-tall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a9fff5"/><stop offset=".2" stop-color="#258d9a"/><stop offset=".52" stop-color="#123f54"/><stop offset=".8" stop-color="#071923"/><stop offset="1" stop-color="#4be8df"/></linearGradient><linearGradient id="ribbon-glint-tall"><stop stop-color="#255cff"/><stop offset=".45" stop-color="#e5ffff"/><stop offset="1" stop-color="#28ead7"/></linearGradient></defs>
+      <path class="ribbon-shadow" d="M34 0 C34 40 62 55 62 95 S28 145 34 195 S62 245 62 295 S28 345 34 395 S62 445 62 495 S34 550 34 600"/>
+      <path class="ribbon-body" d="M30 0 C30 40 58 55 58 95 S24 145 30 195 S58 245 58 295 S24 345 30 395 S58 445 58 495 S30 550 30 600"/>
+      <path class="ribbon-edge" d="M26 0 C26 40 54 55 54 95 S20 145 26 195 S54 245 54 295 S20 345 26 395 S54 445 54 495 S26 550 26 600"/>
+      <path class="ribbon-runner" d="M30 0 C30 40 58 55 58 95 S24 145 30 195 S58 245 58 295 S24 345 30 395 S58 445 58 495 S30 550 30 600"/>
+    </svg>${nodes}</ol>`;
+}
+
+function rows() {
+  const revealWords = (text) => `<span class="sr-only">${esc(text)}</span><span class="word-run" aria-hidden="true">${text.split(/\s+/).map((word, i) => `<span class="reveal-word" style="--word-index:${i}">${esc(word)}</span>`).join(' ')}</span>`;
+  return `<ul class="solution-grid">${products
+    .map((p) => `<li><a class="solution-card" href="/solutions/${p.slug}/">
+      <span class="solution-card-copy"><span class="solution-card-kicker">Fluid handling solution</span><h3>${revealWords(p.title)}</h3><span class="solution-card-description">${revealWords(p.lead)}</span><span class="solution-card-link">Explore solution <span aria-hidden="true">↗</span></span></span>
+      <span class="solution-card-stage" aria-hidden="true"><span class="solution-card-stage-glow"></span><img class="solution-product-object" src="${productImage(p.slug)}" alt="" loading="lazy" decoding="async"><span class="solution-card-note">Illustrative cutout</span></span>
+    </a></li>`)
+    .join('')}</ul>`;
+}
+
+/* ---------- pages ---------- */
+const out = [];
+const add = (path, html) => out.push({ path, html });
+
+// Home
+add('/', layout({
+  path: '/',
+  title: home.title,
+  description: home.metaDescription,
+  current: '/',
+  extraHead: `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: site.name, url: site.domain })}</script>`,
+  body: `
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>${esc(home.hero.heading)}</h1>
+      <p class="lead">${esc(home.hero.lead)}</p>
+      <div class="actions">
+        <a class="btn" href="/contact/">${esc(home.hero.primary)}</a>
+        <a class="btn btn-ghost" href="/solutions/">${esc(home.hero.secondary)}</a>
+      </div>
+    </div>
+    ${figure(pumpArt(), home.hero.artCaption)}
+  </div>
+</section>
+
+<section class="on-dark section">
+  <div class="wrap">
+    <div class="path-head">
+      <h2>${esc(home.path.heading)}</h2>
+      <p class="lead">${esc(home.path.intro)}</p>
+    </div>
+    ${pathDiagram()}
+    <p class="path-note">${esc(home.path.caption)}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="rail">
+      <h2>Solutions</h2>
+      <div class="rail-body">${rows()}</div>
+    </div>
+  </div>
+</section>
+
+<section class="section tint">
+  <div class="wrap">
+    <div class="rail">
+      <h2>${esc(home.approach.heading)}</h2>
+      <div class="rail-body">
+        <p class="lead">${esc(home.approach.intro)}</p>
+        <div class="pairs">${home.approach.items.map((i) => `<div><h3>${esc(i.title)}</h3><p>${esc(i.text)}</p></div>`).join('')}</div>
+        <div class="actions"><a class="btn btn-ghost" href="/quality-support/">Quality and support</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="rail">
+      <h2>About us</h2>
+      <div class="rail-body">
+        <p class="lead">${esc(home.about.heading)}</p>
+        <p>${esc(home.about.text)}</p>
+        <div class="actions"><a class="btn btn-ghost" href="/about/">${esc(home.about.link)}</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+${cta(home.cta)}
+${pendingBlock(home.pendingProof)}`
+}));
+
+// Solutions overview
+const sol = pages.solutions;
+add('/solutions/', layout({
+  path: '/solutions/',
+  title: sol.title,
+  description: sol.metaDescription,
+  current: '/solutions/',
+  body: `
+<section class="page-head">
+  <div class="wrap">
+    <h1>${esc(sol.title)}</h1>
+    <p class="lead">${esc(sol.lead)}</p>
+  </div>
+</section>
+<section class="wrap" style="padding-bottom:var(--section)">
+  ${rows()}
+  <p style="margin-top:2rem">${esc(sol.note)} <a href="/contact/">Contact us</a>.</p>
+</section>
+${cta(home.cta)}`
+}));
+
+// Product pages
+for (const p of products) {
+  const others = products.filter((o) => o.slug !== p.slug);
+  const sections = [
+    ['What it is', paras(p.what)],
+    ['Applications', items(p.applications)],
+    ['Materials', items(p.materials)],
+    ['Options', items(p.options)],
+    ['Documentation and compliance', items(p.documentation, 'one')],
+    ['What to include in your inquiry', items(p.inquire, 'check')]
+  ]
+    .filter(([, content]) => content)
+    .map(([h, content]) => `<section><div class="rail"><h2>${h}</h2><div class="rail-body">${content}</div></div></section>`)
+    .join('\n');
+  const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: url('/') },
+    { '@type': 'ListItem', position: 2, name: 'Solutions', item: url('/solutions/') },
+    { '@type': 'ListItem', position: 3, name: p.title.replace('™', ''), item: url(`/solutions/${p.slug}/`) }
+  ] };
+  add(`/solutions/${p.slug}/`, layout({
+    path: `/solutions/${p.slug}/`,
+    title: p.title,
+    description: p.metaDescription,
+    current: '/solutions/',
+    extraHead: `<script type="application/ld+json">${JSON.stringify(crumbs)}</script>`,
+    body: `
+<section class="page-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/solutions/">Solutions</a> / <span aria-current="page">${esc(p.title)}</span></nav>
+    <div class="product-head">
+      <div>
+        <h1>${esc(p.title).replace(/(\S+-\S+)/g, '<span class="nb">$1</span>')}</h1>
+        <p class="lead">${esc(p.lead)}</p>
+        <div class="actions"><a class="btn" href="/contact/?product=${p.slug === 'mixing' ? 'mixing' : p.slug}">Ask about this solution</a></div>
+      </div>
+      ${productPhoto(p.slug)}
+    </div>
+  </div>
+</section>
+<div class="wrap spec">
+${sections}
+</div>
+<div class="wrap related">
+  <h2>Other solutions</h2>
+  <ul>${others.map((o) => `<li><a href="/solutions/${o.slug}/">${esc(o.title)}</a></li>`).join('')}</ul>
+</div>
+<div style="height:var(--section)"></div>
+${cta(home.cta)}`
+  }));
+}
+
+// About
+const ab = pages.about;
+add('/about/', layout({
+  path: '/about/',
+  title: ab.title,
+  description: ab.metaDescription,
+  current: '/about/',
+  body: `
+<section class="page-head"><div class="wrap"><h1>${esc(ab.title)}</h1><p class="lead">${esc(ab.lead)}</p></div></section>
+<section class="wrap" style="padding-bottom:var(--section)">
+  <div class="spec">
+    ${ab.sections.map((s) => `<section><div class="rail"><h2>${esc(s.heading)}</h2><div class="rail-body prose">${paras(s.paragraphs)}</div></div></section>`).join('')}
+    <section><div class="rail"><h2>Where we work</h2><div class="rail-body prose">
+      <p><strong>${esc(site.contact.head.name)}.</strong> ${site.contact.head.lines.map(esc).join(', ')}.</p>
+      <p><strong>${esc(site.contact.factory.name)}.</strong> ${site.contact.factory.lines.map(esc).join(', ')}.</p>
+      <p><a href="/contact/">See contact details</a></p>
+    </div></div></section>
+  </div>
+</section>
+${pendingBlock(pendingIn(ab.sections).concat([site.legalName]))}
+${cta(home.cta)}`
+}));
+
+// Quality and support
+const q = pages.quality;
+add('/quality-support/', layout({
+  path: '/quality-support/',
+  title: q.title,
+  description: q.metaDescription,
+  current: '/quality-support/',
+  body: `
+<section class="page-head"><div class="wrap"><h1>${esc(q.title)}</h1><p class="lead">${esc(q.lead)}</p></div></section>
+<section class="wrap" style="padding-bottom:var(--section)">
+  <div class="pairs">${q.services.map((s) => `<div><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div>`).join('')}</div>
+  <div class="spec" style="margin-top:clamp(2rem,5vw,4rem)">
+    <section><div class="rail"><h2>${esc(q.needHeading)}</h2><div class="rail-body"><ul class="plain-list one check">${q.need.map((n) => `<li>${esc(n)}</li>`).join('')}</ul></div></div></section>
+  </div>
+</section>
+${pendingBlock(q.items)}
+${cta(home.cta)}`
+}));
+
+// Inclusion
+const inc = pages.inclusion;
+add('/inclusion/', layout({
+  path: '/inclusion/',
+  title: inc.title,
+  description: inc.metaDescription,
+  current: '/inclusion/',
+  body: `
+<section class="page-head"><div class="wrap"><h1>${esc(inc.title)}</h1><p class="lead">${esc(inc.lead)}</p></div></section>
+<section class="wrap" style="padding-bottom:var(--section)">
+  <div class="spec">
+    ${inc.sections.map((s) => `<section><div class="rail"><h2>${esc(s.heading)}</h2><div class="rail-body prose">${paras(s.paragraphs)}</div></div></section>`).join('')}
+  </div>
+  <p class="pull">${esc(inc.closing)}</p>
+</section>
+${pendingBlock(pendingIn(inc.sections).concat([inc.pendingImages]))}
+${cta(home.cta)}`
+}));
+
+// Contact
+const ct = pages.contact;
+const interestOptions = ct.interestOptions.map((o) => `<option value="${o.value}">${esc(o.label)}</option>`).join('');
+const mapQ = (lines) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(lines.join(', '))}`;
+const mapEmbed = (name, lines) => `<div class="contact-map"><iframe title="Map to ${esc(name)}" src="https://www.google.com/maps?q=${encodeURIComponent(lines.join(', '))}&amp;output=embed" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`;
+add('/contact/', layout({
+  path: '/contact/',
+  title: ct.title,
+  description: ct.metaDescription,
+  current: '/contact/',
+  body: `
+<section class="page-head"><div class="wrap"><h1>${esc(ct.title)}</h1><p class="lead">${esc(ct.lead)}</p></div></section>
+<section class="wrap" style="padding-bottom:var(--section)">
+  <div class="contact-grid">
+    <div>
+      <div id="form-ok" class="status status-ok" role="status" tabindex="-1" hidden>
+        <h2>Inquiry sent</h2>
+        <p>Thank you. Your message has been delivered to our team, and we will reply to the email address you gave.</p>
+      </div>
+      <div id="form-error" class="status status-error" role="alert" tabindex="-1" hidden>
+        <h2>Inquiry not sent</h2>
+        <p></p>
+      </div>
+      <form id="inquiry-form" class="form" method="post" action="${site.formEndpoint}" novalidate data-fallback="${esc(fallbackText)}">
+        <div class="form-row">
+          <div class="field"><label for="f-name">Full name <span class="hint">(required)</span></label><input id="f-name" name="name" type="text" autocomplete="name" required maxlength="120"><p class="error" id="f-name-error" hidden></p></div>
+          <div class="field"><label for="f-company">Company</label><input id="f-company" name="company" type="text" autocomplete="organization" maxlength="160"></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="f-email">Email <span class="hint">(required)</span></label><input id="f-email" name="email" type="email" autocomplete="email" required maxlength="200"><p class="error" id="f-email-error" hidden></p></div>
+          <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="40"></div>
+        </div>
+        <div class="field"><label for="f-interest">What are you interested in?</label><select id="f-interest" name="interest"><option value="">Choose one (optional)</option>${interestOptions}</select></div>
+        <div class="field"><label for="f-message">Your message <span class="hint">(required). Include the application, fluid and quantities if you can.</span></label><textarea id="f-message" name="message" required maxlength="5000"></textarea><p class="error" id="f-message-error" hidden></p></div>
+        <div class="hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="hp_field" tabindex="-1" autocomplete="off"></label></div>
+        ${site.turnstileSiteKey ? `<div class="cf-turnstile" data-sitekey="${esc(site.turnstileSiteKey)}"></div>` : ''}
+        <div><button class="btn" type="submit">Send inquiry</button></div>
+      </form>
+    </div>
+    <aside class="details" aria-label="Contact details">
+      <h2>Email</h2>
+      <p><a href="mailto:${site.contact.email}">${esc(site.contact.email)}</a></p>
+      <h2>Phone</h2>
+      <p>${site.contact.phones.map((p) => `<a href="tel:${p.tel}">${esc(p.label)}</a>`).join('<br>')}</p>
+      <h2>${esc(site.contact.head.name)}</h2>
+      <address>${site.contact.head.lines.map(esc).join('<br>')}</address>
+      <p><a href="${mapQ(site.contact.head.lines)}" rel="noopener">Open head office in Google Maps</a></p>
+      ${mapEmbed(site.contact.head.name, site.contact.head.lines)}
+      <h2>${esc(site.contact.factory.name)}</h2>
+      <address>${site.contact.factory.lines.map(esc).join('<br>')}</address>
+      <p><a href="${mapQ(site.contact.factory.lines)}" rel="noopener">Open factory in Google Maps</a></p>
+      ${mapEmbed(site.contact.factory.name, site.contact.factory.lines)}
+    </aside>
+  </div>
+</section>`
+}));
+
+// Legal placeholders
+for (const key of ['privacy', 'terms']) {
+  const l = pages[key];
+  add(`/${key}/`, layout({
+    path: `/${key}/`,
+    title: l.title,
+    description: l.metaDescription,
+    noindex: true,
+    body: `
+<section class="page-head"><div class="wrap"><h1>${esc(l.title)}</h1></div></section>
+<section class="wrap prose" style="padding-bottom:var(--section)"><p class="lead">${esc(l.pendingBody)}</p><p>For questions in the meantime, email <a href="mailto:${site.contact.email}">${esc(site.contact.email)}</a>.</p></section>`
+  }));
+}
+
+// 404
+const nf = pages.notFound;
+const notFoundHtml = layout({
+  path: '/404.html',
+  title: nf.title,
+  description: nf.text,
+  noindex: true,
+  body: `
+<section class="page-head"><div class="wrap"><h1>${esc(nf.title)}</h1><p class="lead">${esc(nf.text)}</p>
+<div class="actions"><a class="btn" href="/">Go to the home page</a><a class="btn btn-ghost" href="/solutions/">See solutions</a><a class="btn btn-ghost" href="/contact/">Contact us</a></div></div></section>
+<div style="height:var(--section)"></div>`
+});
+
+/* ---------- write ---------- */
+rmSync(OUT, { recursive: true, force: true });
+mkdirSync(OUT, { recursive: true });
+for (const pg of out) {
+  const dir = pg.path === '/' ? OUT : join(OUT, pg.path);
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, 'index.html'), pg.html);
+}
+writeFileSync(join(OUT, '404.html'), notFoundHtml);
+
+mkdirSync(join(OUT, 'css'), { recursive: true });
+mkdirSync(join(OUT, 'js'), { recursive: true });
+cpSync(join(ROOT, 'src/main.css'), join(OUT, 'css/main.css'));
+cpSync(join(ROOT, 'src/main.js'), join(OUT, 'js/main.js'));
+cpSync(join(ROOT, 'src/flag.js'), join(OUT, 'js/flag.js'));
+if (existsSync(join(ROOT, 'public'))) cpSync(join(ROOT, 'public'), OUT, { recursive: true });
+
+const indexable = out.filter((p) => !['/privacy/', '/terms/'].includes(p.path));
+if (PREVIEW) {
+  writeFileSync(join(OUT, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
+} else {
+  writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${site.domain}/sitemap.xml\n`);
+  writeFileSync(
+    join(OUT, 'sitemap.xml'),
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexable
+      .map((p) => `  <url><loc>${url(p.path)}</loc><lastmod>${today}</lastmod></url>`)
+      .join('\n')}\n</urlset>\n`
+  );
+}
+
+console.log(`${PREVIEW ? 'Preview' : 'Production'} build: ${out.length + 1} pages -> ${OUT}`);

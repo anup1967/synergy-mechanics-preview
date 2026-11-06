@@ -1,0 +1,62 @@
+{
+  "title": "Fluid handling and single-use technologies for BioPharma",
+  "metaDescription": "Single-use and fluid handling solutions for BioPharma manufacturers in India: tubing, gaskets, mixing, pumps and hose assemblies. India partner for SaniSure USA.",
+  "hero": {
+    "heading": "Fluid handling for BioPharma, built around your process.",
+    "lead": "Single-use and fluid handling systems for BioPharma manufacturers, with application support from the Synergy Mechanics team. We are the India partner for SaniSure USA.",
+    "primary": "Discuss a project",
+    "secondary": "Explore solutions",
+    "artCaption": "Illustration of a peristaltic pump: rollers squeeze the tube and move the fluid along it. Not a product photograph."
+  },
+  "path": {
+    "heading": "Where our solutions sit in a fluid path",
+    "intro": "A BioPharma fluid path moves a product from one step to the next. Each part of it is something we supply or build. Select a part to see the details.",
+    "caption": "Simplified illustration. Real fluid paths vary by process."
+  },
+  "approach": {
+    "heading": "More than a supplier",
+    "intro": "We work with your team on the application, not only the order.",
+    "items": [
+      {
+        "title": "Application support",
+        "text": "Guidance tailored to your process and the fluids you handle."
+      },
+      {
+        "title": "Technical trials",
+        "text": "Test a solution in your setup before you scale it up."
+      },
+      {
+        "title": "Documentation and quality assurance",
+        "text": "Documentation that supports your quality and compliance processes. What is available depends on the product, so ask when you inquire."
+      },
+      {
+        "title": "After-sales service",
+        "text": "Inventory, spares and responsive assistance once you are running."
+      }
+    ]
+  },
+  "about": {
+    "heading": "A process partner for BioPharma manufacturers",
+    "text": "Synergy Mechanics provides fluid handling and single-use technologies for the BioPharma industry. Our partnership with SaniSure USA brings its products and solutions to the Indian market, alongside the assemblies and systems we build ourselves.",
+    "link": "About Synergy Mechanics"
+  },
+  "cta": {
+    "heading": "Tell us about your fluid path",
+    "text": "Share your application, fluid and quantities. We will come back with the right product and the documentation available for it.",
+    "button": "Discuss a project"
+  },
+  "pendingProof": [
+    {
+      "text": "On-time delivery rate, number of products and partners, years of experience",
+      "pending": "The live site shows animated counters and a 99% on-time delivery claim. None are supported yet. Provide figures with how they are measured and the period they cover."
+    },
+    {
+      "text": "Customer logo wall (Zydus, Serum Institute, Biocon, Aurobindo, Reliance, Gland, Kashiv Biosciences)",
+      "pending": "Show only with written permission from each company. The live site also reuses one image file for two of the tiles."
+    },
+    {
+      "text": "Certified quality and global standards badges",
+      "pending": "No certificate is named on the live site. Provide the certifications held, with certificate numbers and expiry dates."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "slug": "synsil-silicone-tubing",
+  "title": "SynSil™ silicone tubing",
+  "short": "SynSil™ tubing",
+  "art": "synsil",
+  "metaDescription": "SynSil platinum-cured silicone tubing from Synergy Mechanics, in standard and custom sizes, for cost-sensitive BioPharma applications.",
+  "lead": "Platinum-cured silicone tubing for cost-sensitive applications.",
+  "what": ["SynSil™ is the Synergy Mechanics silicone tubing line. It is platinum-cured silicone, offered in standard and custom sizes, for applications where cost matters."],
+  "applications": ["Fluid transfer", "Pumping with peristaltic pumps", "Cost-sensitive BioPharma applications"],
+  "materials": ["Platinum-cured silicone"],
+  "options": ["Standard sizes", "Custom sizes"],
+  "documentation": [
+    { "text": "Ask us which documentation is available for SynSil™ tubing.", "always": true },
+    {
+      "text": "Proprietary formulation",
+      "pending": "Confirm Synergy Mechanics owns the formulation and the SynSil name, and whether the trademark is registered."
+    },
+    {
+      "text": "Ultra-smooth inner surface, autoclave compatible, cleanroom manufactured and packed",
+      "pending": "Each of these is a performance or manufacturing claim. Provide test data or process records, and the cleanroom class if one is stated."
+    },
+    {
+      "text": "Compliance test documentation",
+      "pending": "Name the tests and standards, and say which documents customers receive."
+    }
+  ],
+  "inquire": ["Application and fluid", "Inside diameter and wall thickness", "Length and quantity", "Pump type, if it will be pumped", "Sterilisation method", "Documentation your quality team needs"]
+}

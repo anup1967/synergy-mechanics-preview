@@ -1,0 +1,161 @@
+{
+  "solutions": {
+    "title": "Solutions",
+    "metaDescription": "Pharma-grade tubing, gaskets and fittings, SynSil silicone tubing, mixing solutions, pumps and pump tubing, and hose assemblies for BioPharma manufacturing.",
+    "lead": "Six solution families for BioPharma fluid handling. Each page lists what the product is, where it is used, the materials and options, and what to tell us when you inquire.",
+    "note": "Looking for something that is not listed? Ask. The portfolio is wider than any one page."
+  },
+  "about": {
+    "title": "About",
+    "metaDescription": "About Synergy Mechanics: fluid handling and single-use technologies for BioPharma, India partner for SaniSure USA, with an office in Thane and a factory in Dombivli.",
+    "lead": "We help BioPharma manufacturers choose, qualify and keep supplied the parts of their fluid path.",
+    "sections": [
+      {
+        "heading": "Who we are",
+        "paragraphs": [
+          "Synergy Mechanics provides fluid handling and single-use technologies for the BioPharma industry. Our team works with yours on the specific challenges of your process.",
+          "Through our partnership with SaniSure USA, we bring its products and solutions to the Indian market. We also build assemblies and systems ourselves, including hose assemblies and stainless steel mixing systems."
+        ],
+        "items": [
+          {
+            "text": "Founded in 2012",
+            "pending": "The live site says 2012. A business directory suggests 2001. Confirm the founding year and the history to show."
+          },
+          {
+            "text": "SaniSure USA relationship: how to describe it (India partner, authorised distributor, exclusive or not)",
+            "pending": "The live site calls the company the trusted India partner for SaniSure USA. Confirm the wording SaniSure approves."
+          }
+        ]
+      },
+      {
+        "heading": "Mission",
+        "paragraphs": ["To engineer and deliver reliable BioPharma solutions that simplify processes, reduce costs, and ensure regulatory confidence without compromise."]
+      },
+      {
+        "heading": "Vision",
+        "paragraphs": ["To be the most trusted partner in BioPharma process solutions, delivering reliability, adaptability and innovation for every stage of your journey."]
+      },
+      {
+        "heading": "Values",
+        "paragraphs": ["Integrity, innovation, collaboration and excellence guide how we work with customers and with each other."]
+      }
+    ]
+  },
+  "quality": {
+    "title": "Quality and support",
+    "metaDescription": "How Synergy Mechanics supports BioPharma customers: application support, technical trials, documentation and quality assurance, and after-sales service.",
+    "lead": "Choosing a fluid-path component is part of your quality system. We support that with advice, trials, documentation and service.",
+    "services": [
+      {
+        "title": "Application support",
+        "text": "We look at your process, fluid and operating conditions, then recommend products that suit them. Tell us what you are trying to do and what has not worked before."
+      },
+      {
+        "title": "Technical trials",
+        "text": "Test a product in your own setup before you commit to scale. Ask us about a trial when you inquire."
+      },
+      {
+        "title": "Documentation and quality assurance",
+        "text": "Documentation helps you complete your own qualification and quality records. The documents available differ by product and supplier, so tell us what your quality team needs and we will confirm what we can provide."
+      },
+      {
+        "title": "After-sales service",
+        "text": "Inventory, spares and responsive assistance after the first delivery."
+      }
+    ],
+    "items": [
+      {
+        "text": "Full validation and compliance support",
+        "pending": "The live site promises full validation support. Describe exactly what Synergy Mechanics provides (for example certificates, traceability records, supplier documentation) so it can be stated accurately."
+      }
+    ],
+    "needHeading": "What helps us advise you",
+    "need": [
+      "The application and where it sits in your process",
+      "The fluid or product, and its temperature, pressure and volume",
+      "How the part will be sterilised or cleaned",
+      "The documentation your quality team requires",
+      "How much you need and by when"
+    ]
+  },
+  "inclusion": {
+    "title": "Inclusion and community",
+    "metaDescription": "Synergy Mechanics' commitment to disability inclusion, and its team's volunteering with Roshini Daycare & Respite Home Foundation in Thane.",
+    "lead": "Disability is part of human diversity, not a limitation.",
+    "sections": [
+      {
+        "heading": "Our commitment to inclusion",
+        "paragraphs": [
+          "Disability arises when people meet physical, social or attitudinal barriers. When those barriers are removed, people can take part fully and thrive.",
+          "At Synergy Mechanics, inclusion is a practice grounded in action, not only a statement."
+        ]
+      },
+      {
+        "heading": "Why this matters",
+        "paragraphs": [
+          "People with intellectual, developmental, physical, sensory or psychosocial disabilities often face barriers created by systems that overlook difference. Inclusion begins with awareness, empathy and consistent action."
+        ]
+      },
+      {
+        "heading": "Volunteering with Roshini",
+        "paragraphs": [
+          "We believe progress must be human-centred. Beyond systems and performance, our impact is defined by how we show up for communities that are often unseen or underserved.",
+          "That belief has led our team to volunteer with Roshini Daycare & Respite Home Foundation in Thane."
+        ],
+        "items": [
+          {
+            "text": "Description of Roshini: a daycare and respite home for children and young adults with intellectual and developmental disabilities, offering structured care, creative expression, vocational exposure, computer basics and life-skills development",
+            "pending": "Taken from the live site. Ask the foundation to approve this description before it is published."
+          },
+          {
+            "text": "Founded on 18 January 2025",
+            "pending": "Taken from the live site. Confirm with the foundation."
+          },
+          {
+            "text": "Foundation address, phone numbers and email",
+            "pending": "The live site lists these. Publish only with the foundation's written consent."
+          }
+        ]
+      },
+      {
+        "heading": "How we take part",
+        "paragraphs": [
+          "Our team volunteers hands-on: supporting daily activities, spending time with students and joining initiatives that encourage creativity, confidence and connection. This is a long-term association built on respect, presence and continuity."
+        ]
+      }
+    ],
+    "closing": "Progress only counts when everyone moves forward together.",
+    "pendingImages": {
+      "text": "Photographs from volunteering days",
+      "pending": "No photographs of people are used. Add any only with written consent from each person shown or their guardian, and from the foundation."
+    }
+  },
+  "contact": {
+    "title": "Contact",
+    "metaDescription": "Contact Synergy Mechanics about BioPharma fluid handling: send an inquiry, call, email, or visit the head office in Thane or the factory in Dombivli.",
+    "lead": "Tell us what you are working on. A short description of the application, the fluid and the quantities is enough to start.",
+    "interestOptions": [
+      { "value": "pharma-grade-tubing", "label": "Pharma-grade tubing" },
+      { "value": "gaskets-fittings", "label": "Gaskets and fittings" },
+      { "value": "synsil-silicone-tubing", "label": "SynSil silicone tubing" },
+      { "value": "mixing", "label": "Mixing solutions" },
+      { "value": "pumps-pump-tubing", "label": "Pumps and pump tubing" },
+      { "value": "hose-assemblies", "label": "Hose assemblies" },
+      { "value": "other", "label": "Something else" }
+    ]
+  },
+  "privacy": {
+    "title": "Privacy policy",
+    "metaDescription": "Synergy Mechanics privacy policy.",
+    "pendingBody": "The company-approved privacy policy will be published here. This page is a placeholder and has no legal effect."
+  },
+  "terms": {
+    "title": "Terms of service",
+    "metaDescription": "Synergy Mechanics terms of service.",
+    "pendingBody": "The company-approved terms of service will be published here. This page is a placeholder and has no legal effect."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "We could not find that page. It may have moved, or the link may be mistyped."
+  }
+}

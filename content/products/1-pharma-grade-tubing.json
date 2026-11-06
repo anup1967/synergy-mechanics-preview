@@ -1,0 +1,28 @@
+{
+  "slug": "pharma-grade-tubing",
+  "title": "Pharma-grade tubing",
+  "short": "Pharma-grade tubing",
+  "art": "tubing",
+  "metaDescription": "Pharma-grade tubing for aseptic fluid transfer and pumping in BioPharma, supplied from SaniSure USA in silicone, TPE, FEP, Kynar and PFA, with custom sizes.",
+  "lead": "Tubing for aseptic fluid transfer and pumping, supplied from SaniSure USA.",
+  "what": ["Pharma-grade tubing carries product, media and buffers between the steps of a BioPharma process. We supply it from SaniSure USA in several materials and in custom sizes and cut lengths."],
+  "applications": ["Fluid transfer", "Sampling", "Dispensing", "Pumping", "Metering", "Sterile filling"],
+  "materials": ["Platinum-cured silicone", "TPE", "FEP", "Kynar", "PFA"],
+  "options": ["Custom inside diameter and wall thickness", "Custom cut lengths"],
+  "documentation": [
+    { "text": "Ask us which documentation is available for the tubing you are considering.", "always": true },
+    {
+      "text": "Materials compliant with USP Class VI, ISO 10993 and FDA 21 CFR",
+      "pending": "The live site states this for the whole range. Compliance differs by material and product line. List which standard applies to which product, with the supplier's test reports."
+    },
+    {
+      "text": "Certificates of analysis, extractables and leachables data, lot traceability",
+      "pending": "Confirm which of these are supplied with each product."
+    },
+    {
+      "text": "Sterilisation: gamma, autoclave, ethylene oxide",
+      "pending": "Confirm which sterilisation methods suit which materials."
+    }
+  ],
+  "inquire": ["Application and fluid", "Material you have in mind, if any", "Inside diameter, wall thickness and length", "Quantity and delivery date", "Pump type, if it will be pumped", "Sterilisation method", "Documentation your quality team needs"]
+}

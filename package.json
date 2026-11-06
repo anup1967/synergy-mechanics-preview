@@ -1,0 +1,15 @@
+{
+  "name": "synergy-mechanics-site",
+  "version": "1.0.0",
+  "description": "Static website for Synergy Mechanics",
+  "scripts": {
+    "build": "node build.mjs",
+    "preview-build": "node build.mjs --preview",
+    "check": "node build.mjs && node scripts/check.mjs dist",
+    "dev": "node build.mjs && node scripts/dev-server.mjs dist 8788"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  }
+}

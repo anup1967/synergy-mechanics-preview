@@ -1,0 +1,137 @@
+// Cloudflare Pages Function: POST /api/contact
+// Receives the inquiry form, checks it, and sends it by email through Resend.
+// It returns { ok: true } ONLY after the email provider accepted the message.
+//
+// Environment variables (set in the Cloudflare Pages project, never in code):
+//   RESEND_API_KEY   API key from the company's Resend account
+//   CONTACT_TO       inbox that receives inquiries (comma-separate for several)
+//   CONTACT_FROM     a sender on a domain verified in Resend, e.g. "Synergy Mechanics Website <website@synergymechanics.com>"
+//   TURNSTILE_SECRET (optional) secret for Cloudflare Turnstile spam protection
+
+const LIMITS = { name: 120, company: 160, email: 200, phone: 40, message: 5000 };
+const INTERESTS = {
+  'pharma-grade-tubing': 'Pharma-grade tubing',
+  'gaskets-fittings': 'Gaskets and fittings',
+  'synsil-silicone-tubing': 'SynSil silicone tubing',
+  mixing: 'Mixing solutions',
+  'pumps-pump-tubing': 'Pumps and pump tubing',
+  'hose-assemblies': 'Hose assemblies',
+  other: 'Something else'
+};
+
+const clean = (v, max) => String(v ?? '').replace(/\r\n?/g, '\n').slice(0, max).trim();
+const oneLine = (v, max) => clean(v, max).replace(/[\r\n\t]+/g, ' ');
+const emailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) && !/[\r\n,;<>]/.test(v);
+
+function json(status, body) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }
+  });
+}
+
+function page(status, title, text) {
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  return new Response(
+    `<!doctype html><html lang="en-IN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${esc(title)}</title><body style="font:18px/1.6 Georgia,serif;max-width:34rem;margin:4rem auto;padding:0 1rem"><h1 style="font:700 1.8rem system-ui">${esc(title)}</h1><p>${esc(text)}</p><p><a href="/contact/">Back to the contact page</a></p></body></html>`,
+    { status, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } }
+  );
+}
+
+export async function onRequestPost({ request, env }) {
+  const wantsJson = (request.headers.get('Accept') || '').includes('application/json');
+  const reply = (status, ok, message) =>
+    wantsJson
+      ? json(status, ok ? { ok: true } : { ok: false, error: message })
+      : page(status, ok ? 'Inquiry sent' : 'Inquiry not sent', ok ? 'Thank you. We received your message.' : message);
+
+  // Only accept posts from this site
+  const origin = request.headers.get('Origin');
+  if (origin && origin !== new URL(request.url).origin) return reply(403, false, 'This request was not accepted.');
+
+  let input;
+  try {
+    const type = request.headers.get('Content-Type') || '';
+    input = type.includes('application/json') ? await request.json() : Object.fromEntries(await request.formData());
+  } catch {
+    return reply(400, false, 'We could not read the form. Please try again.');
+  }
+
+  const data = {
+    name: oneLine(input.name, LIMITS.name),
+    company: oneLine(input.company, LIMITS.company),
+    email: oneLine(input.email, LIMITS.email),
+    phone: oneLine(input.phone, LIMITS.phone),
+    interest: INTERESTS[input.interest] ? input.interest : '',
+    message: clean(input.message, LIMITS.message)
+  };
+
+  if (!data.name) return reply(400, false, 'Enter your name.');
+  if (!emailOk(data.email)) return reply(400, false, 'Enter a valid email address.');
+  if (data.message.length < 10) return reply(400, false, 'Tell us a little about what you need.');
+
+  // Bots fill the hidden field or submit instantly. People never do either, so nothing is lost here.
+  const hp = String(input.hp ?? input.hp_field ?? '');
+  const elapsed = Number(input.elapsed);
+  if (hp || (Number.isFinite(elapsed) && elapsed < 1500)) return reply(200, true);
+
+  if (env.TURNSTILE_SECRET) {
+    const token = String(input.turnstile ?? input['cf-turnstile-response'] ?? '');
+    if (!token) return reply(400, false, 'Please complete the spam check and send again.');
+    const body = new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: token });
+    const ip = request.headers.get('CF-Connecting-IP');
+    if (ip) body.set('remoteip', ip);
+    try {
+      const check = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body });
+      const result = await check.json();
+      if (!result.success) return reply(400, false, 'The spam check did not pass. Please try again.');
+    } catch {
+      return reply(502, false, 'The spam check could not be completed. Please try again.');
+    }
+  }
+
+  if (!env.RESEND_API_KEY || !env.CONTACT_TO || !env.CONTACT_FROM) {
+    console.error('contact: missing RESEND_API_KEY, CONTACT_TO or CONTACT_FROM');
+    return reply(503, false, 'Inquiries cannot be sent from the website right now.');
+  }
+
+  const interestLabel = data.interest ? INTERESTS[data.interest] : 'Not specified';
+  const lines = [
+    `Name: ${data.name}`,
+    `Company: ${data.company || '-'}`,
+    `Email: ${data.email}`,
+    `Phone: ${data.phone || '-'}`,
+    `Interested in: ${interestLabel}`,
+    '',
+    data.message
+  ];
+
+  let res;
+  try {
+    res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        from: env.CONTACT_FROM,
+        to: env.CONTACT_TO.split(',').map((s) => s.trim()).filter(Boolean),
+        reply_to: data.email,
+        subject: `Website inquiry: ${interestLabel} (${data.name})`.slice(0, 200),
+        text: lines.join('\n')
+      })
+    });
+  } catch (err) {
+    console.error('contact: provider unreachable', err);
+    return reply(502, false, 'The message could not be delivered.');
+  }
+
+  if (!res.ok) {
+    console.error('contact: provider rejected the message', res.status, await res.text().catch(() => ''));
+    return reply(502, false, 'The message could not be delivered.');
+  }
+  return reply(200, true);
+}
+
+export async function onRequest({ request }) {
+  // Anything other than POST (the POST handler above takes precedence)
+  return new Response('Method not allowed', { status: 405, headers: { Allow: 'POST' } });
+}
