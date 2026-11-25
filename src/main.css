@@ -622,3 +622,75 @@ html[data-motion="paused"] .path-ribbon .ribbon-runner { animation-play-state: p
 @media (hover:none), (prefers-reduced-motion:reduce) {
   .solution-card:hover .solution-product-object, .solution-card:focus-visible .solution-product-object { transform:none; }
 }
+
+
+/* Final interaction pass: keep the product cards calm, reversible and easy to scan. */
+@media (hover: hover) {
+  .solution-card {
+    transition: transform .36s cubic-bezier(.2,.7,.2,1), box-shadow .36s ease, border-color .28s ease;
+  }
+  .solution-card:hover { transform: none; }
+  .solution-card:hover .solution-product-object {
+    transform: translateY(0) scale(1);
+    filter: none;
+  }
+  .solution-card:hover .solution-card-copy {
+    transform: none;
+    text-shadow: none;
+  }
+  .solution-card:hover .solution-card-description,
+  .solution-card:hover .solution-card-link {
+    max-height: 0;
+    margin-top: 0;
+    opacity: 0;
+    transform: translateY(.45rem);
+  }
+  .solution-card.is-open,
+  .solution-card:focus-visible {
+    z-index: 3;
+    transform: translateY(-4px);
+  }
+  .solution-card.is-open .solution-product-object,
+  .solution-card:focus-visible .solution-product-object {
+    transform: translateY(-.6rem) perspective(1000px) rotateY(calc(2deg + var(--tilt-y, 0deg))) rotateX(calc(-1deg + var(--tilt-x, 0deg))) scale(1.045);
+    filter: drop-shadow(0 0 9px rgba(40,234,215,.34)) drop-shadow(0 16px 18px rgba(0,0,0,.34));
+  }
+  .solution-card.is-open .solution-card-copy,
+  .solution-card:focus-visible .solution-card-copy {
+    transform: translateY(-2px);
+    text-shadow: 0 5px 16px rgba(40,234,215,.12);
+  }
+  .solution-card.is-open .solution-card-description,
+  .solution-card:focus-visible .solution-card-description {
+    max-height: 8rem;
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .solution-card.is-open .solution-card-link,
+  .solution-card:focus-visible .solution-card-link {
+    max-height: 3rem;
+    margin-top: .35rem;
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .solution-card.is-open .solution-card-stage,
+  .solution-card:focus-visible .solution-card-stage {
+    background: radial-gradient(ellipse at 50% 52%, rgba(40,234,215,.32), rgba(37,92,255,.08) 34%, transparent 70%);
+  }
+}
+
+/* Present a brighter Synergy wordmark while preserving the original logo artwork. */
+.brand { position: relative; filter: drop-shadow(0 2px 6px rgba(37,92,255,.16)); }
+.brand img { filter: brightness(1.1) contrast(1.16) drop-shadow(0 1px 2px rgba(40,234,215,.48)); }
+.brand::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 43%;
+  height: 25%;
+  background: rgba(230,236,236,.96);
+  pointer-events: none;
+}
+
+.brand::after { background: #fff; }

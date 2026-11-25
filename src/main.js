@@ -53,34 +53,48 @@
   });
   applyMotion();
 
-  /* Product reveal: the isolated object opens the split card and follows pointer tilt. */
+  /* Product reveal: one card opens at a time and resets as soon as the pointer leaves. */
   var productCards = document.querySelectorAll('.solution-card');
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (!reduceMotion.matches) {
+    function resetCard(card) {
+      card.classList.remove('is-open');
+      card.style.removeProperty('--tilt-x');
+      card.style.removeProperty('--tilt-y');
+    }
+
+    function closeProductCards(except) {
+      productCards.forEach(function (item) {
+        if (item !== except) resetCard(item);
+      });
+    }
+
     productCards.forEach(function (card) {
       var object = card.querySelector('.solution-product-object');
       var stage = card.querySelector('.solution-card-stage');
       if (!object || !stage) return;
 
-      object.addEventListener('pointerenter', function (e) {
-        if (e.pointerType !== 'touch') card.classList.add('is-open');
+      card.addEventListener('pointerenter', function (e) {
+        if (e.pointerType === 'touch') return;
+        closeProductCards(card);
+        card.classList.add('is-open');
       });
       card.addEventListener('pointermove', function (e) {
         if (!card.classList.contains('is-open') || e.pointerType === 'touch') return;
         var rect = stage.getBoundingClientRect();
         var x = ((e.clientX - rect.left) / rect.width - .5) * 2;
         var y = ((e.clientY - rect.top) / rect.height - .5) * 2;
-        card.style.setProperty('--tilt-y', (Math.max(-1, Math.min(1, x)) * 4).toFixed(1) + 'deg');
-        card.style.setProperty('--tilt-x', (Math.max(-1, Math.min(1, y)) * -3).toFixed(1) + 'deg');
+        card.style.setProperty('--tilt-y', (Math.max(-1, Math.min(1, x)) * 2).toFixed(1) + 'deg');
+        card.style.setProperty('--tilt-x', (Math.max(-1, Math.min(1, y)) * -1.5).toFixed(1) + 'deg');
       });
-      card.addEventListener('pointerleave', function () {
-        card.classList.remove('is-open');
-        card.style.removeProperty('--tilt-x');
-        card.style.removeProperty('--tilt-y');
+      card.addEventListener('pointerleave', function () { resetCard(card); });
+      card.addEventListener('pointercancel', function () { resetCard(card); });
+      card.addEventListener('focusin', function () {
+        closeProductCards(card);
+        card.classList.add('is-open');
       });
-      card.addEventListener('focusin', function () { card.classList.add('is-open'); });
       card.addEventListener('focusout', function (e) {
-        if (!card.contains(e.relatedTarget)) card.classList.remove('is-open');
+        if (!card.contains(e.relatedTarget)) resetCard(card);
       });
     });
   }
