@@ -7,6 +7,11 @@
 //   CONTACT_TO       inbox that receives inquiries (comma-separate for several)
 //   CONTACT_FROM     a sender on a domain verified in Resend, e.g. "Synergy Mechanics Website <website@synergymechanics.com>"
 //   TURNSTILE_SECRET (optional) secret for Cloudflare Turnstile spam protection
+//   DOWNLOAD_SECRET  (optional) long random text; lets a brochure request return a short-lived download link
+
+import { makeToken } from '../../lib/token.js';
+
+const BROCHURE_PATH = '/private-downloads/synergy-brochure.pdf';
 
 const LIMITS = { name: 120, company: 160, email: 200, phone: 40, message: 5000 };
 const INTERESTS = {
@@ -16,8 +21,11 @@ const INTERESTS = {
   mixing: 'Mixing solutions',
   'pumps-pump-tubing': 'Pumps and pump tubing',
   'hose-assemblies': 'Hose assemblies',
+  custom: 'Custom order',
+  brochure: 'Brochure request',
   other: 'Something else'
 };
+const PRODUCT_SLUGS = ['pharma-grade-tubing', 'gaskets-fittings', 'synsil-silicone-tubing', 'mixing', 'pumps-pump-tubing', 'hose-assemblies'];
 
 const clean = (v, max) => String(v ?? '').replace(/\r\n?/g, '\n').slice(0, max).trim();
 const oneLine = (v, max) => clean(v, max).replace(/[\r\n\t]+/g, ' ');
@@ -40,9 +48,9 @@ function page(status, title, text) {
 
 export async function onRequestPost({ request, env }) {
   const wantsJson = (request.headers.get('Accept') || '').includes('application/json');
-  const reply = (status, ok, message) =>
+  const reply = (status, ok, message, extra) =>
     wantsJson
-      ? json(status, ok ? { ok: true } : { ok: false, error: message })
+      ? json(status, ok ? { ok: true, ...(extra || {}) } : { ok: false, error: message })
       : page(status, ok ? 'Inquiry sent' : 'Inquiry not sent', ok ? 'Thank you. We received your message.' : message);
 
   // Only accept posts from this site
@@ -63,12 +71,15 @@ export async function onRequestPost({ request, env }) {
     email: oneLine(input.email, LIMITS.email),
     phone: oneLine(input.phone, LIMITS.phone),
     interest: INTERESTS[input.interest] ? input.interest : '',
-    message: clean(input.message, LIMITS.message)
+    message: clean(input.message, LIMITS.message),
+    products: [...new Set(Array.isArray(input.products) ? input.products.map(String) : [])].filter((s) => PRODUCT_SLUGS.includes(s)).slice(0, 12)
   };
+  const brochure = input.brochure === true || input.brochure === 'true' || data.interest === 'brochure';
+  if (brochure) data.interest = 'brochure';
 
   if (!data.name) return reply(400, false, 'Enter your name.');
   if (!emailOk(data.email)) return reply(400, false, 'Enter a valid email address.');
-  if (data.message.length < 10) return reply(400, false, 'Tell us a little about what you need.');
+  if (!brochure && data.message.length < 10) return reply(400, false, 'Tell us a little about what you need.');
 
   // Bots fill the hidden field or submit instantly. People never do either, so nothing is lost here.
   const hp = String(input.hp ?? input.hp_field ?? '');
@@ -95,16 +106,29 @@ export async function onRequestPost({ request, env }) {
     return reply(503, false, 'Inquiries cannot be sent from the website right now.');
   }
 
+  // The brochure link is only handed out when it is configured and the file really exists.
+  let downloadPath = '';
+  if (brochure && env.DOWNLOAD_SECRET && env.ASSETS) {
+    try {
+      const head = await env.ASSETS.fetch(new Request(new URL(BROCHURE_PATH, request.url), { method: 'HEAD' }));
+      const type = head.headers.get('Content-Type') || '';
+      if (head.ok && !type.includes('text/html')) downloadPath = BROCHURE_PATH;
+    } catch { /* treated as not available */ }
+  }
+
   const interestLabel = data.interest ? INTERESTS[data.interest] : 'Not specified';
+  const productLines = data.products.length ? ['', 'Products in this enquiry:', ...data.products.map((s) => `- ${INTERESTS[s]}`)] : [];
   const lines = [
     `Name: ${data.name}`,
     `Company: ${data.company || '-'}`,
     `Email: ${data.email}`,
     `Phone: ${data.phone || '-'}`,
     `Interested in: ${interestLabel}`,
+    ...productLines,
     '',
+    brochure ? (downloadPath ? 'Brochure: download link shown to the visitor.' : 'Brochure: NOT available on the website yet. Please send it to this person by email.') : '',
     data.message
-  ];
+  ].filter((l, i, a) => !(l === '' && a[i - 1] === ''));
 
   let res;
   try {
@@ -115,7 +139,7 @@ export async function onRequestPost({ request, env }) {
         from: env.CONTACT_FROM,
         to: env.CONTACT_TO.split(',').map((s) => s.trim()).filter(Boolean),
         reply_to: data.email,
-        subject: `Website inquiry: ${interestLabel} (${data.name})`.slice(0, 200),
+        subject: `${brochure ? 'Brochure request' : data.products.length > 1 ? `Website enquiry: ${data.products.length} products` : `Website inquiry: ${interestLabel}`} (${data.name})`.slice(0, 200),
         text: lines.join('\n')
       })
     });
@@ -127,6 +151,10 @@ export async function onRequestPost({ request, env }) {
   if (!res.ok) {
     console.error('contact: provider rejected the message', res.status, await res.text().catch(() => ''));
     return reply(502, false, 'The message could not be delivered.');
+  }
+  if (brochure) {
+    const t = downloadPath ? await makeToken(env.DOWNLOAD_SECRET, downloadPath) : '';
+    return reply(200, true, '', { brochure: downloadPath ? 'ready' : 'queued', downloadUrl: downloadPath ? `${downloadPath}?t=${t}` : '' });
   }
   return reply(200, true);
 }

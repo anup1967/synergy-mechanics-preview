@@ -228,6 +228,13 @@
     }
   }
 
+  var topic = new URLSearchParams(window.location.search).get('topic');
+  var msgField = form.elements['message'];
+  if (topic === 'datasheet' && msgField && !msgField.value) {
+    var label = select && select.selectedIndex > 0 ? select.options[select.selectedIndex].text : 'the product';
+    msgField.value = 'Please send me the datasheet and any available documents for ' + label + '.';
+  }
+
   function setError(field, message) {
     var id = field.id + '-error';
     var box = document.getElementById(id);
@@ -276,6 +283,7 @@
       phone: form.elements['phone'].value.trim(),
       interest: form.elements['interest'].value,
       message: form.elements['message'].value.trim(),
+      products: window.SMEnq ? window.SMEnq.get() : [],
       hp: form.elements['hp_field'].value,
       elapsed: Date.now() - started
     };
@@ -300,6 +308,7 @@
       })
       .then(function (r) {
         if (r.res.ok && r.body && r.body.ok === true) {
+          if (window.SMEnq) window.SMEnq.clear();
           form.hidden = true;
           statusOk.hidden = false;
           statusOk.focus();
@@ -329,4 +338,175 @@
   function on() { hdr.classList.toggle('is-scrolled', window.scrollY > 24); ticking = false; }
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(on); } }, { passive: true });
   on();
+})();
+
+/* Enquiry list: tick several products, send one enquiry. Kept in localStorage when allowed. */
+(function () {
+  'use strict';
+  var KEY = 'sm-enquiry';
+  var mem = [];
+  var titles = {};
+  var box = document.getElementById('enquiry-list');
+  if (box) { try { titles = JSON.parse(box.getAttribute('data-titles') || '{}'); } catch (e) { titles = {}; } }
+  else {
+    var meta = document.querySelector('meta[name="sm-products"]');
+    if (meta) { try { titles = JSON.parse(meta.getAttribute('content') || '{}'); } catch (e) { titles = {}; } }
+  }
+
+  function read() {
+    try {
+      var raw = window.localStorage.getItem(KEY);
+      var list = raw ? JSON.parse(raw) : mem;
+      return Array.isArray(list) ? list.filter(function (s) { return !Object.keys(titles).length || titles[s]; }) : [];
+    } catch (e) { return mem.slice(); }
+  }
+  function write(list) {
+    mem = list.slice();
+    try { window.localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) { /* storage blocked: keep in memory */ }
+    render();
+  }
+  var api = {
+    get: read,
+    has: function (s) { return read().indexOf(s) > -1; },
+    toggle: function (s) { var l = read(); var i = l.indexOf(s); if (i > -1) l.splice(i, 1); else l.push(s); write(l); },
+    remove: function (s) { write(read().filter(function (x) { return x !== s; })); },
+    clear: function () { write([]); }
+  };
+  window.SMEnq = api;
+
+  var pill = document.createElement('a');
+  pill.className = 'enq-pill';
+  pill.href = '/contact/#enquiry-list';
+  pill.hidden = true;
+  pill.innerHTML = '<span class="enq-pill-text">Enquiry list</span><span class="enq-pill-count" aria-hidden="true">0</span>';
+  var live = document.createElement('span');
+  live.className = 'sr-only';
+  live.setAttribute('role', 'status');
+  if (!/^\/contact\/?$/.test(location.pathname)) { document.body.appendChild(pill); document.body.appendChild(live); }
+
+  function render() {
+    var list = read();
+    document.querySelectorAll('[data-enq-add]').forEach(function (b) {
+      var on = list.indexOf(b.getAttribute('data-enq-add')) > -1;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.classList.toggle('is-on', on);
+      var lab = b.querySelector('.enq-label');
+      var plus = b.querySelector('.enq-plus');
+      if (lab) lab.textContent = on ? 'In your enquiry' : 'Add to enquiry';
+      if (plus) plus.textContent = on ? '✓' : '+';
+    });
+    pill.hidden = list.length === 0;
+    pill.querySelector('.enq-pill-count').textContent = String(list.length);
+    pill.setAttribute('aria-label', 'Enquiry list, ' + list.length + (list.length === 1 ? ' product' : ' products'));
+    if (box) {
+      var ul = box.querySelector('[data-enq-items]');
+      ul.innerHTML = '';
+      list.forEach(function (s) {
+        var li = document.createElement('li');
+        var t = document.createElement('span');
+        t.textContent = titles[s] || s;
+        var rm = document.createElement('button');
+        rm.type = 'button';
+        rm.className = 'enq-remove';
+        rm.setAttribute('data-enq-remove', s);
+        rm.setAttribute('aria-label', 'Remove ' + (titles[s] || s) + ' from the enquiry');
+        rm.textContent = 'Remove';
+        li.appendChild(t); li.appendChild(rm); ul.appendChild(li);
+      });
+      box.hidden = list.length === 0;
+    }
+  }
+
+  document.addEventListener('click', function (e) {
+    var add = e.target.closest && e.target.closest('[data-enq-add]');
+    if (add) {
+      var slug = add.getAttribute('data-enq-add');
+      api.toggle(slug);
+      live.textContent = (titles[slug] || 'Product') + (api.has(slug) ? ' added to your enquiry list.' : ' removed from your enquiry list.');
+      return;
+    }
+    var rm = e.target.closest && e.target.closest('[data-enq-remove]');
+    if (rm) { api.remove(rm.getAttribute('data-enq-remove')); var f = document.getElementById('f-message'); if (f && !read().length) f.focus(); return; }
+    if (e.target.closest && e.target.closest('[data-enq-clear]')) api.clear();
+  });
+  window.addEventListener('storage', function (e) { if (e.key === KEY) render(); });
+  render();
+})();
+
+/* Brochure request: shows the download only after the enquiry was accepted */
+(function () {
+  'use strict';
+  var form = document.getElementById('brochure-form');
+  if (!form) return;
+  var started = Date.now();
+  var ok = document.getElementById('brochure-ok');
+  var err = document.getElementById('brochure-error');
+  var btn = form.querySelector('[type="submit"]');
+  var fallback = form.getAttribute('data-fallback') || '';
+
+  function fieldError(field, msg) {
+    var box = document.getElementById(field.id + '-error');
+    if (msg) { field.setAttribute('aria-invalid', 'true'); field.setAttribute('aria-describedby', box.id); box.textContent = msg; box.hidden = false; }
+    else { field.removeAttribute('aria-invalid'); field.removeAttribute('aria-describedby'); box.textContent = ''; box.hidden = true; }
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    err.hidden = true;
+    var n = form.elements['name'], m = form.elements['email'];
+    var bad = null;
+    fieldError(n, n.value.trim() ? '' : 'Enter your name.');
+    var mailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m.value.trim());
+    fieldError(m, mailOk ? '' : (m.value.trim() ? 'Enter an email address like name@company.com.' : 'Enter your email address.'));
+    bad = !n.value.trim() ? n : (!mailOk ? m : null);
+    if (bad) { bad.focus(); return; }
+
+    var data = {
+      name: n.value.trim(), company: form.elements['company'].value.trim(), email: m.value.trim(),
+      phone: form.elements['phone'].value.trim(), interest: 'brochure', brochure: true,
+      message: 'Brochure request from the Downloads page.',
+      hp: form.elements['hp_field'].value, elapsed: Date.now() - started
+    };
+    btn.disabled = true;
+    var label = btn.textContent;
+    btn.textContent = 'Sending';
+    var ctl = new AbortController();
+    var timer = setTimeout(function () { ctl.abort(); }, 20000);
+    fetch(form.getAttribute('action'), { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data), signal: ctl.signal })
+      .then(function (res) { return res.json().catch(function () { return {}; }).then(function (b) { return { res: res, body: b }; }); })
+      .then(function (r) {
+        if (!(r.res.ok && r.body && r.body.ok === true)) throw new Error((r.body && r.body.error) || 'failed');
+        form.hidden = true;
+        var ready = !!r.body.downloadUrl;
+        var link = ok.querySelector('[data-brochure-link]');
+        ok.querySelector('[data-brochure-ready]').hidden = !ready;
+        ok.querySelector('[data-brochure-queued]').hidden = ready;
+        if (ready) link.href = r.body.downloadUrl;
+        ok.hidden = false;
+        ok.focus();
+      })
+      .catch(function (x) {
+        var msg = x && x.message && x.message !== 'failed' && x.name !== 'AbortError' && x.name !== 'TypeError' ? x.message + ' ' : '';
+        err.querySelector('p').textContent = msg + 'Your request was not sent. Please try again, or contact us directly: ' + fallback;
+        err.hidden = false;
+        err.focus();
+      })
+      .then(function () { clearTimeout(timer); btn.disabled = false; btn.textContent = label; });
+  });
+})();
+
+/* Downloads: filter document cards by type */
+(function () {
+  'use strict';
+  var chips = document.querySelectorAll('[data-doc-cat]');
+  if (!chips.length) return;
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () {
+      var cat = c.getAttribute('data-doc-cat');
+      chips.forEach(function (x) { var on = x === c; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+      document.querySelectorAll('[data-doc-type]').forEach(function (card) {
+        card.hidden = cat !== 'All' && card.getAttribute('data-doc-type') !== cat;
+      });
+    });
+  });
 })();

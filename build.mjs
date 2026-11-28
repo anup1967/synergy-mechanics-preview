@@ -2,7 +2,7 @@
 // Static site build. No dependencies. Node 18+.
 //   node build.mjs             production build  -> dist/
 //   node build.mjs --preview   preview build     -> dist-preview/  (shows items pending company confirmation)
-import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, readdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { pumpArt, icons } from './src/art.mjs';
@@ -24,6 +24,9 @@ const products = readdirSync(join(ROOT, 'content/products'))
 const brandData = read('content/brands.json');
 import { createHash } from 'node:crypto';
 const assetVer = createHash('md5').update(readFileSync(join(ROOT, 'src/main.css'))).update(readFileSync(join(ROOT, 'src/main.js'))).digest('hex').slice(0, 8);
+const faq = read('content/faq.json');
+const dl = read('content/downloads.json');
+const brochureReady = existsSync(join(ROOT, 'public/private-downloads/synergy-brochure.pdf'));
 const year = new Date().getFullYear();
 const today = new Date().toISOString().slice(0, 10);
 
@@ -101,6 +104,7 @@ ${robots}
 <link rel="preload" href="/fonts/Lora-Variable.woff" as="font" type="font/woff" crossorigin>
 <script src="/js/flag.js"></script>
 <link rel="stylesheet" href="/css/main.css?v=${assetVer}">
+<meta name="sm-products" content="${esc(JSON.stringify(enqTitles))}">
 ${extraHead}
 </head>
 <body>
@@ -135,6 +139,7 @@ ${body}
         <ul>
           <li><a href="/about/">About</a></li>
           <li><a href="/quality-support/">Quality and support</a></li>
+          <li><a href="/downloads/">Downloads</a></li>
           <li><a href="/inclusion/">Inclusion and community</a></li>
           <li><a href="/contact/">Contact</a></li>
         </ul>
@@ -271,7 +276,7 @@ const productTile = (p, i) => {
       <h3><a href="/solutions/${p.slug}/">${esc(p.title)}</a></h3>
       <p>${esc(p.lead)}</p>
       ${tags.length ? `<ul class="ptile-tags">${tags.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
-      <div class="ptile-actions"><a class="ptile-link" href="/solutions/${p.slug}/">View details <span aria-hidden="true">→</span></a><a class="ptile-enq" href="/contact/?product=${esc(p.slug)}">Enquire</a></div>
+      <div class="ptile-actions"><a class="ptile-link" href="/solutions/${p.slug}/">View details <span aria-hidden="true">→</span></a><a class="ptile-enq nojs-only" href="/contact/?product=${esc(p.slug)}">Enquire</a>${enqBtn(p.slug, 'ptile-enq')}</div>
     </div></li>`;
 };
 const productFinder = () => { const f = home.finder; return `<section class="finder section" id="products" aria-labelledby="finder-h">
@@ -293,6 +298,15 @@ const trustedSection = () => { const t = home.trusted; const list = t.names.map(
   return `<section class="trusted section" aria-labelledby="trusted-h"><div class="wrap"><div class="why-head" data-reveal><p class="kicker">Our customers</p><h2 id="trusted-h">${esc(t.heading)}</h2></div></div>
   <div class="marquee" aria-label="${esc(list.map((c) => c.name).join(', '))}"><ul class="marquee-track">${list.map((c) => item(c, false)).join('')}${list.map((c) => item(c, true)).join('')}</ul></div></section>`; };
 const missionVision = () => `<div class="mv"><article><h3>${esc(home.mission.title)}</h3><p>${esc(home.mission.text)}</p></article><article><h3>${esc(home.vision.title)}</h3><p>${esc(home.vision.text)}</p></article></div>`;
+
+const enqTitles = Object.fromEntries(products.map((p) => [p.slug, p.title.replace('™', '')]));
+const enqBtn = (slug, cls = '') => `<button type="button" class="enq-btn js-only ${cls}" data-enq-add="${esc(slug)}" aria-pressed="false"><span class="enq-plus" aria-hidden="true">+</span><span class="enq-label">Add to enquiry</span></button>`;
+const faqSection = () => `<section class="faq section" id="faq" aria-labelledby="faq-h"><div class="wrap faq-grid">
+  <div class="why-head" data-reveal><p class="kicker">FAQ</p><h2 id="faq-h">Questions, answered</h2><p class="lead">${esc(faq.intro)}</p></div>
+  <div class="faq-list" data-reveal>${faq.items.map((f, i) => `<details class="faq-item"${i === 0 ? ' open' : ''}><summary><span>${esc(f.q)}</span><span class="faq-mark" aria-hidden="true"></span></summary><div class="faq-a"><p>${esc(f.a)}</p></div></details>`).join('')}</div>
+</div></section>`;
+const faqLd = () => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) })}</script>`;
+const brochureStrip = () => `<section class="brochure-strip"><div class="wrap brochure-grid"><div><p class="kicker">Brochure</p><h2>${esc(dl.brochure.title)}</h2><p>${esc(brochureReady ? dl.brochure.text : dl.brochure.soon)}</p></div><a class="btn" href="/downloads/#brochure">${brochureReady ? 'Get the brochure' : 'Request the brochure'}</a></div></section>`;
 
 /* ---------- pages ---------- */
 const out = [];
@@ -323,7 +337,7 @@ add('/', layout({
   title: home.title,
   description: home.metaDescription,
   current: '/',
-  extraHead: `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: site.name, url: site.domain })}</script>`,
+  extraHead: `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: site.name, url: site.domain })}</script>${faqLd()}`,
   body: `
 <div class="dark-stage">
 <section class="hero">
@@ -389,6 +403,8 @@ ${trustedSection()}
     </div>
   </div>
 </section>
+${faqSection()}
+${brochureStrip()}
 ${cta(home.cta)}`
 }));
 
@@ -426,7 +442,7 @@ for (const b of brandData.brands) {
       <p>${esc(p.lead)}</p>
       ${p.materials ? `<h4>Materials</h4>${items(p.materials)}` : ''}
       ${p.options ? `<h4>Options and sizes</h4>${items(p.options)}` : ''}
-      <div class="actions"><a class="btn btn-ghost" href="/solutions/${p.slug}/">Full details</a> <a class="btn" href="/contact/?product=${esc(p.slug)}">Enquire about this</a></div>
+      <div class="actions"><a class="btn btn-ghost" href="/solutions/${p.slug}/">Full details</a> <a class="btn nojs-only" href="/contact/?product=${esc(p.slug)}">Enquire about this</a>${enqBtn(p.slug, 'enq-solid')}</div>
     </div></article>`;
   const specs = items(b.specs);
   const sizes = items(b.sizes, 'one');
@@ -493,7 +509,7 @@ for (const p of products) {
       <div>
         <h1>${esc(p.title).replace(/(\S+-\S+)/g, '<span class="nb">$1</span>')}</h1>
         <p class="lead">${esc(p.lead)}</p>
-        <div class="actions"><a class="btn" href="/contact/?product=${p.slug === 'mixing' ? 'mixing' : p.slug}">Ask about this solution</a></div>
+        <div class="actions"><a class="btn" href="/contact/?product=${p.slug === 'mixing' ? 'mixing' : p.slug}">Ask about this solution</a>${enqBtn(p.slug, 'enq-ghost')}<a class="btn btn-ghost" href="/contact/?product=${p.slug}&topic=datasheet">Request datasheet</a></div>
       </div>
       ${productPhoto(p.slug)}
     </div>
@@ -605,6 +621,11 @@ add('/contact/', layout({
           <div class="field"><label for="f-email">Email <span class="hint">(required)</span></label><input id="f-email" name="email" type="email" autocomplete="email" required maxlength="200"><p class="error" id="f-email-error" hidden></p></div>
           <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="40"></div>
         </div>
+        <fieldset id="enquiry-list" class="enq-box" data-titles="${esc(JSON.stringify(enqTitles))}" hidden>
+          <legend>Products in your enquiry</legend>
+          <ul data-enq-items></ul>
+          <p class="enq-box-foot"><a href="/solutions/">Add more products</a> <button type="button" class="linklike" data-enq-clear>Clear list</button></p>
+        </fieldset>
         <div class="field"><label for="f-interest">What are you interested in?</label><select id="f-interest" name="interest"><option value="">Choose one (optional)</option>${interestOptions}</select></div>
         <div class="field"><label for="f-message">Your message <span class="hint">(required). Include the application, fluid and quantities if you can.</span></label><textarea id="f-message" name="message" required maxlength="5000"></textarea><p class="error" id="f-message-error" hidden></p></div>
         <div class="hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="hp_field" tabindex="-1" autocomplete="off"></label></div>
@@ -627,6 +648,71 @@ add('/contact/', layout({
       ${mapEmbed(site.contact.factory.name, site.contact.factory.lines)}
     </aside>
   </div>
+</section>`
+}));
+
+
+// Downloads
+const dlDir = join(ROOT, 'public/downloads');
+const prettyName = (f) => f.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim().replace(/^./, (c) => c.toUpperCase());
+const guessType = (f) => (/data[- _]?sheet/i.test(f) ? 'Datasheets' : /cata?logue?/i.test(f) ? 'Catalogues' : /(quality|certificate|iso|gmp|validation)/i.test(f) ? 'Quality' : /form/i.test(f) ? 'Forms' : 'Documents');
+const fmtSize = (n) => (n > 1048576 ? `${(n / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
+const listed = dl.documents.filter((d) => d.file && existsSync(join(ROOT, 'public', d.file.replace(/^\//, ''))));
+const listedFiles = new Set(listed.map((d) => d.file.replace(/^\/downloads\//, '')));
+const dropped = existsSync(dlDir)
+  ? readdirSync(dlDir).filter((f) => /\.(pdf|docx?|xlsx?|zip)$/i.test(f) && !listedFiles.has(f)).map((f) => ({ title: prettyName(f), type: guessType(f), file: `/downloads/${f}` }))
+  : [];
+const docs = [...listed, ...dropped].map((d) => ({ ...d, size: fmtSize(statSync(join(ROOT, 'public', d.file.replace(/^\//, ''))).size), ext: d.file.split('.').pop().toUpperCase() }));
+const docTypes = [...new Set(docs.map((d) => d.type))];
+const requestLinks = products.map((p) => `<li><a href="/contact/?product=${esc(p.slug)}&amp;topic=datasheet">${esc(enqTitles[p.slug])}</a></li>`).join('');
+add('/downloads/', layout({
+  path: '/downloads/',
+  title: dl.title,
+  description: dl.metaDescription,
+  current: '/downloads/',
+  body: `
+<section class="page-head"><div class="wrap"><h1>${esc(dl.title)}</h1><p class="lead">${esc(dl.lead)}</p></div></section>
+<section class="wrap dl-section" id="brochure" aria-labelledby="brochure-h">
+  <div class="dl-brochure">
+    <div class="dl-brochure-copy">
+      <p class="kicker">Brochure</p>
+      <h2 id="brochure-h">${esc(dl.brochure.title)}</h2>
+      <p>${esc(brochureReady ? dl.brochure.text : dl.brochure.soon)}</p>
+      ${brochureReady ? '' : '<p class="dl-note">The brochure is not published yet. Your details are still sent to our team so nobody has to chase you.</p>'}
+    </div>
+    <div class="dl-brochure-form">
+      <div id="brochure-ok" class="status status-ok" role="status" tabindex="-1" hidden>
+        <h2>Thank you</h2>
+        <div data-brochure-ready hidden><p>Your brochure is ready. The link works for the next 15 minutes; request it again if it expires.</p><p><a class="btn" data-brochure-link href="#" download>Download the brochure (PDF)</a></p></div>
+        <p data-brochure-queued hidden>We received your details. We will email the brochure to the address you gave as soon as it is ready.</p>
+      </div>
+      <div id="brochure-error" class="status status-error" role="alert" tabindex="-1" hidden><h2>Request not sent</h2><p></p></div>
+      <form id="brochure-form" class="form" method="post" action="${site.formEndpoint}" novalidate data-fallback="${esc(fallbackText)}">
+        <input type="hidden" name="interest" value="brochure"><input type="hidden" name="brochure" value="true"><input type="hidden" name="message" value="Brochure request from the Downloads page.">
+        <div class="form-row">
+          <div class="field"><label for="b-name">Full name <span class="hint">(required)</span></label><input id="b-name" name="name" type="text" autocomplete="name" required maxlength="120"><p class="error" id="b-name-error" hidden></p></div>
+          <div class="field"><label for="b-email">Email <span class="hint">(required)</span></label><input id="b-email" name="email" type="email" autocomplete="email" required maxlength="200"><p class="error" id="b-email-error" hidden></p></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="b-company">Company</label><input id="b-company" name="company" type="text" autocomplete="organization" maxlength="160"></div>
+          <div class="field"><label for="b-phone">Phone</label><input id="b-phone" name="phone" type="tel" autocomplete="tel" maxlength="40"></div>
+        </div>
+        <div class="hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="hp_field" tabindex="-1" autocomplete="off"></label></div>
+        <div><button class="btn" type="submit">${brochureReady ? 'Get the brochure' : 'Request the brochure'}</button></div>
+        <p class="dl-fine">We use your details only to answer this request.</p>
+      </form>
+    </div>
+  </div>
+</section>
+<section class="wrap dl-section" aria-labelledby="docs-h">
+  <h2 id="docs-h">Product documents</h2>
+  ${docs.length ? `
+  <div class="dl-tools js-only">${['All', ...docTypes].map((t, i) => `<button type="button" class="chip${i === 0 ? ' is-on' : ''}" data-doc-cat="${esc(t)}" aria-pressed="${i === 0}">${esc(t)}</button>`).join('')}</div>
+  <ul class="dl-grid">${docs.map((d) => `<li class="dl-card" data-doc-type="${esc(d.type)}"><span class="dl-ext">${esc(d.ext)}</span><div><h3>${esc(d.title)}</h3><p>${esc(d.type)} · ${esc(d.size)}</p></div><a class="btn btn-ghost" href="${esc(d.file)}" download>Download</a></li>`).join('')}</ul>`
+  : `<div class="dl-empty"><p><strong>No documents are published here yet.</strong> Datasheets and quality documents are issued per product, so ask for the ones you need and we will send them.</p></div>`}
+  <h3 class="dl-req-h">Request a datasheet or document</h3>
+  <p class="dl-req-t">${esc(dl.requestText)}</p>
+  <ul class="dl-req">${requestLinks}</ul>
 </section>`
 }));
 
@@ -678,7 +764,7 @@ const indexable = out.filter((p) => !['/privacy/', '/terms/'].includes(p.path));
 if (PREVIEW) {
   writeFileSync(join(OUT, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
 } else {
-  writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${site.domain}/sitemap.xml\n`);
+  writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /private-downloads/\n\nSitemap: ${site.domain}/sitemap.xml\n`);
   writeFileSync(
     join(OUT, 'sitemap.xml'),
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexable

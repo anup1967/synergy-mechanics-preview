@@ -9,6 +9,7 @@
     "dev": "node build.mjs && node scripts/dev-server.mjs dist 8788"
   },
   "private": true,
+  "type": "module",
   "engines": {
     "node": ">=18"
   }

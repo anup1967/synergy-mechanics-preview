@@ -11,6 +11,17 @@ import { pathToFileURL } from 'node:url';
 const dir = resolve(process.argv[2] || 'dist');
 const port = Number(process.argv[3] || 8788);
 const { onRequestPost } = await import(pathToFileURL(resolve('functions/api/contact.js')).href);
+const { onRequest: guard } = await import(pathToFileURL(resolve('functions/_middleware.js')).href);
+
+// Stand-in for Cloudflare's env.ASSETS: serves files straight from the built folder.
+const ASSETS = {
+  async fetch(req) {
+    try {
+      const body = await readFile(join(dir, new URL(req.url).pathname));
+      return new Response(req.method === 'HEAD' ? null : body, { status: 200, headers: { 'Content-Type': 'application/pdf' } });
+    } catch { return new Response('Not found', { status: 404, headers: { 'Content-Type': 'text/html' } }); }
+  }
+};
 
 if (process.env.MOCK_PROVIDER) {
   const real = globalThis.fetch;
@@ -25,7 +36,7 @@ if (process.env.MOCK_PROVIDER) {
   };
 }
 
-const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff': 'font/woff', '.txt': 'text/plain', '.xml': 'application/xml' };
+const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff': 'font/woff', '.txt': 'text/plain', '.xml': 'application/xml', '.pdf': 'application/pdf', '.webp': 'image/webp', '.json': 'application/json' };
 
 http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host}`);
@@ -34,7 +45,15 @@ http.createServer(async (req, res) => {
     const chunks = [];
     for await (const c of req) chunks.push(c);
     const request = new Request(url, { method: 'POST', headers: req.headers, body: Buffer.concat(chunks) });
-    const r = await onRequestPost({ request, env: process.env });
+    const r = await onRequestPost({ request, env: { ...process.env, ASSETS } });
+    res.writeHead(r.status, Object.fromEntries(r.headers));
+    return res.end(Buffer.from(await r.arrayBuffer()));
+  }
+  if (url.pathname.startsWith('/private-downloads/')) {
+    const r = await guard({
+      request: new Request(url), env: process.env,
+      next: async () => ASSETS.fetch(new Request(url)).then(async (a) => a.ok ? new Response(await readFile(join(dir, url.pathname)), { status: 200, headers: { 'Content-Type': 'application/pdf' } }) : a)
+    });
     res.writeHead(r.status, Object.fromEntries(r.headers));
     return res.end(Buffer.from(await r.arrayBuffer()));
   }
