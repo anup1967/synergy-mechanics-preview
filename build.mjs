@@ -100,7 +100,7 @@ ${robots}
 <meta property="og:image" content="${url('/og.png')}">
 <meta property="og:image:alt" content="Synergy Mechanics: fluid handling for BioPharma">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#000a4b">
+<meta name="theme-color" content="#101c37">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/InterDisplay-ExtraBold.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="/fonts/Lora-Variable.woff" as="font" type="font/woff" crossorigin>
@@ -216,7 +216,7 @@ function pathDiagram() {
     .join('');
   return `<ol class="path" aria-label="Solution families, shown in the order they appear along a typical fluid path">
     <svg class="path-ribbon path-ribbon-wide" viewBox="0 0 1200 92" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-      <defs><linearGradient id="ribbon-surface" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4e8f4"/><stop offset=".18" stop-color="#022da7"/><stop offset=".5" stop-color="#000e69"/><stop offset=".78" stop-color="#000940"/><stop offset="1" stop-color="#022da7"/></linearGradient><linearGradient id="ribbon-glint"><stop stop-color="#022da7"/><stop offset=".45" stop-color="#ffffff"/><stop offset="1" stop-color="#d4e8f4"/></linearGradient></defs>
+      <defs><linearGradient id="ribbon-surface" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dce1ec"/><stop offset=".18" stop-color="#1e2b8b"/><stop offset=".5" stop-color="#16274d"/><stop offset=".78" stop-color="#0e182f"/><stop offset="1" stop-color="#1e2b8b"/></linearGradient><linearGradient id="ribbon-glint"><stop stop-color="#1e2b8b"/><stop offset=".45" stop-color="#ffffff"/><stop offset="1" stop-color="#dce1ec"/></linearGradient></defs>
       <path class="ribbon-shadow" d="M25 39 C80 39 95 18 155 18 S230 50 265 39 S340 20 395 29 S470 51 505 39 S580 18 635 29 S710 51 745 39 S820 18 875 29 S950 51 985 39 S1060 18 1175 39"/>
       <path class="ribbon-body" d="M25 35 C80 35 95 14 155 14 S230 46 265 35 S340 16 395 25 S470 47 505 35 S580 14 635 25 S710 47 745 35 S820 14 875 25 S950 47 985 35 S1060 14 1175 35"/>
       <path class="ribbon-edge" d="M25 31 C80 31 95 10 155 10 S230 42 265 31 S340 12 395 21 S470 43 505 31 S580 10 635 21 S710 43 745 31 S820 10 875 21 S950 43 985 31 S1060 10 1175 31"/>
@@ -226,7 +226,7 @@ function pathDiagram() {
       <path class="ribbon-bubbles" d="M25 35 C80 35 95 14 155 14 S230 46 265 35 S340 16 395 25 S470 47 505 35 S580 14 635 25 S710 47 745 35 S820 14 875 25 S950 47 985 35 S1060 14 1175 35"/>
     </svg>
     <svg class="path-ribbon path-ribbon-tall" viewBox="0 0 100 600" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-      <defs><linearGradient id="ribbon-surface-tall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d4e8f4"/><stop offset=".2" stop-color="#022da7"/><stop offset=".52" stop-color="#000e69"/><stop offset=".8" stop-color="#000940"/><stop offset="1" stop-color="#022da7"/></linearGradient><linearGradient id="ribbon-glint-tall"><stop stop-color="#022da7"/><stop offset=".45" stop-color="#ffffff"/><stop offset="1" stop-color="#d4e8f4"/></linearGradient></defs>
+      <defs><linearGradient id="ribbon-surface-tall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#dce1ec"/><stop offset=".2" stop-color="#1e2b8b"/><stop offset=".52" stop-color="#16274d"/><stop offset=".8" stop-color="#0e182f"/><stop offset="1" stop-color="#1e2b8b"/></linearGradient><linearGradient id="ribbon-glint-tall"><stop stop-color="#1e2b8b"/><stop offset=".45" stop-color="#ffffff"/><stop offset="1" stop-color="#dce1ec"/></linearGradient></defs>
       <path class="ribbon-shadow" d="M34 0 C34 40 62 55 62 95 S28 145 34 195 S62 245 62 295 S28 345 34 395 S62 445 62 495 S34 550 34 600"/>
       <path class="ribbon-body" d="M30 0 C30 40 58 55 58 95 S24 145 30 195 S58 245 58 295 S24 345 30 395 S58 445 58 495 S30 550 30 600"/>
       <path class="ribbon-edge" d="M26 0 C26 40 54 55 54 95 S20 145 26 195 S54 245 54 295 S20 345 26 395 S54 445 54 495 S26 550 26 600"/>
@@ -289,7 +289,7 @@ const productTile = (p, i) => {
 };
 
 const brochureCard = () => `<div class="brochure-card" data-reveal>
-  <svg class="bc-doc" viewBox="0 0 120 150" aria-hidden="true" focusable="false"><defs><linearGradient id="bc-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1013f0"/><stop offset="1" stop-color="#4cc6fe"/></linearGradient></defs><g class="bc-back"><rect x="26" y="14" width="78" height="108" rx="8" fill="#cfedff"/></g><g class="bc-front"><rect x="14" y="22" width="78" height="108" rx="8" fill="url(#bc-g)"/><circle cx="53" cy="62" r="17" fill="none" stroke="#fff" stroke-width="3" opacity=".9"/><ellipse cx="53" cy="62" rx="7" ry="17" fill="none" stroke="#65f7d5" stroke-width="3"/><rect x="28" y="96" width="50" height="5" rx="2.5" fill="#fff" opacity=".9"/><rect x="28" y="108" width="34" height="5" rx="2.5" fill="#fff" opacity=".6"/></g></svg>
+  <svg class="bc-doc" viewBox="0 0 120 150" aria-hidden="true" focusable="false"><defs><linearGradient id="bc-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1013f0"/><stop offset="1" stop-color="#4cc6fe"/></linearGradient></defs><g class="bc-back"><rect x="26" y="14" width="78" height="108" rx="8" fill="#e0e4ee"/></g><g class="bc-front"><rect x="14" y="22" width="78" height="108" rx="8" fill="url(#bc-g)"/><circle cx="53" cy="62" r="17" fill="none" stroke="#fff" stroke-width="3" opacity=".9"/><ellipse cx="53" cy="62" rx="7" ry="17" fill="none" stroke="#65f7d5" stroke-width="3"/><rect x="28" y="96" width="50" height="5" rx="2.5" fill="#fff" opacity=".9"/><rect x="28" y="108" width="34" height="5" rx="2.5" fill="#fff" opacity=".6"/></g></svg>
   <div class="bc-copy"><p class="kicker">Brochure</p><h3>${esc(dl.brochure.title)}</h3><p>${esc(brochureReady ? dl.brochure.text : dl.brochure.soon)}</p></div>
   <a class="btn" href="/downloads/#brochure">${brochureReady ? 'Get the brochure' : 'Request the brochure'}</a>
 </div>`;
@@ -355,7 +355,7 @@ const incIcons = {
   people: '<circle cx="9" cy="8" r="3.2"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.2c2.6.2 4.5 2 4.5 5.3"/>',
   spark: '<path d="M12 2l2.2 6.3L21 10l-6.8 1.7L12 18l-2.2-6.3L3 10l6.8-1.7z"/>'
 };
-const lightEmblem = (id = 'lt') => `<svg class="light" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><defs><radialGradient id="${id}-glow"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" stop-color="#7fcbee" stop-opacity=".55"/><stop offset="1" stop-color="#022da7" stop-opacity="0"/></radialGradient><radialGradient id="${id}-core" cx=".4" cy=".35"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#022da7"/></radialGradient></defs>
+const lightEmblem = (id = 'lt') => `<svg class="light" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><defs><radialGradient id="${id}-glow"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" stop-color="#7fcbee" stop-opacity=".55"/><stop offset="1" stop-color="#1e2b8b" stop-opacity="0"/></radialGradient><radialGradient id="${id}-core" cx=".4" cy=".35"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#1e2b8b"/></radialGradient></defs>
 <circle class="light-glow" cx="100" cy="100" r="96" fill="url(#${id}-glow)"/><circle class="light-wave lw1" cx="100" cy="100" r="40"/><circle class="light-wave lw2" cx="100" cy="100" r="40"/>
 <g class="light-rays">${Array.from({ length: 16 }, (_, i) => `<line x1="100" y1="${i % 2 ? 40 : 34}" x2="100" y2="${i % 2 ? 26 : 12}" transform="rotate(${i * 22.5} 100 100)"/>`).join('')}</g><circle cx="100" cy="100" r="26" fill="url(#${id}-core)"/></svg>`;
 const roshiniGlimpse = () => { const c = home.inclusion; const r = c.roshini; return `<section class="glimpse on-dark" id="inclusion" aria-labelledby="inc-h">
