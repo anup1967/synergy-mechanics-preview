@@ -216,7 +216,7 @@ function pathDiagram() {
     .join('');
   return `<ol class="path" aria-label="Solution families, shown in the order they appear along a typical fluid path">
     <svg class="path-ribbon path-ribbon-wide" viewBox="0 0 1200 92" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-      <defs><linearGradient id="ribbon-surface" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ff0dc"/><stop offset=".2" stop-color="#2eaf9d"/><stop offset=".5" stop-color="#0b6b78"/><stop offset=".8" stop-color="#05303c"/><stop offset="1" stop-color="#11837f"/></linearGradient><linearGradient id="ribbon-glint"><stop stop-color="#e8d49f"/><stop offset=".45" stop-color="#ffffff"/><stop offset="1" stop-color="#65f7d5"/></linearGradient></defs>
+      <defs><linearGradient id="ribbon-surface" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ad1d4"/><stop offset=".2" stop-color="#3aa3c1"/><stop offset=".5" stop-color="#007ea7"/><stop offset=".8" stop-color="#003249"/><stop offset="1" stop-color="#02597c"/></linearGradient><linearGradient id="ribbon-glint"><stop stop-color="#80ced7"/><stop offset=".45" stop-color="#ffffff"/><stop offset="1" stop-color="#9ad1d4"/></linearGradient></defs>
       <path class="ribbon-shadow" d="M25 39 C80 39 95 18 155 18 S230 50 265 39 S340 20 395 29 S470 51 505 39 S580 18 635 29 S710 51 745 39 S820 18 875 29 S950 51 985 39 S1060 18 1175 39"/>
       <path class="ribbon-body" d="M25 35 C80 35 95 14 155 14 S230 46 265 35 S340 16 395 25 S470 47 505 35 S580 14 635 25 S710 47 745 35 S820 14 875 25 S950 47 985 35 S1060 14 1175 35"/>
       <path class="ribbon-edge" d="M25 31 C80 31 95 10 155 10 S230 42 265 31 S340 12 395 21 S470 43 505 31 S580 10 635 21 S710 43 745 31 S820 10 875 21 S950 43 985 31 S1060 10 1175 31"/>
@@ -226,7 +226,7 @@ function pathDiagram() {
       <path class="ribbon-bubbles" d="M25 35 C80 35 95 14 155 14 S230 46 265 35 S340 16 395 25 S470 47 505 35 S580 14 635 25 S710 47 745 35 S820 14 875 25 S950 47 985 35 S1060 14 1175 35"/>
     </svg>
     <svg class="path-ribbon path-ribbon-tall" viewBox="0 0 100 600" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-      <defs><linearGradient id="ribbon-surface-tall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7ff0dc"/><stop offset=".2" stop-color="#2eaf9d"/><stop offset=".5" stop-color="#0b6b78"/><stop offset=".8" stop-color="#05303c"/><stop offset="1" stop-color="#11837f"/></linearGradient><linearGradient id="ribbon-glint-tall"><stop stop-color="#e8d49f"/><stop offset=".45" stop-color="#ffffff"/><stop offset="1" stop-color="#65f7d5"/></linearGradient></defs>
+      <defs><linearGradient id="ribbon-surface-tall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9ad1d4"/><stop offset=".2" stop-color="#3aa3c1"/><stop offset=".5" stop-color="#007ea7"/><stop offset=".8" stop-color="#003249"/><stop offset="1" stop-color="#02597c"/></linearGradient><linearGradient id="ribbon-glint-tall"><stop stop-color="#80ced7"/><stop offset=".45" stop-color="#ffffff"/><stop offset="1" stop-color="#9ad1d4"/></linearGradient></defs>
       <path class="ribbon-shadow" d="M34 0 C34 40 62 55 62 95 S28 145 34 195 S62 245 62 295 S28 345 34 395 S62 445 62 495 S34 550 34 600"/>
       <path class="ribbon-body" d="M30 0 C30 40 58 55 58 95 S24 145 30 195 S58 245 58 295 S24 345 30 395 S58 445 58 495 S30 550 30 600"/>
       <path class="ribbon-edge" d="M26 0 C26 40 54 55 54 95 S20 145 26 195 S54 245 54 295 S20 345 26 395 S54 445 54 495 S26 550 26 600"/>
