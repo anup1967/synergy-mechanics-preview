@@ -20,6 +20,7 @@ const products = readdirSync(join(ROOT, 'content/products'))
   .sort()
   .map((f) => read(`content/products/${f}`));
 
+const brandData = read('content/brands.json');
 const year = new Date().getFullYear();
 const today = new Date().toISOString().slice(0, 10);
 
@@ -65,7 +66,7 @@ function layout({ path, title, description, body, noindex = false, ogTitle, extr
   const nav = site.nav
     .map((n) => `<li><a href="${n.href}"${current === n.href ? ' aria-current="page"' : ''}>${esc(n.label)}</a></li>`)
     .join('');
-  const solLinks = products.map((p) => `<li><a href="/solutions/${p.slug}/">${esc(p.title)}</a></li>`).join('');
+  const solLinks = brandData.brands.map((b) => `<li><a href="/solutions/${b.slug}/">${esc(b.name)}</a></li>`).join('') + products.map((p) => `<li><a href="/solutions/${p.slug}/">${esc(p.title)}</a></li>`).join('');
   const turnstile = site.turnstileSiteKey && path === '/contact/' ? '<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>' : '';
 
   return `<!doctype html>
@@ -308,8 +309,26 @@ ${cta(home.cta)}
 ${pendingBlock(home.pendingProof)}`
 }));
 
-// Solutions overview
+// Solutions overview: three brand columns
 const sol = pages.solutions;
+const famList = (b) => b.families.map((slug) => bySlug[slug]);
+const brandColumn = (b) => {
+  const fams = famList(b);
+  return `<li class="brand-col brand-${b.slug}">
+    <a class="brand-col-media" href="/solutions/${b.slug}/" tabindex="-1" aria-hidden="true"><span class="brand-imgs">${fams.map((p) => `<img src="${esc(productImage(p.slug))}" alt="" loading="eager" decoding="async">`).join('')}</span></a>
+    <div class="brand-col-body">
+      <p class="brand-kicker">${esc(b.kicker)}</p>
+      <h2><a href="/solutions/${b.slug}/">${esc(b.name)}</a></h2>
+      <p>${esc(b.short)}</p>
+      <ul class="brand-fams">${fams.map((p) => `<li><a href="/solutions/${p.slug}/">${esc(p.title)}</a></li>`).join('')}</ul>
+      <a class="btn brand-more" href="/solutions/${b.slug}/">See ${esc(b.name)} <span aria-hidden="true">→</span></a>
+    </div>
+  </li>`;
+};
+const alsoBlock = () => {
+  const a = brandData.also;
+  return `<section class="brand-also" aria-labelledby="also-h"><div><h2 id="also-h">${esc(a.heading)}</h2><p>${esc(a.text)}</p></div><ul>${a.families.map((slug) => `<li><a href="/solutions/${slug}/">${esc(bySlug[slug].title)} <span aria-hidden="true">→</span></a></li>`).join('')}</ul></section>`;
+};
 add('/solutions/', layout({
   path: '/solutions/',
   title: sol.title,
@@ -319,15 +338,60 @@ add('/solutions/', layout({
 <section class="page-head">
   <div class="wrap">
     <h1>${esc(sol.title)}</h1>
-    <p class="lead">${esc(sol.lead)}</p>
+    <p class="lead">${esc(brandData.intro)}</p>
   </div>
 </section>
 <section class="wrap solutions-overview" style="padding-bottom:var(--section)">
-  ${rows()}
-  <p style="margin-top:2rem">${esc(sol.note)} <a href="/contact/">Contact us</a>.</p>
+  <ul class="brand-cols">${brandData.brands.map(brandColumn).join('')}</ul>
+  ${alsoBlock()}
+  <p class="brand-note">${esc(sol.note)} <a href="/contact/">Contact us</a>.</p>
+  <p class="brand-note"><small>Images are illustrative concept images, not photographs of actual products.</small></p>
 </section>
 ${cta(home.cta)}`
 }));
+
+// Brand pages
+for (const b of brandData.brands) {
+  const fams = famList(b);
+  const famSection = (p) => `<article class="brand-family" id="${esc(p.slug)}">
+    <figure class="brand-family-img"><img src="${esc(productImage(p.slug))}" alt="" loading="lazy" decoding="async"><figcaption>Illustrative concept image</figcaption></figure>
+    <div>
+      <h3>${esc(p.title)}</h3>
+      <p>${esc(p.lead)}</p>
+      ${p.materials ? `<h4>Materials</h4>${items(p.materials)}` : ''}
+      ${p.options ? `<h4>Options and sizes</h4>${items(p.options)}` : ''}
+      <div class="actions"><a class="btn btn-ghost" href="/solutions/${p.slug}/">Full details</a> <a class="btn" href="/contact/?product=${esc(p.slug)}">Enquire about this</a></div>
+    </div></article>`;
+  const specs = items(b.specs);
+  const sizes = items(b.sizes, 'one');
+  add(`/solutions/${b.slug}/`, layout({
+    path: `/solutions/${b.slug}/`,
+    title: b.title,
+    description: b.metaDescription,
+    current: '/solutions/',
+    body: `
+<section class="page-head brand-head">
+  <div class="wrap brand-head-grid">
+    <div>
+      <p class="brand-kicker"><a href="/solutions/">Solutions</a> / ${esc(b.kicker)}</p>
+      <h1>${esc(b.name)}</h1>
+      <p class="lead">${esc(b.lead)}</p>
+      <div class="actions"><a class="btn" href="/contact/?product=${esc(fams[0].slug)}">${esc(site.ctaLabel)}</a></div>
+    </div>
+    <div class="brand-head-imgs">${fams.map((p) => `<img src="${esc(productImage(p.slug))}" alt="" decoding="async">`).join('')}</div>
+  </div>
+</section>
+<section class="wrap section">
+  ${paras(b.about)}
+  <h2>Products</h2>
+  <div class="brand-families">${fams.map(famSection).join('')}</div>
+</section>
+${specs ? `<section class="wrap"><div class="rail"><h2>Key specifications</h2><div class="rail-body">${specs}</div></div></section>` : ''}
+${sizes ? `<section class="wrap"><div class="rail"><h2>Sizes</h2><div class="rail-body">${sizes}</div></div></section>` : ''}
+<section class="wrap" style="padding-block:var(--section)"><p><small>Images are illustrative concept images, not photographs of actual products. Other brands: ${brandData.brands.filter((o) => o.slug !== b.slug).map((o) => `<a href="/solutions/${o.slug}/">${esc(o.name)}</a>`).join(' · ')}.</small></p></section>
+${cta(home.cta)}`
+  }));
+}
 
 // Product pages
 for (const p of products) {

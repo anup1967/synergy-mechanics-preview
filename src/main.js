@@ -33,6 +33,26 @@
     sync();
   }
 
+
+  /* Solutions drop-down: hover on pointer devices (CSS), tap or keyboard toggle everywhere */
+  var subs = document.querySelectorAll('[data-has-sub]');
+  function setSub(li, open) {
+    li.classList.toggle('is-open', open);
+    var b = li.querySelector('.sub-toggle');
+    if (b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  subs.forEach(function (li) {
+    var b = li.querySelector('.sub-toggle');
+    if (!b) return;
+    b.addEventListener('click', function () { setSub(li, !li.classList.contains('is-open')); });
+    li.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && li.classList.contains('is-open')) { setSub(li, false); b.focus(); }
+    });
+  });
+  document.addEventListener('click', function (e) {
+    subs.forEach(function (li) { if (!li.contains(e.target)) setSub(li, false); });
+  });
+
   /* Pause or resume all animation on the page */
   var buttons = document.querySelectorAll('[data-motion-toggle]');
   var paused = false;

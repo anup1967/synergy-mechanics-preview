@@ -1,0 +1,73 @@
+{
+  "intro": "Synergy Mechanics brings three names together under one roof. Pick a brand to see its products, materials and size options.",
+  "also": {
+    "heading": "Also from Synergy Mechanics",
+    "text": "Fittings and hose assemblies that connect the rest of the fluid path.",
+    "families": ["gaskets-fittings", "hose-assemblies"]
+  },
+  "brands": [
+    {
+      "slug": "synsil",
+      "name": "SynSil",
+      "kicker": "Silicone tubing",
+      "short": "Platinum-cured silicone tubing for cost-sensitive BioPharma applications.",
+      "title": "SynSil silicone tubing",
+      "metaDescription": "SynSil platinum-cured silicone tubing from Synergy Mechanics, in standard and custom sizes for BioPharma fluid handling.",
+      "lead": "SynSil is our platinum-cured silicone tubing, made for applications where cost matters as much as cleanliness.",
+      "about": ["SynSil tubing is offered in standard sizes and in custom sizes, for transfer, pumping and dispensing in BioPharma processes."],
+      "families": ["synsil-silicone-tubing"],
+      "sizes": [
+        { "text": "Size table: inside diameter, outside diameter, wall thickness and hardness", "pending": "Add the real SynSil size chart and hardness range from Synergy's datasheet." }
+      ],
+      "specs": [
+        "Platinum-cured silicone",
+        "Standard sizes",
+        "Custom sizes",
+        { "text": "Temperature range and sterilisation methods", "pending": "Confirm from the SynSil datasheet." },
+        { "text": "Regulatory statements for the SynSil range", "pending": "Confirm which standards apply, with test reports." }
+      ]
+    },
+    {
+      "slug": "sanisure-usa",
+      "name": "SaniSure USA",
+      "kicker": "Tubing and mixing",
+      "short": "Pharma-grade tubing in five materials, and a single-use mixing platform, supplied from SaniSure USA.",
+      "title": "SaniSure USA products",
+      "metaDescription": "SaniSure USA pharma-grade tubing and mixing solutions supplied by Synergy Mechanics, in silicone, TPE, FEP, Kynar and PFA, with custom sizes.",
+      "lead": "We supply SaniSure USA pharma-grade tubing and single-use mixing for BioPharma processes.",
+      "about": ["Tubing comes in several materials and in custom sizes and cut lengths. The mixing platform is single-use, with stainless steel options for reusable systems."],
+      "families": ["pharma-grade-tubing", "mixing"],
+      "sizes": [
+        { "text": "Size table for each tubing material, and mixing volumes", "pending": "Add SaniSure's size charts and available mixing volumes." }
+      ],
+      "specs": [
+        "Platinum-cured silicone, TPE, FEP, Kynar and PFA tubing",
+        "Custom inside diameter, wall thickness and cut length",
+        "Single-use mixing platform",
+        { "text": "Brand name and logo permission from SaniSure", "pending": "Confirm Synergy may show the SaniSure name and logo, and the agreed wording." },
+        { "text": "Sterilisation and compliance by material", "pending": "Confirm per material, with supplier reports." }
+      ]
+    },
+    {
+      "slug": "arai-pumps",
+      "name": "ARAI Pumps",
+      "kicker": "Pumps",
+      "short": "Peristaltic and low-shear diaphragm pumps, with pump tubing to match.",
+      "title": "ARAI Pumps",
+      "metaDescription": "ARAI pumps from Synergy Mechanics: peristaltic and low-shear diaphragm pumps with matching pump tubing for BioPharma processes.",
+      "lead": "ARAI pumps move product gently and reliably, with pump tubing from our range to match.",
+      "about": ["The range covers peristaltic pumps and low-shear diaphragm pumps. Tell us the fluid, flow and pressure and we will help you choose."],
+      "families": ["pumps-pump-tubing"],
+      "sizes": [
+        { "text": "Models, flow ranges and head sizes", "pending": "Add the ARAI model list with flow range, pressure and connection sizes." }
+      ],
+      "specs": [
+        "Peristaltic pumps",
+        "Low-shear diaphragm pumps",
+        "Pump tubing, including silicone options",
+        { "text": "Brand name and logo permission from ARAI", "pending": "Confirm Synergy may show the ARAI name and logo, and the agreed wording." },
+        { "text": "Which pump models are stocked or built to order", "pending": "Confirm with Synergy." }
+      ]
+    }
+  ]
+}
