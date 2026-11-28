@@ -8,7 +8,7 @@
   var toggle = document.querySelector('[data-nav-toggle]');
   var nav = document.getElementById('site-nav');
   if (toggle && nav) {
-    var small = window.matchMedia('(max-width: 760px)');
+    var small = window.matchMedia('(max-width: 1000px)');
     var sync = function () {
       if (small.matches) {
         nav.hidden = toggle.getAttribute('aria-expanded') !== 'true';
@@ -319,4 +319,14 @@
         submitBtn.textContent = label;
       });
   });
+})();
+
+(function () {
+  /* Header condenses once the page is scrolled */
+  var hdr = document.querySelector('.site-header');
+  if (!hdr) return;
+  var ticking = false;
+  function on() { hdr.classList.toggle('is-scrolled', window.scrollY > 24); ticking = false; }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(on); } }, { passive: true });
+  on();
 })();

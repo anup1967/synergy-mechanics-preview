@@ -155,11 +155,11 @@ ${body}
       <ul>
         <li><a href="/privacy/">Privacy policy</a></li>
         <li><a href="/terms/">Terms of service</a></li>
-        <li class="motion-control"><button class="linklike" type="button" data-motion-toggle aria-pressed="false">Pause animation</button></li>
       </ul>
     </div>
   </div>
 </footer>
+${path === '/contact/' ? '' : `<div class="mbar" role="region" aria-label="Quick contact"><a class="mbar-call" href="tel:${site.contact.phones[0].tel}">Call</a><a class="mbar-mail" href="mailto:${site.contact.email}">Email</a><a class="mbar-enq" href="/contact/">${esc(site.ctaLabel)}</a></div>`}
 ${turnstile}
 <script src="/js/main.js?v=${assetVer}" defer></script>
 </body>
@@ -179,15 +179,15 @@ const cta = (c, href = '/contact/') => `
 const figure = (svg, caption) => `
 <figure class="panel">
   ${svg}
-  <figcaption>${esc(caption)} <span class="motion-control"><button class="linklike" type="button" data-motion-toggle aria-pressed="false">Pause animation</button></span></figcaption>
+  <figcaption>${esc(caption)}</figcaption>
 </figure>`;
 
 const completeProductImages = {
-  'pharma-grade-tubing': '/images/products/pharma-grade-tubing-complete.png',
-  'synsil-silicone-tubing': '/images/products/synsil-silicone-tubing-complete.png',
-  'mixing': '/images/products/mixing-complete.png',
-  'pumps-pump-tubing': '/images/products/pumps-pump-tubing-complete.png',
-  'hose-assemblies': '/images/products/hose-assemblies-complete.png'
+  'pharma-grade-tubing': '/images/products/pharma-grade-tubing-complete.webp',
+  'synsil-silicone-tubing': '/images/products/synsil-silicone-tubing-complete.webp',
+  'mixing': '/images/products/mixing-complete.webp',
+  'pumps-pump-tubing': '/images/products/pumps-pump-tubing-complete.webp',
+  'hose-assemblies': '/images/products/hose-assemblies-complete.webp'
 };
 const productImage = (slug) => completeProductImages[slug] || `/images/products/${slug}-cutout.webp`;
 
@@ -287,8 +287,11 @@ const productFinder = () => { const f = home.finder; return `<section class="fin
   </div>
 </section>`; };
 const statsBand = () => `<section class="stats" aria-label="Synergy Mechanics at a glance"><div class="wrap"><ul class="stats-grid">${home.stats.map((s) => `<li><span class="stat-num"><b data-count="${s.value}">${s.value}</b>${esc(s.suffix)}</span><span class="stat-label">${esc(s.label)}</span></li>`).join('')}</ul></div></section>`;
-const trustedSection = () => { const t = home.trusted; return `<section class="trusted section" aria-labelledby="trusted-h"><div class="wrap"><div class="why-head" data-reveal><p class="kicker">Our customers</p><h2 id="trusted-h">${esc(t.heading)}</h2></div></div>
-  <div class="marquee" aria-label="${esc(t.names.join(', '))}"><ul class="marquee-track">${[...t.names, ...t.names].map((n, i) => `<li${i >= t.names.length ? ' aria-hidden="true"' : ''}>${esc(n)}</li>`).join('')}</ul></div></section>`; };
+const clientLogo = (c) => { for (const ext of ['svg', 'png', 'webp', 'jpg']) if (existsSync(join(ROOT, `public/images/clients/${c.file}.${ext}`))) return `/images/clients/${c.file}.${ext}`; return ''; };
+const trustedSection = () => { const t = home.trusted; const list = t.names.map((c) => ({ name: c.name, src: clientLogo(c) }));
+  const item = (c, hidden) => `<li${hidden ? ' aria-hidden="true"' : ''}${c.src ? ' class="has-logo"' : ''}>${c.src ? `<img src="${c.src}" alt="${hidden ? '' : esc(c.name)}" loading="lazy" decoding="async">` : esc(c.name)}</li>`;
+  return `<section class="trusted section" aria-labelledby="trusted-h"><div class="wrap"><div class="why-head" data-reveal><p class="kicker">Our customers</p><h2 id="trusted-h">${esc(t.heading)}</h2></div></div>
+  <div class="marquee" aria-label="${esc(list.map((c) => c.name).join(', '))}"><ul class="marquee-track">${list.map((c) => item(c, false)).join('')}${list.map((c) => item(c, true)).join('')}</ul></div></section>`; };
 const missionVision = () => `<div class="mv"><article><h3>${esc(home.mission.title)}</h3><p>${esc(home.mission.text)}</p></article><article><h3>${esc(home.vision.title)}</h3><p>${esc(home.vision.text)}</p></article></div>`;
 
 /* ---------- pages ---------- */
@@ -341,13 +344,6 @@ ${statsBand()}
 </div>
 <div class="fade-to-light" aria-hidden="true"></div>
 ${productFinder()}
-<section class="section tint home-solutions">
-  <div class="wrap">
-    <div class="why-head" data-reveal><p class="kicker">Solutions</p><h2>Three brands, one fluid path</h2><p class="lead">${esc(brandData.intro)}</p></div>
-    <ul class="brand-cols">${brandData.brands.map(brandColumn).join('')}</ul>
-    ${alsoBlock()}
-  </div>
-</section>
 <section class="on-dark path-section section">
   <div class="wrap">
     <div class="path-head">
@@ -356,6 +352,13 @@ ${productFinder()}
     </div>
     ${pathDiagram()}
     <p class="path-note">${esc(home.path.caption)}</p>
+  </div>
+</section>
+<section class="section tint home-solutions">
+  <div class="wrap">
+    <div class="why-head" data-reveal><p class="kicker">Solutions</p><h2>Three brands, one fluid path</h2><p class="lead">${esc(brandData.intro)}</p></div>
+    <ul class="brand-cols">${brandData.brands.map(brandColumn).join('')}</ul>
+    ${alsoBlock()}
   </div>
 </section>
 ${customSection()}
