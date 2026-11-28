@@ -69,9 +69,11 @@ const fallbackText = `email ${site.contact.email} or call ${phonesText}.`;
 function layout({ path, title, description, body, noindex = false, ogTitle, extraHead = '', current = '' }) {
   const fullTitle = path === '/' ? `${site.name} | ${site.tagline}` : `${title} | ${site.name}`;
   const robots = PREVIEW || noindex ? '<meta name="robots" content="noindex,nofollow">' : '';
+  const snList = (p) => (['pharma-grade-tubing', 'hose-assemblies'].includes(p.slug) ? clean(p.materials) : clean(p.options)).filter((t) => t.length <= 36).slice(0, 6);
+  const snFam = (p) => `<li><a class="sn-fam" href="/solutions/${p.slug}/"><span class="sn-thumb"><img src="${esc(productImage(p.slug))}" alt="" width="96" height="72" loading="lazy" decoding="async"></span><span class="sn-ft"><b>${esc(p.title)}</b><em>${esc(p.lead)}</em></span></a><ul class="sn-mats">${snList(p).map((t) => `<li><a href="/solutions/${p.slug}/">${esc(t)}</a></li>`).join('')}</ul></li>`;
+  const snItem = (name, kicker, href, fams, allLabel) => `<li class="sn-item"><a class="sn-link" href="${href}"><b>${esc(name)}</b><small>${esc(kicker)}</small></a><button class="sn-toggle" type="button" aria-expanded="false" aria-label="Show ${esc(name)} products"><span aria-hidden="true"></span></button><div class="sn-panel"><p class="sn-title">${esc(name)} products</p><ul class="sn-fams">${fams.map(snFam).join('')}</ul><a class="sn-all" href="${href}">${esc(allLabel)} <span aria-hidden="true">→</span></a></div></li>`;
   const menu = `<div class="subnav" id="subnav-solutions" data-subnav>
-        <div class="subnav-grid">${brandData.brands.map((b) => `<div class="subnav-col"><a class="subnav-brand" href="/solutions/${b.slug}/">${esc(b.name)}<span>${esc(b.kicker)}</span></a><ul>${b.families.map((slug) => `<li><a href="/solutions/${slug}/">${esc(bySlug[slug].title)}</a></li>`).join('')}</ul></div>`).join('')}</div>
-        <div class="subnav-foot"><a href="/solutions/">All solutions</a>${brandData.also.families.map((slug) => `<a href="/solutions/${slug}/">${esc(bySlug[slug].title)}</a>`).join('')}</div>
+        <div class="sn-col"><ul class="sn-list">${brandData.brands.map((b) => snItem(b.name, b.kicker, `/solutions/${b.slug}/`, b.families.map((x) => bySlug[x]), `See all ${b.name}`)).join('')}${brandData.also.families.map((slug) => snItem(bySlug[slug].title, 'Synergy Mechanics', `/solutions/${slug}/`, [bySlug[slug]], `Open ${bySlug[slug].title}`)).join('')}</ul><a class="sn-allsol" href="/solutions/">All solutions <span aria-hidden="true">→</span></a></div>
       </div>`;
   const nav = site.nav
     .map((n) => n.href === '/solutions/'
@@ -98,7 +100,7 @@ ${robots}
 <meta property="og:image" content="${url('/og.png')}">
 <meta property="og:image:alt" content="Synergy Mechanics: fluid handling for BioPharma">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0f3a3c">
+<meta name="theme-color" content="#000a4b">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/InterDisplay-ExtraBold.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="/fonts/Lora-Variable.woff" as="font" type="font/woff" crossorigin>
@@ -214,14 +216,14 @@ function pathDiagram() {
     .join('');
   return `<ol class="path" aria-label="Solution families, shown in the order they appear along a typical fluid path">
     <svg class="path-ribbon path-ribbon-wide" viewBox="0 0 1200 92" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-      <defs><linearGradient id="ribbon-surface" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4f1f4"/><stop offset=".18" stop-color="#0296a7"/><stop offset=".5" stop-color="#005f69"/><stop offset=".78" stop-color="#003d40"/><stop offset="1" stop-color="#0296a7"/></linearGradient><linearGradient id="ribbon-glint"><stop stop-color="#0296a7"/><stop offset=".45" stop-color="#ffffff"/><stop offset="1" stop-color="#d4f1f4"/></linearGradient></defs>
+      <defs><linearGradient id="ribbon-surface" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4e8f4"/><stop offset=".18" stop-color="#022da7"/><stop offset=".5" stop-color="#000e69"/><stop offset=".78" stop-color="#000940"/><stop offset="1" stop-color="#022da7"/></linearGradient><linearGradient id="ribbon-glint"><stop stop-color="#022da7"/><stop offset=".45" stop-color="#ffffff"/><stop offset="1" stop-color="#d4e8f4"/></linearGradient></defs>
       <path class="ribbon-shadow" d="M25 39 C80 39 95 18 155 18 S230 50 265 39 S340 20 395 29 S470 51 505 39 S580 18 635 29 S710 51 745 39 S820 18 875 29 S950 51 985 39 S1060 18 1175 39"/>
       <path class="ribbon-body" d="M25 35 C80 35 95 14 155 14 S230 46 265 35 S340 16 395 25 S470 47 505 35 S580 14 635 25 S710 47 745 35 S820 14 875 25 S950 47 985 35 S1060 14 1175 35"/>
       <path class="ribbon-edge" d="M25 31 C80 31 95 10 155 10 S230 42 265 31 S340 12 395 21 S470 43 505 31 S580 10 635 21 S710 43 745 31 S820 10 875 21 S950 43 985 31 S1060 10 1175 31"/>
       <path class="ribbon-runner" d="M25 35 C80 35 95 14 155 14 S230 46 265 35 S340 16 395 25 S470 47 505 35 S580 14 635 25 S710 47 745 35 S820 14 875 25 S950 47 985 35 S1060 14 1175 35"/>
     </svg>
     <svg class="path-ribbon path-ribbon-tall" viewBox="0 0 100 600" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-      <defs><linearGradient id="ribbon-surface-tall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d4f1f4"/><stop offset=".2" stop-color="#0296a7"/><stop offset=".52" stop-color="#005f69"/><stop offset=".8" stop-color="#003d40"/><stop offset="1" stop-color="#0296a7"/></linearGradient><linearGradient id="ribbon-glint-tall"><stop stop-color="#0296a7"/><stop offset=".45" stop-color="#ffffff"/><stop offset="1" stop-color="#d4f1f4"/></linearGradient></defs>
+      <defs><linearGradient id="ribbon-surface-tall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d4e8f4"/><stop offset=".2" stop-color="#022da7"/><stop offset=".52" stop-color="#000e69"/><stop offset=".8" stop-color="#000940"/><stop offset="1" stop-color="#022da7"/></linearGradient><linearGradient id="ribbon-glint-tall"><stop stop-color="#022da7"/><stop offset=".45" stop-color="#ffffff"/><stop offset="1" stop-color="#d4e8f4"/></linearGradient></defs>
       <path class="ribbon-shadow" d="M34 0 C34 40 62 55 62 95 S28 145 34 195 S62 245 62 295 S28 345 34 395 S62 445 62 495 S34 550 34 600"/>
       <path class="ribbon-body" d="M30 0 C30 40 58 55 58 95 S24 145 30 195 S58 245 58 295 S24 345 30 395 S58 445 58 495 S30 550 30 600"/>
       <path class="ribbon-edge" d="M26 0 C26 40 54 55 54 95 S20 145 26 195 S54 245 54 295 S20 345 26 395 S54 445 54 495 S26 550 26 600"/>
@@ -279,6 +281,12 @@ const productTile = (p, i) => {
       <div class="ptile-actions"><a class="ptile-link" href="/solutions/${p.slug}/">View details <span aria-hidden="true">→</span></a><a class="ptile-enq nojs-only" href="/contact/?product=${esc(p.slug)}">Enquire</a>${enqBtn(p.slug, 'ptile-enq')}</div>
     </div></li>`;
 };
+
+const brochureCard = () => `<div class="brochure-card" data-reveal>
+  <svg class="bc-doc" viewBox="0 0 120 150" aria-hidden="true" focusable="false"><defs><linearGradient id="bc-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1013f0"/><stop offset="1" stop-color="#4cc6fe"/></linearGradient></defs><g class="bc-back"><rect x="26" y="14" width="78" height="108" rx="8" fill="#cfedff"/></g><g class="bc-front"><rect x="14" y="22" width="78" height="108" rx="8" fill="url(#bc-g)"/><circle cx="53" cy="62" r="17" fill="none" stroke="#fff" stroke-width="3" opacity=".9"/><ellipse cx="53" cy="62" rx="7" ry="17" fill="none" stroke="#65f7d5" stroke-width="3"/><rect x="28" y="96" width="50" height="5" rx="2.5" fill="#fff" opacity=".9"/><rect x="28" y="108" width="34" height="5" rx="2.5" fill="#fff" opacity=".6"/></g></svg>
+  <div class="bc-copy"><p class="kicker">Brochure</p><h3>${esc(dl.brochure.title)}</h3><p>${esc(brochureReady ? dl.brochure.text : dl.brochure.soon)}</p></div>
+  <a class="btn" href="/downloads/#brochure">${brochureReady ? 'Get the brochure' : 'Request the brochure'}</a>
+</div>`;
 const productFinder = () => { const f = home.finder; return `<section class="finder section" id="products" aria-labelledby="finder-h">
   <div class="wrap">
     <div class="why-head" data-reveal><p class="kicker">${esc(f.kicker)}</p><h2 id="finder-h">${esc(f.heading)}</h2><p class="lead">${esc(f.text)}</p></div>
@@ -289,12 +297,13 @@ const productFinder = () => { const f = home.finder; return `<section class="fin
     </div>
     <ul class="ptiles" data-ptiles>${products.map(productTile).join('')}</ul>
     <p class="finder-empty" data-finder-empty hidden>No match yet. <a href="/contact/?product=custom">Tell us what you need</a>, we also take custom orders.</p>
+    ${brochureCard()}
   </div>
 </section>`; };
 const statsBand = () => `<section class="stats" aria-label="Synergy Mechanics at a glance"><div class="wrap"><ul class="stats-grid">${home.stats.map((s) => `<li><span class="stat-num"><b data-count="${s.value}">${s.value}</b>${esc(s.suffix)}</span><span class="stat-label">${esc(s.label)}</span></li>`).join('')}</ul></div></section>`;
 const clientLogo = (c) => { for (const ext of ['svg', 'png', 'webp', 'jpg']) if (existsSync(join(ROOT, `public/images/clients/${c.file}.${ext}`))) return `/images/clients/${c.file}.${ext}`; return ''; };
 const trustedSection = () => { const t = home.trusted; const list = t.names.map((c) => ({ name: c.name, src: clientLogo(c) }));
-  const item = (c, hidden) => `<li${hidden ? ' aria-hidden="true"' : ''}${c.src ? ' class="has-logo"' : ''}>${c.src ? `<img src="${c.src}" alt="${hidden ? '' : esc(c.name)}" loading="lazy" decoding="async">` : esc(c.name)}</li>`;
+  const item = (c, hidden) => `<li class="${c.src ? 'has-logo' : 'logo-slot'}"${hidden ? ' aria-hidden="true"' : ''}>${c.src ? `<img src="${c.src}" alt="${hidden ? '' : esc(c.name)}" loading="lazy" decoding="async">` : `<span class="slot-name">${esc(c.name)}</span>`}</li>`;
   return `<section class="trusted section" aria-labelledby="trusted-h"><div class="wrap"><div class="why-head" data-reveal><p class="kicker">Our customers</p><h2 id="trusted-h">${esc(t.heading)}</h2></div></div>
   <div class="marquee" aria-label="${esc(list.map((c) => c.name).join(', '))}"><ul class="marquee-track">${list.map((c) => item(c, false)).join('')}${list.map((c) => item(c, true)).join('')}</ul></div></section>`; };
 const missionVision = () => `<div class="mv"><article><h3>${esc(home.mission.title)}</h3><p>${esc(home.mission.text)}</p></article><article><h3>${esc(home.vision.title)}</h3><p>${esc(home.vision.text)}</p></article></div>`;
@@ -340,35 +349,19 @@ const incIcons = {
   people: '<circle cx="9" cy="8" r="3.2"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.2c2.6.2 4.5 2 4.5 5.3"/>',
   spark: '<path d="M12 2l2.2 6.3L21 10l-6.8 1.7L12 18l-2.2-6.3L3 10l6.8-1.7z"/>'
 };
-const lightEmblem = () => `<svg class="light" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><defs><radialGradient id="lt-glow"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" stop-color="#7fe3ee" stop-opacity=".55"/><stop offset="1" stop-color="#0296a7" stop-opacity="0"/></radialGradient><radialGradient id="lt-core" cx=".4" cy=".35"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#0296a7"/></radialGradient></defs>
-<circle class="light-glow" cx="100" cy="100" r="96" fill="url(#lt-glow)"/><circle class="light-wave lw1" cx="100" cy="100" r="40"/><circle class="light-wave lw2" cx="100" cy="100" r="40"/>
-<g class="light-rays">${Array.from({ length: 16 }, (_, i) => `<line x1="100" y1="${i % 2 ? 40 : 34}" x2="100" y2="${i % 2 ? 26 : 12}" transform="rotate(${i * 22.5} 100 100)"/>`).join('')}</g><circle cx="100" cy="100" r="26" fill="url(#lt-core)"/></svg>`;
-const inclusionSection = () => { const c = home.inclusion; const r = c.roshini; return `<section class="inclusion on-dark section" id="inclusion" aria-labelledby="inc-h">
-  <div class="wrap">
-    <div class="inc-head" data-reveal><p class="kicker">${esc(c.kicker)}</p><h2 id="inc-h">${esc(c.heading)} <em>${esc(c.headingEm)}</em></h2><p class="lead">${esc(c.lead)}</p></div>
-    <div class="inc-grid">
-      <div class="inc-main">
-        <div class="inc-two">
-          <article data-reveal><h3>${esc(c.why.title)}</h3><p>${esc(c.why.text)}</p></article>
-          <article data-reveal style="--i:1"><h3>${esc(c.commitment.title)}</h3><p>${esc(c.commitment.text)}</p></article>
-        </div>
-        <div class="inc-engage" data-reveal>
-          <h3>${esc(c.engage.title)}</h3>
-          <ul>${c.engage.items.map((x, i) => `<li style="--i:${i}"><span class="inc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${incIcons[x.icon]}</svg></span><b>${esc(x.t)}</b><span>${esc(x.d)}</span></li>`).join('')}</ul>
-          <p class="inc-close">${esc(c.engage.closing)}</p>
-        </div>
-      </div>
-      <aside class="roshini" data-reveal aria-label="About Roshini Foundation">
-        ${lightEmblem()}
-        <p class="roshini-badge">${esc(r.founded)}</p>
-        <h3>${esc(r.name)}</h3>
-        <p class="roshini-sub">${esc(r.place)} · ${esc(r.meaning)}</p>
-        <p>${esc(r.text)}</p>
-        <ul class="roshini-tags">${r.tags.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
-        <blockquote>${esc(r.stands)}</blockquote>
-      </aside>
+const lightEmblem = (id = 'lt') => `<svg class="light" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><defs><radialGradient id="${id}-glow"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" stop-color="#7fcbee" stop-opacity=".55"/><stop offset="1" stop-color="#022da7" stop-opacity="0"/></radialGradient><radialGradient id="${id}-core" cx=".4" cy=".35"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#022da7"/></radialGradient></defs>
+<circle class="light-glow" cx="100" cy="100" r="96" fill="url(#${id}-glow)"/><circle class="light-wave lw1" cx="100" cy="100" r="40"/><circle class="light-wave lw2" cx="100" cy="100" r="40"/>
+<g class="light-rays">${Array.from({ length: 16 }, (_, i) => `<line x1="100" y1="${i % 2 ? 40 : 34}" x2="100" y2="${i % 2 ? 26 : 12}" transform="rotate(${i * 22.5} 100 100)"/>`).join('')}</g><circle cx="100" cy="100" r="26" fill="url(#${id}-core)"/></svg>`;
+const roshiniGlimpse = () => { const c = home.inclusion; const r = c.roshini; return `<section class="glimpse on-dark" id="inclusion" aria-labelledby="inc-h">
+  <div class="wrap glimpse-grid">
+    <div class="glimpse-light" aria-hidden="true">${lightEmblem('lg1')}</div>
+    <div class="glimpse-copy" data-reveal>
+      <p class="kicker">${esc(c.kicker)}</p>
+      <h2 id="inc-h">${esc(c.heading)} <em>${esc(c.headingEm)}</em></h2>
+      <p class="glimpse-text">Our team volunteers with <b>${esc(r.name)}</b> in ${esc(r.place)}. Roshini means “light”, and its work is rooted in patience, dignity and belief in every individual's potential.</p>
+      <div class="glimpse-meta"><span class="roshini-badge">${esc(r.founded)}</span><span class="glimpse-note">${esc(c.engage.closing)}</span></div>
+      <div class="actions"><a class="btn" href="/inclusion/">Meet Roshini Foundation <span aria-hidden="true">→</span></a></div>
     </div>
-    <div class="actions"><a class="btn" href="/inclusion/">${esc(c.button)}</a></div>
   </div>
 </section>`; };
 const aboutCompact = () => `<section class="about-compact section" aria-labelledby="about-h"><div class="wrap ac-grid">
@@ -416,10 +409,10 @@ ${brandStrip()}
 ${customSection()}
 ${whySection()}
 ${trustedSection()}
-${inclusionSection()}
+${roshiniGlimpse()}
 ${aboutCompact()}
 ${faqSection()}
-<section class="cta section"><div class="wrap cta-row"><div><h2>${esc(home.cta.heading)}</h2><p>${esc(home.cta.text)}</p></div><div class="actions"><a class="btn" href="/contact/">${esc(home.cta.button)}</a><a class="btn btn-ghost" href="/downloads/#brochure">${brochureReady ? esc(home.cta.brochure) : 'Request the brochure'}</a></div></div></section>`
+<section class="cta section"><div class="wrap cta-row"><div><h2>${esc(home.cta.heading)}</h2><p>${esc(home.cta.text)}</p></div><div class="actions"><a class="btn" href="/contact/">${esc(home.cta.button)}</a></div></div></section>`
 }));
 
 // Solutions overview: three brand columns
@@ -584,22 +577,58 @@ ${pendingBlock(q.items)}
 ${cta(home.cta)}`
 }));
 
-// Inclusion
+// Inclusion and Roshini Foundation (full page)
 const inc = pages.inclusion;
+const incHome = home.inclusion;
 add('/inclusion/', layout({
   path: '/inclusion/',
   title: inc.title,
   description: inc.metaDescription,
   current: '/inclusion/',
   body: `
-<section class="page-head"><div class="wrap"><h1>${esc(inc.title)}</h1><p class="lead">${esc(inc.lead)}</p></div></section>
-<section class="wrap" style="padding-bottom:var(--section)">
-  <div class="spec">
-    ${inc.sections.map((s) => `<section><div class="rail"><h2>${esc(s.heading)}</h2><div class="rail-body prose">${paras(s.paragraphs)}</div></div></section>`).join('')}
+<section class="rp-hero on-dark">
+  <div class="wrap rp-hero-grid">
+    <div class="rp-hero-copy">
+      <p class="kicker">${esc(incHome.kicker)}</p>
+      <h1>${esc(incHome.heading)} <em>${esc(incHome.headingEm)}</em></h1>
+      <p class="lead">${esc(incHome.lead)}</p>
+      <div class="actions"><a class="btn" href="#roshini">About Roshini Foundation</a><a class="btn btn-ghost" href="#engage">How we engage</a></div>
+    </div>
+    <div class="rp-hero-light" aria-hidden="true">${lightEmblem('lg2')}</div>
   </div>
-  <p class="pull">${esc(inc.closing)}</p>
 </section>
-${pendingBlock(pendingIn(inc.sections).concat([inc.pendingImages]))}
+<section class="rp-why section">
+  <div class="wrap rp-two">
+    <article data-reveal><h2>${esc(incHome.why.title)}</h2><p>${esc(incHome.why.text)}</p></article>
+    <article data-reveal style="--i:1"><h2>${esc(incHome.commitment.title)}</h2><p>${esc(incHome.commitment.text)}</p></article>
+  </div>
+</section>
+<section class="rp-engage section" id="engage">
+  <div class="wrap">
+    <div class="why-head" data-reveal><p class="kicker">In practice</p><h2>${esc(incHome.engage.title)}</h2></div>
+    <ul class="rp-cards">${incHome.engage.items.map((x, i) => `<li data-reveal style="--i:${i}"><span class="inc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${incIcons[x.icon]}</svg></span><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p></li>`).join('')}</ul>
+    <p class="rp-close" data-reveal>${esc(incHome.engage.closing)}</p>
+  </div>
+</section>
+<section class="rp-about on-dark section" id="roshini" aria-labelledby="roshini-h">
+  <div class="wrap rp-about-grid">
+    <div class="rp-about-copy" data-reveal>
+      <p class="roshini-badge">${esc(incHome.roshini.founded)}</p>
+      <h2 id="roshini-h">${esc(incHome.roshini.name)}</h2>
+      <p class="roshini-sub">${esc(incHome.roshini.place)} · ${esc(incHome.roshini.meaning)}</p>
+      <p>${esc(incHome.roshini.text)}</p>
+      <ul class="roshini-tags">${incHome.roshini.tags.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+    </div>
+    <blockquote class="rp-quote" data-reveal style="--i:1"><span aria-hidden="true">“</span>${esc(incHome.roshini.stands)}</blockquote>
+  </div>
+</section>
+<section class="rp-learn section">
+  <div class="wrap rp-learn-grid">
+    <div data-reveal><p class="kicker">Learn more</p><h2>Contact and learn more</h2><p>To learn more about disability, inclusion, or how to support Roshini's work, we encourage exploring credible global and community-led resources.</p></div>
+    <div data-reveal style="--i:1">${items(inc.sections.flatMap((s) => s.items || []).filter(isPending), 'one')}<p class="rp-final">${esc(inc.closing)}</p></div>
+  </div>
+</section>
+${pendingBlock([inc.pendingImages])}
 ${cta(home.cta)}`
 }));
 
