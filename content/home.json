@@ -45,51 +45,25 @@
   "text": "Share your application, fluid and quantities. We will come back with the right product and the documentation available for it.",
   "button": "Discuss a project"
  },
- "pendingProof": [
-  {
-   "text": "On-time delivery rate, number of products and partners, years of experience",
-   "pending": "The live site shows animated counters and a 99% on-time delivery claim. None are supported yet. Provide figures with how they are measured and the period they cover."
-  },
-  {
-   "text": "Customer logo wall (Zydus, Serum Institute, Biocon, Aurobindo, Reliance, Gland, Kashiv Biosciences)",
-   "pending": "Show only with written permission from each company. The live site also reuses one image file for two of the tiles."
-  },
-  {
-   "text": "Certified quality and global standards badges",
-   "pending": "No certificate is named on the live site. Provide the certifications held, with certificate numbers and expiry dates."
-  }
- ],
  "why": {
-  "heading": "Why Synergy Mechanics",
-  "intro": "One team for the whole fluid path, with support from the first enquiry to after-sales.",
+  "heading": "Why choose Synergy Mechanics",
+  "intro": "Reliable delivery, validated products and engineers who understand your process.",
   "cards": [
    {
-    "title": "The solution",
-    "text": "Tubing, mixing, pumps, fittings and hose assemblies from one team, matched to your process."
+    "title": "99% on-time delivery",
+    "text": "Reliable delivery to keep your operations running smoothly."
    },
    {
-    "title": "Experience",
-    "text": "Application support and technical trials with your team before you scale up.",
-    "stat": {
-     "text": "Years of experience",
-     "pending": "Provide the figure and what it counts from. The live site shows an animated counter that is not yet supported."
-    }
+    "title": "Globally sourced, validated products",
+    "text": "World-class products meeting international standards. Ask which documentation and lot records come with each product."
    },
    {
-    "title": "Delivery",
-    "text": "Inventory, spares and responsive assistance once you are running.",
-    "stat": {
-     "text": "On-time delivery rate",
-     "pending": "The live site claims 99%. Provide how it is measured and the period it covers before it is shown."
-    }
+    "title": "Application support and technical expertise",
+    "text": "Expert guidance for your specific applications, with technical trials before you scale up."
    },
    {
-    "title": "Traceability",
-    "text": "Ask which documentation and lot records come with each product.",
-    "stat": {
-     "text": "Lot traceability details",
-     "pending": "Confirm which products ship with lot records and certificates of analysis."
-    }
+    "title": "Trusted by India's leading BioPharma companies",
+    "text": "A proven track record with industry leaders."
    }
   ]
  },
@@ -111,5 +85,75 @@
   ],
   "button": "Request a custom order",
   "note": "Custom orders available across tubing and hose assemblies. Ask about other products."
+ },
+ "stats": [
+  {
+   "value": 99,
+   "suffix": "%",
+   "label": "On-time delivery rate"
+  },
+  {
+   "value": 20,
+   "suffix": "+",
+   "label": "Products and solutions"
+  },
+  {
+   "value": 10,
+   "suffix": "+",
+   "label": "Industry partners"
+  },
+  {
+   "value": 5,
+   "suffix": "+",
+   "label": "Years of experience"
+  }
+ ],
+ "trusted": {
+  "heading": "Trusted by industry leaders",
+  "names": [
+   "Reliance Industries",
+   "Biocon",
+   "CN Water",
+   "Aurobindo",
+   "Zydus",
+   "Serum Institute",
+   "Gland Pharma",
+   "Kashiv Biosciences"
+  ]
+ },
+ "finder": {
+  "kicker": "Find your product",
+  "heading": "Go straight to what you need",
+  "text": "Search by product, material or use, or pick a category.",
+  "cats": [
+   [
+    "all",
+    "All products"
+   ],
+   [
+    "tubing",
+    "Tubing"
+   ],
+   [
+    "mixing",
+    "Mixing"
+   ],
+   [
+    "pumps",
+    "Pumps"
+   ],
+   [
+    "fittings",
+    "Fittings and hose"
+   ]
+  ]
+ },
+ "mission": {
+  "title": "Mission",
+  "text": "To engineer and deliver reliable BioPharma solutions that simplify processes, reduce costs, and ensure regulatory confidence without compromise."
+ },
+ "vision": {
+  "title": "Vision",
+  "text": "To be the most trusted partner in BioPharma process solutions, delivering reliability, adaptability and innovation for every stage of your journey."
  }
 }

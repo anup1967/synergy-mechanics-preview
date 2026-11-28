@@ -6,6 +6,7 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, readdirSync, ex
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { pumpArt, icons } from './src/art.mjs';
+import { logoSvg } from './src/logo.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const PREVIEW = process.argv.includes('--preview');
@@ -107,7 +108,7 @@ ${extraHead}
 ${PREVIEW ? '<div class="preview-bar">Preview build. Dashed items are waiting for company confirmation and are not in the public site.</div>' : ''}
 <header class="site-header">
   <div class="wrap header-row">
-    <a class="brand" href="/" aria-label="Synergy Mechanics home"><img src="/synergy-logo.png" alt="Synergy Mechanics" width="548" height="360"></a>
+    <a class="brand" href="/" aria-label="Synergy Mechanics home">${logoSvg()}</a>
     <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="nav" id="site-nav" aria-label="Main">
       <ul class="nav-list">${nav}</ul>
@@ -223,16 +224,6 @@ function pathDiagram() {
     </svg>${nodes}</ol>`;
 }
 
-function rows() {
-  const revealWords = (text) => `<span class="sr-only">${esc(text)}</span><span class="word-run" aria-hidden="true">${text.split(/\s+/).map((word, i) => `<span class="reveal-word" style="--word-index:${i}">${esc(word)}</span>`).join(' ')}</span>`;
-  return `<ul class="solution-grid">${products
-    .map((p) => `<li><a class="solution-card" href="/solutions/${p.slug}/">
-      <span class="solution-card-stage" aria-hidden="true"><span class="solution-card-stage-glow"></span><img class="solution-product-object" src="${productImage(p.slug)}" alt="" loading="lazy" decoding="async"><span class="solution-card-note">Illustrative concept image</span></span>
-      <span class="solution-card-copy"><span class="solution-card-kicker">Fluid handling solution</span><h3>${revealWords(p.title)}</h3><span class="solution-card-description">${revealWords(p.lead)}</span><span class="solution-card-link">Explore solution <span aria-hidden="true">↗</span></span></span>
-    </a></li>`)
-    .join('')}</ul>`;
-}
-
 function applicationRibbon(p) {
   const applications = (p.applications || []).filter((item) => !isPending(item)).slice(0, 4);
   if (!applications.length) return '';
@@ -244,7 +235,7 @@ function applicationRibbon(p) {
 
 
 const whyCard = (c, i) => {
-  const stat = c.stat ? (PREVIEW ? `<p class="why-stat pending">${esc(c.stat.text)}<span class="pending-note">Pending confirmation: ${esc(c.stat.pending)}</span></p>` : '') : '';
+  const stat = '';
   return `<li class="why-card" data-reveal style="--i:${i}"><span class="why-num" aria-hidden="true">0${i + 1}</span><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p>${stat}</li>`;
 };
 const whySection = () => `<section class="why section" aria-labelledby="why-h">
@@ -253,7 +244,7 @@ const whySection = () => `<section class="why section" aria-labelledby="why-h">
     <ul class="why-grid">${home.why.cards.map(whyCard).join('')}</ul>
   </div>
 </section>`;
-const customSection = (compact = false) => { const c = home.custom; return `<section class="custom ${compact ? 'custom-compact' : 'section'}" aria-labelledby="custom-h${compact ? '2' : ''}">
+const customSection = (compact = false) => { const c = home.custom; return `<section ${compact ? '' : 'id="custom-orders" '}class="custom ${compact ? 'custom-compact' : 'section'}" aria-labelledby="custom-h${compact ? '2' : ''}">
   <div class="wrap custom-grid">
     <div data-reveal>
       <p class="kicker">${esc(c.kicker)}</p>
@@ -266,6 +257,39 @@ const customSection = (compact = false) => { const c = home.custom; return `<sec
     <ol class="steps" data-reveal>${c.steps.map((x, i) => `<li><span>${i + 1}</span>${esc(x)}</li>`).join('')}</ol>
   </div>
 </section>`; };
+
+const catOf = { 'pharma-grade-tubing': 'tubing', 'synsil-silicone-tubing': 'tubing', 'mixing': 'mixing', 'pumps-pump-tubing': 'pumps', 'gaskets-fittings': 'fittings', 'hose-assemblies': 'fittings' };
+const brandOf = (slug) => (brandData.brands.find((b) => b.families.includes(slug)) || { name: 'Synergy Mechanics' }).name;
+const clean = (arr) => (arr || []).filter((i) => !isPending(i)).map(textOf);
+const productTile = (p, i) => {
+  const tags = clean(p.materials).filter((t) => t.length <= 26).slice(0, 3);
+  const kw = [p.title, p.lead, brandOf(p.slug), ...clean(p.materials), ...clean(p.options), ...clean(p.applications)].join(' ').toLowerCase();
+  return `<li class="ptile" data-cat="${catOf[p.slug] || 'other'}" data-kw="${esc(kw)}" style="--i:${i}">
+    <a class="ptile-media" href="/solutions/${p.slug}/" tabindex="-1" aria-hidden="true"><img src="${esc(productImage(p.slug))}" alt="" loading="lazy" decoding="async"></a>
+    <div class="ptile-body">
+      <p class="ptile-brand">${esc(brandOf(p.slug))}</p>
+      <h3><a href="/solutions/${p.slug}/">${esc(p.title)}</a></h3>
+      <p>${esc(p.lead)}</p>
+      ${tags.length ? `<ul class="ptile-tags">${tags.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
+      <div class="ptile-actions"><a class="ptile-link" href="/solutions/${p.slug}/">View details <span aria-hidden="true">→</span></a><a class="ptile-enq" href="/contact/?product=${esc(p.slug)}">Enquire</a></div>
+    </div></li>`;
+};
+const productFinder = () => { const f = home.finder; return `<section class="finder section" id="products" aria-labelledby="finder-h">
+  <div class="wrap">
+    <div class="why-head" data-reveal><p class="kicker">${esc(f.kicker)}</p><h2 id="finder-h">${esc(f.heading)}</h2><p class="lead">${esc(f.text)}</p></div>
+    <div class="finder-tools" data-finder-tools hidden>
+      <label class="sr-only" for="finder-q">Search products</label>
+      <input id="finder-q" type="search" placeholder="Search: silicone, PFA, peristaltic, hose, clamp…" autocomplete="off" data-finder-q>
+      <div class="finder-chips" role="group" aria-label="Product categories">${f.cats.map(([v, l], i) => `<button type="button" class="chip${i === 0 ? ' is-on' : ''}" data-cat="${v}" aria-pressed="${i === 0}">${esc(l)}</button>`).join('')}<a class="chip chip-custom" href="#custom-orders">Custom order</a></div>
+    </div>
+    <ul class="ptiles" data-ptiles>${products.map(productTile).join('')}</ul>
+    <p class="finder-empty" data-finder-empty hidden>No match yet. <a href="/contact/?product=custom">Tell us what you need</a>, we also take custom orders.</p>
+  </div>
+</section>`; };
+const statsBand = () => `<section class="stats" aria-label="Synergy Mechanics at a glance"><div class="wrap"><ul class="stats-grid">${home.stats.map((s) => `<li><span class="stat-num"><b data-count="${s.value}">${s.value}</b>${esc(s.suffix)}</span><span class="stat-label">${esc(s.label)}</span></li>`).join('')}</ul></div></section>`;
+const trustedSection = () => { const t = home.trusted; return `<section class="trusted section" aria-labelledby="trusted-h"><div class="wrap"><div class="why-head" data-reveal><p class="kicker">Our customers</p><h2 id="trusted-h">${esc(t.heading)}</h2></div></div>
+  <div class="marquee" aria-label="${esc(t.names.join(', '))}"><ul class="marquee-track">${[...t.names, ...t.names].map((n, i) => `<li${i >= t.names.length ? ' aria-hidden="true"' : ''}>${esc(n)}</li>`).join('')}</ul></div></section>`; };
+const missionVision = () => `<div class="mv"><article><h3>${esc(home.mission.title)}</h3><p>${esc(home.mission.text)}</p></article><article><h3>${esc(home.vision.title)}</h3><p>${esc(home.vision.text)}</p></article></div>`;
 
 /* ---------- pages ---------- */
 const out = [];
@@ -298,6 +322,7 @@ add('/', layout({
   current: '/',
   extraHead: `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: site.name, url: site.domain })}</script>`,
   body: `
+<div class="dark-stage">
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
@@ -305,15 +330,25 @@ add('/', layout({
       <p class="lead">${esc(home.hero.lead)}</p>
       <div class="actions">
         <a class="btn" href="/contact/">${esc(home.hero.primary)}</a>
-        <a class="btn btn-ghost" href="/solutions/">${esc(home.hero.secondary)}</a>
+        <a class="btn btn-ghost" href="#products">Find your product</a>
       </div>
-      <p class="hero-chip"><span aria-hidden="true">✦</span> Custom sizes and custom orders available</p>
+      <ul class="quick" aria-label="Quick links"><li><a href="#products" data-quick="tubing">Tubing</a></li><li><a href="#products" data-quick="mixing">Mixing</a></li><li><a href="#products" data-quick="pumps">Pumps</a></li><li><a href="#products" data-quick="fittings">Fittings and hose</a></li><li><a class="quick-custom" href="#custom-orders">✦ Custom orders</a></li></ul>
     </div>
     ${figure(pumpArt(), home.hero.artCaption)}
   </div>
 </section>
-
-<section class="on-dark section">
+${statsBand()}
+</div>
+<div class="fade-to-light" aria-hidden="true"></div>
+${productFinder()}
+<section class="section tint home-solutions">
+  <div class="wrap">
+    <div class="why-head" data-reveal><p class="kicker">Solutions</p><h2>Three brands, one fluid path</h2><p class="lead">${esc(brandData.intro)}</p></div>
+    <ul class="brand-cols">${brandData.brands.map(brandColumn).join('')}</ul>
+    ${alsoBlock()}
+  </div>
+</section>
+<section class="on-dark path-section section">
   <div class="wrap">
     <div class="path-head">
       <h2>${esc(home.path.heading)}</h2>
@@ -323,18 +358,9 @@ add('/', layout({
     <p class="path-note">${esc(home.path.caption)}</p>
   </div>
 </section>
-
-<div class="fade-to-light" aria-hidden="true"></div>
-<section class="section home-solutions">
-  <div class="wrap">
-    <div class="why-head" data-reveal><p class="kicker">Solutions</p><h2>Three brands, one fluid path</h2><p class="lead">${esc(brandData.intro)}</p></div>
-    <ul class="brand-cols">${brandData.brands.map(brandColumn).join('')}</ul>
-    ${alsoBlock()}
-  </div>
-</section>
-${whySection()}
 ${customSection()}
-
+${whySection()}
+${trustedSection()}
 <section class="section tint approach">
   <div class="wrap">
     <div class="rail">
@@ -347,7 +373,6 @@ ${customSection()}
     </div>
   </div>
 </section>
-
 <section class="section">
   <div class="wrap">
     <div class="rail">
@@ -355,13 +380,13 @@ ${customSection()}
       <div class="rail-body">
         <p class="lead">${esc(home.about.heading)}</p>
         <p>${esc(home.about.text)}</p>
+        ${missionVision()}
         <div class="actions"><a class="btn btn-ghost" href="/about/">${esc(home.about.link)}</a></div>
       </div>
     </div>
   </div>
 </section>
-${cta(home.cta)}
-${pendingBlock(home.pendingProof)}`
+${cta(home.cta)}`
 }));
 
 // Solutions overview: three brand columns

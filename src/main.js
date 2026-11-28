@@ -65,6 +65,65 @@
     } else { reveals.forEach(function (el) { el.classList.add('in-view'); }); }
   }
 
+
+  /* Live atom logo: pause SMIL electrons with the motion control and for reduced motion */
+  var atoms = document.querySelectorAll('svg.atom');
+  function syncAtoms() {
+    var stop = paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    atoms.forEach(function (a) { try { stop ? a.pauseAnimations() : a.unpauseAnimations(); } catch (e) {} });
+  }
+
+  /* Product finder: search plus category chips; all products stay visible without JS */
+  var tools = document.querySelector('[data-finder-tools]');
+  var tiles = Array.prototype.slice.call(document.querySelectorAll('[data-ptiles] .ptile'));
+  if (tools && tiles.length) {
+    tools.hidden = false;
+    var q = tools.querySelector('[data-finder-q]');
+    var chips = Array.prototype.slice.call(tools.querySelectorAll('button.chip'));
+    var empty = document.querySelector('[data-finder-empty]');
+    var cat = 'all';
+    var apply = function () {
+      var term = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      var shown = 0;
+      tiles.forEach(function (t) {
+        var ok = (cat === 'all' || t.getAttribute('data-cat') === cat) && term.every(function (w) { return t.getAttribute('data-kw').indexOf(w) > -1; });
+        t.hidden = !ok; if (ok) shown++;
+      });
+      if (empty) empty.hidden = shown > 0;
+    };
+    var setCat = function (c) {
+      cat = c;
+      chips.forEach(function (b) { var on = b.getAttribute('data-cat') === c; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+      apply();
+    };
+    chips.forEach(function (b) { b.addEventListener('click', function () { setCat(b.getAttribute('data-cat')); }); });
+    q.addEventListener('input', apply);
+    document.querySelectorAll('[data-quick]').forEach(function (a) {
+      a.addEventListener('click', function () { q.value = ''; setCat(a.getAttribute('data-quick')); });
+    });
+  }
+
+  /* Count-up numbers when they scroll into view */
+  var counters = document.querySelectorAll('[data-count]');
+  if (counters.length && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var co = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        co.unobserve(en.target);
+        var el = en.target, end = parseInt(el.getAttribute('data-count'), 10), t0 = null, dur = 1400;
+        function step(ts) {
+          if (t0 === null) t0 = ts;
+          var p = Math.min(1, (ts - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.round(end * e);
+          if (p < 1) requestAnimationFrame(step);
+        }
+        el.textContent = '0';
+        requestAnimationFrame(step);
+      });
+    }, { threshold: 0.4 });
+    counters.forEach(function (el) { co.observe(el); });
+  }
+
   /* Pause or resume all animation on the page */
   var buttons = document.querySelectorAll('[data-motion-toggle]');
   var paused = false;
@@ -81,9 +140,11 @@
       paused = !paused;
       try { sessionStorage.setItem('sm-motion', paused ? 'paused' : 'playing'); } catch (e) {}
       applyMotion();
+      syncAtoms();
     });
   });
   applyMotion();
+  syncAtoms();
 
   /* Product reveal: one card opens at a time and resets as soon as the pointer leaves. */
   var productCards = document.querySelectorAll('.solution-card');

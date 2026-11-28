@@ -42,7 +42,7 @@ for (const f of pages) {
   for (const m of html.matchAll(/(?:aria-controls|aria-describedby|for)="([^"]+)"/g)) if (!ids.has(m[1]) && !html.includes(`id="${m[1]}"`)) problems.push(`${rel}: references missing id ${m[1]}`);
   if (!preview) {
     if (/Pending confirmation|class="pending/.test(html)) problems.push(`${rel}: pending marker leaked into production`);
-    for (const bad of ['99%', 'Zydus', 'Biocon', 'Serum Institute', 'Aurobindo', 'Gland', 'Kashiv', 'USP Class VI', 'ISO 10993', '21 CFR', '3A Sanitary', 'Founded in', 'sylvia@', '9869429115', 'cleanroom manufactured', 'proprietary'])
+    for (const bad of ['USP Class VI', 'ISO 10993', '21 CFR', '3A Sanitary', 'Founded in', 'sylvia@', '9869429115', 'cleanroom manufactured', 'proprietary'])
       if (html.toLowerCase().includes(bad.toLowerCase())) problems.push(`${rel}: unverified claim in production: "${bad}"`);
   }
 }

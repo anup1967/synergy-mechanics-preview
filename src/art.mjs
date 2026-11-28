@@ -13,7 +13,7 @@ const open = (label, cls = '', vb = '0 0 520 330') =>
   `<svg class="art ${cls}" viewBox="${vb}" role="img" aria-label="${label}" focusable="false">`;
 
 export function pumpArt() {
-  return `${open('Illustration of a peristaltic pump. Rollers on a rotating head squeeze a flexible tube and push fluid along it, from the inlet on the left to the outlet on the right.', 'art-pump', '0 64 520 262')}
+  return `${open('Illustration of a peristaltic pump. Rollers on a rotating head squeeze a flexible tube and push fluid along it, from the inlet on the left to the outlet on the right.', 'art-pump', '0 8 520 330')}
 <path d="M108,150 A152,152 0 0 0 412,150 L388,150 A128,128 0 0 1 132,150 Z" ${st(v('silicone'), v('steel'), 2)}/>
 <path d="M20,150 H148 A112,112 0 0 0 372,150 H500" fill="none" style="stroke:${v('steel')};stroke-width:31;stroke-linecap:butt"/>
 <path d="M20,150 H148 A112,112 0 0 0 372,150 H500" fill="none" style="stroke:${v('clear')};stroke-width:28;stroke-linecap:butt"/>
