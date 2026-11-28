@@ -111,14 +111,38 @@
  "trusted": {
   "heading": "Trusted by industry leaders",
   "names": [
-   "Reliance Industries",
-   "Biocon",
-   "CN Water",
-   "Aurobindo",
-   "Zydus",
-   "Serum Institute",
-   "Gland Pharma",
-   "Kashiv Biosciences"
+   {
+    "name": "Reliance Industries",
+    "file": "reliance"
+   },
+   {
+    "name": "Biocon",
+    "file": "biocon"
+   },
+   {
+    "name": "CN Water",
+    "file": "cn-water"
+   },
+   {
+    "name": "Aurobindo",
+    "file": "aurobindo"
+   },
+   {
+    "name": "Zydus",
+    "file": "zydus"
+   },
+   {
+    "name": "Serum Institute",
+    "file": "serum-institute"
+   },
+   {
+    "name": "Gland Pharma",
+    "file": "gland-pharma"
+   },
+   {
+    "name": "Kashiv Biosciences",
+    "file": "kashiv"
+   }
   ]
  },
  "finder": {
