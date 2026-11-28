@@ -43,7 +43,8 @@
  "cta": {
   "heading": "Tell us about your fluid path",
   "text": "Share your application, fluid and quantities. We will come back with the right product and the documentation available for it.",
-  "button": "Discuss a project"
+  "button": "Discuss a project",
+  "brochure": "Get the brochure"
  },
  "why": {
   "heading": "Why choose Synergy Mechanics",
@@ -179,5 +180,56 @@
  "vision": {
   "title": "Vision",
   "text": "To be the most trusted partner in BioPharma process solutions, delivering reliability, adaptability and innovation for every stage of your journey."
+ },
+ "inclusion": {
+  "kicker": "Community and inclusion",
+  "heading": "Inclusion is a practice,",
+  "headingEm": "not a statement.",
+  "lead": "Disability emerges when people meet physical, social or attitudinal barriers. When those barriers are removed, people can participate fully and thrive.",
+  "why": {
+   "title": "Why this matters",
+   "text": "People with intellectual, developmental, physical, sensory or psychosocial disabilities often face barriers created by systems that overlook difference. Inclusion begins with awareness, empathy and consistent action."
+  },
+  "commitment": {
+   "title": "Our commitment",
+   "text": "We believe progress must be human-centred. Beyond systems and performance, impact is defined by how we show up for communities that are often unseen or underserved. That belief has led our team to volunteer with Roshini Daycare & Respite Home Foundation in Thane."
+  },
+  "engage": {
+   "title": "How we engage",
+   "items": [
+    {
+     "icon": "heart",
+     "t": "Hands-on volunteering",
+     "d": "Supporting daily activities alongside the Roshini team."
+    },
+    {
+     "icon": "people",
+     "t": "Time with students",
+     "d": "Spending time with the children and young adults."
+    },
+    {
+     "icon": "spark",
+     "t": "Creativity and confidence",
+     "d": "Joining initiatives that encourage creativity, confidence and connection."
+    }
+   ],
+   "closing": "A long-term association built on respect, presence and continuity."
+  },
+  "roshini": {
+   "name": "Roshini Daycare & Respite Home Foundation",
+   "place": "Thane",
+   "meaning": "Roshini means “light”",
+   "founded": "Founded on 18 January 2025",
+   "text": "A daycare and respite home for children and young adults with intellectual and developmental disabilities. Roshini provides holistic support through structured care, creative expression, vocational exposure, computer basics and life-skills development. Its work is rooted in patience, dignity and belief in every individual's potential.",
+   "tags": [
+    "Structured care",
+    "Creative expression",
+    "Vocational exposure",
+    "Computer basics",
+    "Life-skills"
+   ],
+   "stands": "The foundation stands for abilities over limitations, and for gentle, consistent guidance that helps each child build confidence, independence and belonging."
+  },
+  "button": "Read our full commitment"
  }
 }
