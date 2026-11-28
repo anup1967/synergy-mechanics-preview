@@ -21,6 +21,8 @@ const products = readdirSync(join(ROOT, 'content/products'))
   .map((f) => read(`content/products/${f}`));
 
 const brandData = read('content/brands.json');
+import { createHash } from 'node:crypto';
+const assetVer = createHash('md5').update(readFileSync(join(ROOT, 'src/main.css'))).update(readFileSync(join(ROOT, 'src/main.js'))).digest('hex').slice(0, 8);
 const year = new Date().getFullYear();
 const today = new Date().toISOString().slice(0, 10);
 
@@ -97,7 +99,7 @@ ${robots}
 <link rel="preload" href="/fonts/InterDisplay-ExtraBold.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="/fonts/Lora-Variable.woff" as="font" type="font/woff" crossorigin>
 <script src="/js/flag.js"></script>
-<link rel="stylesheet" href="/css/main.css">
+<link rel="stylesheet" href="/css/main.css?v=${assetVer}">
 ${extraHead}
 </head>
 <body>
@@ -105,7 +107,7 @@ ${extraHead}
 ${PREVIEW ? '<div class="preview-bar">Preview build. Dashed items are waiting for company confirmation and are not in the public site.</div>' : ''}
 <header class="site-header">
   <div class="wrap header-row">
-    <a class="brand" href="/" aria-label="Synergy Mechanics home"><img src="/synergy-logo.png" alt="Synergy Mechanics"></a>
+    <a class="brand" href="/" aria-label="Synergy Mechanics home"><img src="/synergy-logo.png" alt="Synergy Mechanics" width="548" height="360"></a>
     <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="nav" id="site-nav" aria-label="Main">
       <ul class="nav-list">${nav}</ul>
@@ -158,7 +160,7 @@ ${body}
   </div>
 </footer>
 ${turnstile}
-<script src="/js/main.js" defer></script>
+<script src="/js/main.js?v=${assetVer}" defer></script>
 </body>
 </html>
 `;
@@ -206,14 +208,14 @@ function pathDiagram() {
     .join('');
   return `<ol class="path" aria-label="Solution families, shown in the order they appear along a typical fluid path">
     <svg class="path-ribbon path-ribbon-wide" viewBox="0 0 1200 92" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-      <defs><linearGradient id="ribbon-surface" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9fff5"/><stop offset=".18" stop-color="#258d9a"/><stop offset=".5" stop-color="#005f69"/><stop offset=".78" stop-color="#003d40"/><stop offset="1" stop-color="#4be8df"/></linearGradient><linearGradient id="ribbon-glint"><stop stop-color="#0296a7"/><stop offset=".45" stop-color="#e5ffff"/><stop offset="1" stop-color="#28ead7"/></linearGradient></defs>
+      <defs><linearGradient id="ribbon-surface" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4f1f4"/><stop offset=".18" stop-color="#0296a7"/><stop offset=".5" stop-color="#005f69"/><stop offset=".78" stop-color="#003d40"/><stop offset="1" stop-color="#0296a7"/></linearGradient><linearGradient id="ribbon-glint"><stop stop-color="#0296a7"/><stop offset=".45" stop-color="#ffffff"/><stop offset="1" stop-color="#d4f1f4"/></linearGradient></defs>
       <path class="ribbon-shadow" d="M25 39 C80 39 95 18 155 18 S230 50 265 39 S340 20 395 29 S470 51 505 39 S580 18 635 29 S710 51 745 39 S820 18 875 29 S950 51 985 39 S1060 18 1175 39"/>
       <path class="ribbon-body" d="M25 35 C80 35 95 14 155 14 S230 46 265 35 S340 16 395 25 S470 47 505 35 S580 14 635 25 S710 47 745 35 S820 14 875 25 S950 47 985 35 S1060 14 1175 35"/>
       <path class="ribbon-edge" d="M25 31 C80 31 95 10 155 10 S230 42 265 31 S340 12 395 21 S470 43 505 31 S580 10 635 21 S710 43 745 31 S820 10 875 21 S950 43 985 31 S1060 10 1175 31"/>
       <path class="ribbon-runner" d="M25 35 C80 35 95 14 155 14 S230 46 265 35 S340 16 395 25 S470 47 505 35 S580 14 635 25 S710 47 745 35 S820 14 875 25 S950 47 985 35 S1060 14 1175 35"/>
     </svg>
     <svg class="path-ribbon path-ribbon-tall" viewBox="0 0 100 600" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-      <defs><linearGradient id="ribbon-surface-tall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a9fff5"/><stop offset=".2" stop-color="#258d9a"/><stop offset=".52" stop-color="#005f69"/><stop offset=".8" stop-color="#003d40"/><stop offset="1" stop-color="#4be8df"/></linearGradient><linearGradient id="ribbon-glint-tall"><stop stop-color="#0296a7"/><stop offset=".45" stop-color="#e5ffff"/><stop offset="1" stop-color="#28ead7"/></linearGradient></defs>
+      <defs><linearGradient id="ribbon-surface-tall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d4f1f4"/><stop offset=".2" stop-color="#0296a7"/><stop offset=".52" stop-color="#005f69"/><stop offset=".8" stop-color="#003d40"/><stop offset="1" stop-color="#0296a7"/></linearGradient><linearGradient id="ribbon-glint-tall"><stop stop-color="#0296a7"/><stop offset=".45" stop-color="#ffffff"/><stop offset="1" stop-color="#d4f1f4"/></linearGradient></defs>
       <path class="ribbon-shadow" d="M34 0 C34 40 62 55 62 95 S28 145 34 195 S62 245 62 295 S28 345 34 395 S62 445 62 495 S34 550 34 600"/>
       <path class="ribbon-body" d="M30 0 C30 40 58 55 58 95 S24 145 30 195 S58 245 58 295 S24 345 30 395 S58 445 58 495 S30 550 30 600"/>
       <path class="ribbon-edge" d="M26 0 C26 40 54 55 54 95 S20 145 26 195 S54 245 54 295 S20 345 26 395 S54 445 54 495 S26 550 26 600"/>
@@ -240,9 +242,53 @@ function applicationRibbon(p) {
   </section>`;
 }
 
+
+const whyCard = (c, i) => {
+  const stat = c.stat ? (PREVIEW ? `<p class="why-stat pending">${esc(c.stat.text)}<span class="pending-note">Pending confirmation: ${esc(c.stat.pending)}</span></p>` : '') : '';
+  return `<li class="why-card" data-reveal style="--i:${i}"><span class="why-num" aria-hidden="true">0${i + 1}</span><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p>${stat}</li>`;
+};
+const whySection = () => `<section class="why section" aria-labelledby="why-h">
+  <div class="wrap">
+    <div class="why-head" data-reveal><p class="kicker">Why choose us</p><h2 id="why-h">${esc(home.why.heading)}</h2><p class="lead">${esc(home.why.intro)}</p></div>
+    <ul class="why-grid">${home.why.cards.map(whyCard).join('')}</ul>
+  </div>
+</section>`;
+const customSection = (compact = false) => { const c = home.custom; return `<section class="custom ${compact ? 'custom-compact' : 'section'}" aria-labelledby="custom-h${compact ? '2' : ''}">
+  <div class="wrap custom-grid">
+    <div data-reveal>
+      <p class="kicker">${esc(c.kicker)}</p>
+      <h2 id="custom-h${compact ? '2' : ''}">${esc(c.heading)}</h2>
+      <p class="lead">${esc(c.text)}</p>
+      <ul class="chips">${c.chips.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+      <div class="actions"><a class="btn" href="/contact/?product=custom">${esc(c.button)}</a></div>
+      <p class="custom-note">${esc(c.note)}</p>
+    </div>
+    <ol class="steps" data-reveal>${c.steps.map((x, i) => `<li><span>${i + 1}</span>${esc(x)}</li>`).join('')}</ol>
+  </div>
+</section>`; };
+
 /* ---------- pages ---------- */
 const out = [];
 const add = (path, html) => out.push({ path, html });
+
+const famList = (b) => b.families.map((slug) => bySlug[slug]);
+const brandColumn = (b) => {
+  const fams = famList(b);
+  return `<li class="brand-col brand-${b.slug}">
+    <a class="brand-col-media" href="/solutions/${b.slug}/" tabindex="-1" aria-hidden="true"><span class="brand-imgs">${fams.map((p) => `<img src="${esc(productImage(p.slug))}" alt="" loading="eager" decoding="async">`).join('')}</span></a>
+    <div class="brand-col-body">
+      <p class="brand-kicker">${esc(b.kicker)}</p>
+      <h2><a href="/solutions/${b.slug}/">${esc(b.name)}</a></h2>
+      <p>${esc(b.short)}</p>
+      <ul class="brand-fams">${fams.map((p) => `<li><a href="/solutions/${p.slug}/">${esc(p.title)}</a></li>`).join('')}</ul>
+      <a class="btn brand-more" href="/solutions/${b.slug}/">See ${esc(b.name)} <span aria-hidden="true">→</span></a>
+    </div>
+  </li>`;
+};
+const alsoBlock = () => {
+  const a = brandData.also;
+  return `<section class="brand-also" aria-labelledby="also-h"><div><h2 id="also-h">${esc(a.heading)}</h2><p>${esc(a.text)}</p></div><ul>${a.families.map((slug) => `<li><a href="/solutions/${slug}/">${esc(bySlug[slug].title)} <span aria-hidden="true">→</span></a></li>`).join('')}</ul></section>`;
+};
 
 // Home
 add('/', layout({
@@ -261,6 +307,7 @@ add('/', layout({
         <a class="btn" href="/contact/">${esc(home.hero.primary)}</a>
         <a class="btn btn-ghost" href="/solutions/">${esc(home.hero.secondary)}</a>
       </div>
+      <p class="hero-chip"><span aria-hidden="true">✦</span> Custom sizes and custom orders available</p>
     </div>
     ${figure(pumpArt(), home.hero.artCaption)}
   </div>
@@ -277,16 +324,18 @@ add('/', layout({
   </div>
 </section>
 
-<section class="section">
+<div class="fade-to-light" aria-hidden="true"></div>
+<section class="section home-solutions">
   <div class="wrap">
-    <div class="rail solutions-rail">
-      <h2>Solutions</h2>
-      <div class="rail-body">${rows()}</div>
-    </div>
+    <div class="why-head" data-reveal><p class="kicker">Solutions</p><h2>Three brands, one fluid path</h2><p class="lead">${esc(brandData.intro)}</p></div>
+    <ul class="brand-cols">${brandData.brands.map(brandColumn).join('')}</ul>
+    ${alsoBlock()}
   </div>
 </section>
+${whySection()}
+${customSection()}
 
-<section class="section tint">
+<section class="section tint approach">
   <div class="wrap">
     <div class="rail">
       <h2>${esc(home.approach.heading)}</h2>
@@ -317,24 +366,6 @@ ${pendingBlock(home.pendingProof)}`
 
 // Solutions overview: three brand columns
 const sol = pages.solutions;
-const famList = (b) => b.families.map((slug) => bySlug[slug]);
-const brandColumn = (b) => {
-  const fams = famList(b);
-  return `<li class="brand-col brand-${b.slug}">
-    <a class="brand-col-media" href="/solutions/${b.slug}/" tabindex="-1" aria-hidden="true"><span class="brand-imgs">${fams.map((p) => `<img src="${esc(productImage(p.slug))}" alt="" loading="eager" decoding="async">`).join('')}</span></a>
-    <div class="brand-col-body">
-      <p class="brand-kicker">${esc(b.kicker)}</p>
-      <h2><a href="/solutions/${b.slug}/">${esc(b.name)}</a></h2>
-      <p>${esc(b.short)}</p>
-      <ul class="brand-fams">${fams.map((p) => `<li><a href="/solutions/${p.slug}/">${esc(p.title)}</a></li>`).join('')}</ul>
-      <a class="btn brand-more" href="/solutions/${b.slug}/">See ${esc(b.name)} <span aria-hidden="true">→</span></a>
-    </div>
-  </li>`;
-};
-const alsoBlock = () => {
-  const a = brandData.also;
-  return `<section class="brand-also" aria-labelledby="also-h"><div><h2 id="also-h">${esc(a.heading)}</h2><p>${esc(a.text)}</p></div><ul>${a.families.map((slug) => `<li><a href="/solutions/${slug}/">${esc(bySlug[slug].title)} <span aria-hidden="true">→</span></a></li>`).join('')}</ul></section>`;
-};
 add('/solutions/', layout({
   path: '/solutions/',
   title: sol.title,
@@ -353,6 +384,7 @@ add('/solutions/', layout({
   <p class="brand-note">${esc(sol.note)} <a href="/contact/">Contact us</a>.</p>
   <p class="brand-note"><small>Images are illustrative concept images, not photographs of actual products.</small></p>
 </section>
+${customSection(true)}
 ${cta(home.cta)}`
 }));
 
@@ -395,6 +427,7 @@ for (const b of brandData.brands) {
 ${specs ? `<section class="wrap"><div class="rail"><h2>Key specifications</h2><div class="rail-body">${specs}</div></div></section>` : ''}
 ${sizes ? `<section class="wrap"><div class="rail"><h2>Sizes</h2><div class="rail-body">${sizes}</div></div></section>` : ''}
 <section class="wrap" style="padding-block:var(--section)"><p><small>Images are illustrative concept images, not photographs of actual products. Other brands: ${brandData.brands.filter((o) => o.slug !== b.slug).map((o) => `<a href="/solutions/${o.slug}/">${esc(o.name)}</a>`).join(' · ')}.</small></p></section>
+${customSection(true)}
 ${cta(home.cta)}`
   }));
 }
