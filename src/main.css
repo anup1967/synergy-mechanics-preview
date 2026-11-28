@@ -1584,3 +1584,50 @@ html { background: var(--platinum); }
 /* v12b: duplicated marquee row must stay hidden when not auto-scrolling */
 @media (prefers-reduced-motion: reduce) { .marquee-track li.logo-slot[aria-hidden="true"], .marquee-track li.has-logo[aria-hidden="true"] { display: none; } }
 @media (hover: none), (pointer: coarse) { .marquee-track li.logo-slot[aria-hidden="true"], .marquee-track li.has-logo[aria-hidden="true"] { display: none; } .marquee-track { flex-wrap: nowrap; width: max-content; justify-content: flex-start; } }
+
+/* ===== v13: royal header, spinning rotor, flowing fluid path ===== */
+/* header: deep royal navy with a light-colour hairline */
+.site-header, .site-header.is-scrolled { background: linear-gradient(100deg, #040a3a 0%, #071470 55%, #0a2380 100%); border-bottom: 0; box-shadow: 0 10px 30px -12px rgba(2,6,60,.6); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.site-header::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: linear-gradient(90deg, #1013f0, #4ccbfe 45%, #65f7d5 75%, #e9cf8a); opacity: .9; pointer-events: none; }
+.site-header .logo-svg .wordmark { fill: #fff; color: #fff; }
+.site-header .rg-b[stroke="#1013f0"] { stroke: #7384ff; }
+.site-header linearGradient[id$="-fb"] stop { stop-color: #7384ff; }
+.site-header .brand { filter: drop-shadow(0 0 14px rgba(76,203,254,.25)); }
+.site-header .nav-toggle { color: #fff; border-color: rgba(255,255,255,.7); background: transparent; }
+@media (min-width: 1001px) {
+  .site-header .nav a:not(.btn) { color: #e8f2ff; }
+  .site-header .nav a:not(.btn):hover { color: #fff; border-bottom-color: var(--sky); }
+  .site-header .nav a[aria-current="page"]:not(.btn) { color: #fff; border-bottom-color: #e9cf8a; }
+  .site-header .sub-toggle { color: #e8f2ff; }
+  .site-header .nav .btn { background: linear-gradient(135deg, #f6e4ad, #d9b45b); border-color: #d9b45b; color: #050a45; font-weight: 600; box-shadow: 0 6px 18px -6px rgba(233,207,138,.55); }
+  .site-header .nav .btn:hover { background: #fff; border-color: #fff; color: #050a45; }
+}
+.site-header :focus-visible { outline-color: #fff; }
+
+/* Pump diagram: the wheel turns, the fluid moves */
+.art .rotor { animation: spin 5.5s linear infinite; }
+.art .rotor-ticks { animation: none; }
+.art .flow { stroke-opacity: .8; }
+.art .particle { filter: drop-shadow(0 0 5px rgba(101,247,213,1)); }
+
+/* Fluid path: current, streamlines and bubbles along the ribbon */
+.path-ribbon .ribbon-current { stroke: rgba(170,228,255,.6); stroke-width: 2; stroke-dasharray: 46 30; animation: rb-a 1.7s linear infinite; }
+.path-ribbon .ribbon-current-2 { stroke: rgba(101,247,213,.55); stroke-width: 1.6; stroke-dasharray: 20 44; animation: rb-b 2.4s linear infinite; transform: translateY(3px); }
+.path-ribbon-tall .ribbon-current-2 { transform: translateX(3px); }
+.path-ribbon .ribbon-bubbles { stroke: #fff; stroke-opacity: .85; stroke-width: 5; stroke-dasharray: .1 54; animation: rb-c 2.6s linear infinite; filter: drop-shadow(0 0 5px rgba(76,203,254,.9)); }
+@keyframes rb-a { to { stroke-dashoffset: -76; } }
+@keyframes rb-b { to { stroke-dashoffset: -64; } }
+@keyframes rb-c { to { stroke-dashoffset: -54.1; } }
+.path-ribbon .ribbon-runner { animation-duration: 2.6s; }
+
+/* These small decorative loops keep running even if the system asks for reduced motion
+   (they are slow, small and never flash); everything else still respects it. */
+@media (prefers-reduced-motion: reduce) {
+  .art-pump .rotor { animation: spin 9s linear infinite; }
+  .art-pump .flow { animation: flow 1.2s linear infinite; }
+  .art-pump .particles { display: inline; }
+  .path-ribbon .ribbon-runner { animation: ribbon-glide 5s linear infinite; }
+  .path-ribbon .ribbon-current { animation: rb-a 3s linear infinite; }
+  .path-ribbon .ribbon-current-2 { animation: rb-b 4s linear infinite; }
+  .path-ribbon .ribbon-bubbles { animation: rb-c 4.5s linear infinite; }
+}

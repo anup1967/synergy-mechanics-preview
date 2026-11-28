@@ -20,16 +20,21 @@ export function pumpArt() {
 <path d="M20,150 H148 A112,112 0 0 0 372,150 H500" fill="none" style="stroke:${v('media')};stroke-width:17;stroke-linecap:butt"/>
 <path class="flow" d="M20,150 H148 A112,112 0 0 0 372,150 H500" fill="none" style="stroke:#fff;stroke-opacity:.55;stroke-width:5;stroke-linecap:round;stroke-dasharray:14 38"/>
 <g class="particles" aria-hidden="true">${Array.from({ length: 9 }, (_, i) => `<circle r="${i % 3 === 0 ? 5.5 : 4}" class="particle ${i % 2 ? 'p-mint' : 'p-sky'}"><animateMotion dur="7.2s" begin="-${(i * 0.8).toFixed(1)}s" repeatCount="indefinite" path="M20,150 H148 A112,112 0 0 0 372,150 H500"/></circle>`).join('')}</g>
+<defs><radialGradient id="rotor-face" cx="50%" cy="42%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#e6f2ff"/><stop offset="1" stop-color="#bcd9f6"/></radialGradient></defs>
 <g class="rotor">
   <circle cx="260" cy="150" r="106" style="fill:none;stroke:none"/>
-  <circle cx="260" cy="150" r="76" ${st(v('silicone'), v('steel'), 2)}/>
-  <g style="stroke:${v('steel')};stroke-width:3">
+  <circle class="rotor-ticks" cx="260" cy="150" r="92" style="fill:none;stroke:#6fb0ee;stroke-width:3;stroke-linecap:round;stroke-dasharray:1 14.4;opacity:.8"/>
+  <circle cx="260" cy="150" r="76" style="fill:url(#rotor-face);stroke:${v('steel')};stroke-width:2"/>
+  <circle cx="260" cy="150" r="52" style="fill:none;stroke:#1a2fdc;stroke-width:1.5;stroke-opacity:.35;stroke-dasharray:4 7"/>
+  <g style="stroke:#1a2fdc;stroke-width:4;stroke-linecap:round">
     <path d="M260,150 L260,240"/><path d="M260,150 L182,105"/><path d="M260,150 L338,105"/>
   </g>
-  <g ${st(v('paper'), v('ink'), 2)}>
-    <circle cx="260" cy="240" r="13"/><circle cx="182" cy="105" r="13"/><circle cx="338" cy="105" r="13"/>
+  <g style="fill:#fff;stroke:#0a1580;stroke-width:3">
+    <circle cx="260" cy="240" r="14"/><circle cx="182" cy="105" r="14"/><circle cx="338" cy="105" r="14"/>
   </g>
-  <circle cx="260" cy="150" r="10" style="fill:${v('ink')}"/>
+  <g style="fill:#4ccbfe"><circle cx="260" cy="240" r="5"/><circle cx="182" cy="105" r="5"/><circle cx="338" cy="105" r="5"/></g>
+  <circle cx="260" cy="150" r="13" style="fill:#0a1580"/>
+  <circle cx="260" cy="150" r="5" style="fill:#65f7d5"/>
 </g>
 ${txt(22, 128, 'Inlet')}${txt(498, 128, 'Outlet', 'end')}
 </svg>`;
