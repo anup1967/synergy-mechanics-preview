@@ -54,6 +54,17 @@
   });
 
 
+
+  /* Solutions menu on small screens: each brand opens its own product list */
+  document.querySelectorAll('.sn-toggle').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var li = b.closest('.sn-item');
+      var open = !li.classList.contains('is-open');
+      li.classList.toggle('is-open', open);
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
   /* Scroll reveal: elements fade up once as they enter view */
   var reveals = document.querySelectorAll('[data-reveal]');
   if (reveals.length) {

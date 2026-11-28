@@ -257,7 +257,7 @@ const customSection = (compact = false) => { const c = home.custom; return `<sec
       <p class="lead">${esc(c.text)}</p>
       <ul class="chips">${c.chips.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
       <div class="actions"><a class="btn" href="/contact/?product=custom">${esc(c.button)}</a></div>
-      <p class="custom-note">${esc(c.note)}</p>
+      ${compact ? `<p class="custom-note">${esc(c.note)}</p>` : ''}
     </div>
     <ol class="steps" data-reveal>${c.steps.map((x, i) => `<li><span>${i + 1}</span>${esc(x)}</li>`).join('')}</ol>
   </div>
@@ -303,10 +303,9 @@ const enqTitles = Object.fromEntries(products.map((p) => [p.slug, p.title.replac
 const enqBtn = (slug, cls = '') => `<button type="button" class="enq-btn js-only ${cls}" data-enq-add="${esc(slug)}" aria-pressed="false"><span class="enq-plus" aria-hidden="true">+</span><span class="enq-label">Add to enquiry</span></button>`;
 const faqSection = () => `<section class="faq section" id="faq" aria-labelledby="faq-h"><div class="wrap faq-grid">
   <div class="why-head" data-reveal><p class="kicker">FAQ</p><h2 id="faq-h">Questions, answered</h2><p class="lead">${esc(faq.intro)}</p></div>
-  <div class="faq-list" data-reveal>${faq.items.map((f, i) => `<details class="faq-item"${i === 0 ? ' open' : ''}><summary><span>${esc(f.q)}</span><span class="faq-mark" aria-hidden="true"></span></summary><div class="faq-a"><p>${esc(f.a)}</p></div></details>`).join('')}</div>
+  <div class="faq-list" data-reveal>${faq.items.map((f, i) => `<details class="faq-item"><summary><span>${esc(f.q)}</span><span class="faq-mark" aria-hidden="true"></span></summary><div class="faq-a"><p>${esc(f.a)}</p></div></details>`).join('')}</div>
 </div></section>`;
 const faqLd = () => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) })}</script>`;
-const brochureStrip = () => `<section class="brochure-strip"><div class="wrap brochure-grid"><div><p class="kicker">Brochure</p><h2>${esc(dl.brochure.title)}</h2><p>${esc(brochureReady ? dl.brochure.text : dl.brochure.soon)}</p></div><a class="btn" href="/downloads/#brochure">${brochureReady ? 'Get the brochure' : 'Request the brochure'}</a></div></section>`;
 
 /* ---------- pages ---------- */
 const out = [];
@@ -330,6 +329,52 @@ const alsoBlock = () => {
   const a = brandData.also;
   return `<section class="brand-also" aria-labelledby="also-h"><div><h2 id="also-h">${esc(a.heading)}</h2><p>${esc(a.text)}</p></div><ul>${a.families.map((slug) => `<li><a href="/solutions/${slug}/">${esc(bySlug[slug].title)} <span aria-hidden="true">→</span></a></li>`).join('')}</ul></section>`;
 };
+
+const brandStrip = () => `<section class="brandstrip section" aria-labelledby="brands-h"><div class="wrap">
+  <div class="why-head" data-reveal><p class="kicker">Solutions</p><h2 id="brands-h">Three brands, one fluid path</h2></div>
+  <ul class="bs-grid">${brandData.brands.map((b, i) => `<li class="bs-card" data-reveal style="--i:${i}"><p class="brand-kicker">${esc(b.kicker)}</p><h3><a href="/solutions/${b.slug}/">${esc(b.name)}</a></h3><p>${esc(b.short)}</p><ul class="bs-fams">${famList(b).map((p) => `<li><a href="/solutions/${p.slug}/">${esc(p.title)}</a></li>`).join('')}</ul><a class="bs-go" href="/solutions/${b.slug}/">See ${esc(b.name)} <span aria-hidden="true">→</span></a></li>`).join('')}</ul>
+</div></section>`;
+
+const incIcons = {
+  heart: '<path d="M12 21s-7-4.6-9.3-9A5.3 5.3 0 0 1 12 6a5.3 5.3 0 0 1 9.3 6c-2.3 4.4-9.3 9-9.3 9z"/>',
+  people: '<circle cx="9" cy="8" r="3.2"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.2c2.6.2 4.5 2 4.5 5.3"/>',
+  spark: '<path d="M12 2l2.2 6.3L21 10l-6.8 1.7L12 18l-2.2-6.3L3 10l6.8-1.7z"/>'
+};
+const lightEmblem = () => `<svg class="light" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><defs><radialGradient id="lt-glow"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" stop-color="#7fe3ee" stop-opacity=".55"/><stop offset="1" stop-color="#0296a7" stop-opacity="0"/></radialGradient><radialGradient id="lt-core" cx=".4" cy=".35"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#0296a7"/></radialGradient></defs>
+<circle class="light-glow" cx="100" cy="100" r="96" fill="url(#lt-glow)"/><circle class="light-wave lw1" cx="100" cy="100" r="40"/><circle class="light-wave lw2" cx="100" cy="100" r="40"/>
+<g class="light-rays">${Array.from({ length: 16 }, (_, i) => `<line x1="100" y1="${i % 2 ? 40 : 34}" x2="100" y2="${i % 2 ? 26 : 12}" transform="rotate(${i * 22.5} 100 100)"/>`).join('')}</g><circle cx="100" cy="100" r="26" fill="url(#lt-core)"/></svg>`;
+const inclusionSection = () => { const c = home.inclusion; const r = c.roshini; return `<section class="inclusion on-dark section" id="inclusion" aria-labelledby="inc-h">
+  <div class="wrap">
+    <div class="inc-head" data-reveal><p class="kicker">${esc(c.kicker)}</p><h2 id="inc-h">${esc(c.heading)} <em>${esc(c.headingEm)}</em></h2><p class="lead">${esc(c.lead)}</p></div>
+    <div class="inc-grid">
+      <div class="inc-main">
+        <div class="inc-two">
+          <article data-reveal><h3>${esc(c.why.title)}</h3><p>${esc(c.why.text)}</p></article>
+          <article data-reveal style="--i:1"><h3>${esc(c.commitment.title)}</h3><p>${esc(c.commitment.text)}</p></article>
+        </div>
+        <div class="inc-engage" data-reveal>
+          <h3>${esc(c.engage.title)}</h3>
+          <ul>${c.engage.items.map((x, i) => `<li style="--i:${i}"><span class="inc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${incIcons[x.icon]}</svg></span><b>${esc(x.t)}</b><span>${esc(x.d)}</span></li>`).join('')}</ul>
+          <p class="inc-close">${esc(c.engage.closing)}</p>
+        </div>
+      </div>
+      <aside class="roshini" data-reveal aria-label="About Roshini Foundation">
+        ${lightEmblem()}
+        <p class="roshini-badge">${esc(r.founded)}</p>
+        <h3>${esc(r.name)}</h3>
+        <p class="roshini-sub">${esc(r.place)} · ${esc(r.meaning)}</p>
+        <p>${esc(r.text)}</p>
+        <ul class="roshini-tags">${r.tags.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+        <blockquote>${esc(r.stands)}</blockquote>
+      </aside>
+    </div>
+    <div class="actions"><a class="btn" href="/inclusion/">${esc(c.button)}</a></div>
+  </div>
+</section>`; };
+const aboutCompact = () => `<section class="about-compact section" aria-labelledby="about-h"><div class="wrap ac-grid">
+  <div data-reveal><p class="kicker">About us</p><h2 id="about-h">${esc(home.about.heading)}</h2><div class="actions"><a class="btn btn-ghost" href="/about/">${esc(home.about.link)}</a></div></div>
+  ${missionVision()}
+</div></section>`;
 
 // Home
 add('/', layout({
@@ -365,47 +410,16 @@ ${productFinder()}
       <p class="lead">${esc(home.path.intro)}</p>
     </div>
     ${pathDiagram()}
-    <p class="path-note">${esc(home.path.caption)}</p>
   </div>
 </section>
-<section class="section tint home-solutions">
-  <div class="wrap">
-    <div class="why-head" data-reveal><p class="kicker">Solutions</p><h2>Three brands, one fluid path</h2><p class="lead">${esc(brandData.intro)}</p></div>
-    <ul class="brand-cols">${brandData.brands.map(brandColumn).join('')}</ul>
-    ${alsoBlock()}
-  </div>
-</section>
+${brandStrip()}
 ${customSection()}
 ${whySection()}
 ${trustedSection()}
-<section class="section tint approach">
-  <div class="wrap">
-    <div class="rail">
-      <h2>${esc(home.approach.heading)}</h2>
-      <div class="rail-body">
-        <p class="lead">${esc(home.approach.intro)}</p>
-        <div class="pairs">${home.approach.items.map((i) => `<div><h3>${esc(i.title)}</h3><p>${esc(i.text)}</p></div>`).join('')}</div>
-        <div class="actions"><a class="btn btn-ghost" href="/quality-support/">Quality and support</a></div>
-      </div>
-    </div>
-  </div>
-</section>
-<section class="section">
-  <div class="wrap">
-    <div class="rail">
-      <h2>About us</h2>
-      <div class="rail-body">
-        <p class="lead">${esc(home.about.heading)}</p>
-        <p>${esc(home.about.text)}</p>
-        ${missionVision()}
-        <div class="actions"><a class="btn btn-ghost" href="/about/">${esc(home.about.link)}</a></div>
-      </div>
-    </div>
-  </div>
-</section>
+${inclusionSection()}
+${aboutCompact()}
 ${faqSection()}
-${brochureStrip()}
-${cta(home.cta)}`
+<section class="cta section"><div class="wrap cta-row"><div><h2>${esc(home.cta.heading)}</h2><p>${esc(home.cta.text)}</p></div><div class="actions"><a class="btn" href="/contact/">${esc(home.cta.button)}</a><a class="btn btn-ghost" href="/downloads/#brochure">${brochureReady ? esc(home.cta.brochure) : 'Request the brochure'}</a></div></div></section>`
 }));
 
 // Solutions overview: three brand columns

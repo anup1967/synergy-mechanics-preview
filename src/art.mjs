@@ -19,6 +19,7 @@ export function pumpArt() {
 <path d="M20,150 H148 A112,112 0 0 0 372,150 H500" fill="none" style="stroke:${v('clear')};stroke-width:28;stroke-linecap:butt"/>
 <path d="M20,150 H148 A112,112 0 0 0 372,150 H500" fill="none" style="stroke:${v('media')};stroke-width:17;stroke-linecap:butt"/>
 <path class="flow" d="M20,150 H148 A112,112 0 0 0 372,150 H500" fill="none" style="stroke:#fff;stroke-opacity:.55;stroke-width:5;stroke-linecap:round;stroke-dasharray:14 38"/>
+<g class="particles" aria-hidden="true">${Array.from({ length: 9 }, (_, i) => `<circle r="${i % 3 === 0 ? 5.5 : 4}" class="particle ${i % 2 ? 'p-mint' : 'p-sky'}"><animateMotion dur="7.2s" begin="-${(i * 0.8).toFixed(1)}s" repeatCount="indefinite" path="M20,150 H148 A112,112 0 0 0 372,150 H500"/></circle>`).join('')}</g>
 <g class="rotor">
   <circle cx="260" cy="150" r="106" style="fill:none;stroke:none"/>
   <circle cx="260" cy="150" r="76" ${st(v('silicone'), v('steel'), 2)}/>
