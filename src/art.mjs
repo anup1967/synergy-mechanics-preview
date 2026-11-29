@@ -20,22 +20,22 @@ export function pumpArt() {
 <path d="M20,150 H148 A112,112 0 0 0 372,150 H500" fill="none" style="stroke:${v('media')};stroke-width:17;stroke-linecap:butt"/>
 <path class="flow" d="M20,150 H148 A112,112 0 0 0 372,150 H500" fill="none" style="stroke:#fff;stroke-opacity:.6;stroke-width:5;stroke-linecap:round;stroke-dasharray:14 38"><animate attributeName="stroke-dashoffset" from="0" to="-52" dur="0.9s" repeatCount="indefinite"/></path>
 <g class="particles" aria-hidden="true">${Array.from({ length: 9 }, (_, i) => `<circle r="${i % 3 === 0 ? 5.5 : 4}" class="particle ${i % 2 ? 'p-mint' : 'p-sky'}"><animateMotion dur="7.2s" begin="-${(i * 0.8).toFixed(1)}s" repeatCount="indefinite" path="M20,150 H148 A112,112 0 0 0 372,150 H500"/></circle>`).join('')}</g>
-<defs><radialGradient id="rotor-face" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#ffffff"/><stop offset=".65" stop-color="#f1f5f5"/><stop offset="1" stop-color="#cfdedf"/></radialGradient></defs>
+<defs><radialGradient id="rotor-face" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#fffdf7"/><stop offset=".65" stop-color="#f1f5f3"/><stop offset="1" stop-color="#d1ddd7"/></radialGradient></defs>
 <g class="rotor">
   <animateTransform attributeName="transform" type="rotate" from="0 260 150" to="-360 260 150" dur="6s" repeatCount="indefinite"/>
   <circle cx="260" cy="150" r="106" style="fill:none;stroke:none"/>
-  <circle cx="260" cy="150" r="93" style="fill:none;stroke:#95b6b9;stroke-width:3;stroke-linecap:round;stroke-dasharray:1 14.5;opacity:.85"/>
-  <circle cx="260" cy="150" r="76" style="fill:url(#rotor-face);stroke:#5ea6b6;stroke-width:2"/>
-  <circle cx="260" cy="150" r="52" style="fill:none;stroke:#468d9d;stroke-width:1.5;stroke-opacity:.4;stroke-dasharray:4 7"/>
-  <g style="stroke:#468d9d;stroke-width:4.5;stroke-linecap:round">
+  <circle cx="260" cy="150" r="93" style="fill:none;stroke:#9bb3a7;stroke-width:3;stroke-linecap:round;stroke-dasharray:1 14.5;opacity:.85"/>
+  <circle cx="260" cy="150" r="76" style="fill:url(#rotor-face);stroke:#67ad96;stroke-width:2"/>
+  <circle cx="260" cy="150" r="52" style="fill:none;stroke:#4f947d;stroke-width:1.5;stroke-opacity:.4;stroke-dasharray:4 7"/>
+  <g style="stroke:#4f947d;stroke-width:4.5;stroke-linecap:round">
     <path d="M260,150 L260,240"/><path d="M260,150 L182,105"/><path d="M260,150 L338,105"/>
   </g>
-  <g style="fill:#fff;stroke:#1b526a;stroke-width:3">
+  <g style="fill:#fff;stroke:#2c594c;stroke-width:3">
     <circle cx="260" cy="240" r="14"/><circle cx="182" cy="105" r="14"/><circle cx="338" cy="105" r="14"/>
   </g>
-  <g style="fill:#95b6b9"><circle cx="260" cy="240" r="5"/><circle cx="182" cy="105" r="5"/><circle cx="338" cy="105" r="5"/></g>
-  <circle cx="260" cy="150" r="13" style="fill:#1b526a"/>
-  <circle cx="260" cy="150" r="5" style="fill:#95b6b9"/>
+  <g style="fill:#9bb3a7"><circle cx="260" cy="240" r="5"/><circle cx="182" cy="105" r="5"/><circle cx="338" cy="105" r="5"/></g>
+  <circle cx="260" cy="150" r="13" style="fill:#2c594c"/>
+  <circle cx="260" cy="150" r="5" style="fill:#9bb3a7"/>
 </g>
 ${txt(22, 128, 'Inlet')}${txt(498, 128, 'Outlet', 'end')}
 </svg>`;
