@@ -23,7 +23,7 @@ with sync_playwright() as p:
     btns.nth(0).click(); btns.nth(1).click()
     print('pressed:', [btns.nth(i).get_attribute('aria-pressed') for i in range(2)], 'pill count:', pg.inner_text('.enq-pill-count'))
     pg.goto('http://127.0.0.1:8801/solutions/mixing/', wait_until='networkidle')
-    pg.click('.ptile [data-enq-add="mixing"]')
+    pg.locator('[data-enq-add="mixing"]:visible').first.click()
     print('persisted + added on product page, count:', pg.inner_text('.enq-pill-count'))
     pg.click('.enq-pill'); pg.wait_for_load_state('networkidle')
     print('on contact:', pg.url, '| box visible:', pg.is_visible('#enquiry-list'), '| items:', pg.locator('[data-enq-items] li').count())
