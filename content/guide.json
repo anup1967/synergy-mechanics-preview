@@ -1,0 +1,95 @@
+{
+  "kicker": "Product guide",
+  "heading": "Not sure where to start? Answer three questions.",
+  "text": "We will point you to the products that fit. Nothing is sent anywhere, and you can talk to our team at any point.",
+  "questions": [
+    {
+      "id": "need",
+      "q": "What do you need to do?",
+      "options": [
+        { "v": "transfer", "l": "Move fluid from one point to another", "hint": "Tubing and hose" },
+        { "v": "pump", "l": "Pump or dose a fluid", "hint": "Pumps and pump tubing" },
+        { "v": "mix", "l": "Mix or prepare a solution", "hint": "Single-use or reusable mixing" },
+        { "v": "connect", "l": "Connect or seal parts of the line", "hint": "Gaskets, fittings and hose assemblies" }
+      ]
+    },
+    {
+      "id": "clean",
+      "q": "How will it be cleaned or sterilised?",
+      "options": [
+        { "v": "gamma", "l": "Gamma or autoclave", "hint": "Sterilised before or after use" },
+        { "v": "inplace", "l": "Steam or cleaning in place (SIP, CIP)", "hint": "Cleaned without taking the line apart" },
+        { "v": "unsure", "l": "Not sure yet" }
+      ]
+    },
+    {
+      "id": "duty",
+      "q": "What are the working conditions?",
+      "options": [
+        { "v": "gentle", "l": "Low pressure, standard use" },
+        { "v": "pressure", "l": "Higher pressure or vacuum", "hint": "Reinforced hose" },
+        { "v": "small", "l": "Small bore, up to about 25 mm inside diameter" }
+      ]
+    }
+  ],
+  "weights": {
+    "need": {
+      "transfer": { "synsil-silicone-tubing": 3, "pharma-grade-tubing": 3, "hose-assemblies": 2, "gaskets-fittings": 1 },
+      "pump": { "pumps-pump-tubing": 4, "synsil-silicone-tubing": 2, "pharma-grade-tubing": 2 },
+      "mix": { "mixing": 5 },
+      "connect": { "gaskets-fittings": 4, "hose-assemblies": 2 }
+    },
+    "clean": {
+      "gamma": { "synsil-silicone-tubing": 2, "pharma-grade-tubing": 2, "hose-assemblies": 1, "mixing": 1 },
+      "inplace": { "gaskets-fittings": 2, "hose-assemblies": 2, "synsil-silicone-tubing": 1 },
+      "unsure": {}
+    },
+    "duty": {
+      "gentle": { "synsil-silicone-tubing": 1, "pharma-grade-tubing": 1 },
+      "pressure": { "hose-assemblies": 3, "gaskets-fittings": 1 },
+      "small": { "synsil-silicone-tubing": 2, "pharma-grade-tubing": 1 }
+    }
+  },
+  "why": {
+    "synsil-silicone-tubing": {
+      "transfer": "Platinum-cured silicone, 3 to 25 mm inside diameter, in 10 m or 30 m packs or cut to length.",
+      "pump": "Sizes that match peristaltic pump tube sizes #15 to #88.",
+      "default": "Platinum-cured silicone tubing for BioPharma fluid handling."
+    },
+    "pharma-grade-tubing": {
+      "transfer": "Tubing from SaniSure® in platinum-cured silicone, TPE, FEP, Kynar and PFA, with custom diameters and lengths.",
+      "pump": "Tubing for pumping and metering, in several materials, cut to the length you need.",
+      "default": "Tubing for aseptic fluid transfer and pumping, supplied from SaniSure® USA."
+    },
+    "hose-assemblies": {
+      "transfer": "Reinforced SynSil™ hoses from 0.25 to 2.5 in, or custom-built assemblies in silicone, PVC, polyurethane or lined hose.",
+      "connect": "Hose assemblies are built to order with the end fittings you need.",
+      "default": "Custom-built hose assemblies for sanitary applications."
+    },
+    "gaskets-fittings": {
+      "connect": "Sanitary gaskets, fittings and clamps that join the parts of a fluid path.",
+      "default": "Sanitary gaskets, fittings and clamps."
+    },
+    "pumps-pump-tubing": {
+      "pump": "Peristaltic and low-shear diaphragm pumps, with matching pump tubing.",
+      "default": "Peristaltic and low-shear diaphragm pumps."
+    },
+    "mixing": {
+      "mix": "Single-use mixing from SaniSure®, or reusable SS316L stainless steel systems.",
+      "default": "Single-use and reusable mixing for BioPharma processes."
+    }
+  },
+  "extra": {
+    "synsil-silicone-tubing": {
+      "clean": { "gamma": "Gamma and autoclave sterilisable." },
+      "duty": { "small": "Inside diameter from 3 to 25 mm." }
+    },
+    "hose-assemblies": {
+      "clean": { "inplace": "Stands up to CIP, SIP, autoclave and gamma." },
+      "duty": { "pressure": "Working pressure 30 to 180 PSI across the PRH, WRH and WFH ranges. WRH is vacuum resistant." }
+    },
+    "gaskets-fittings": {
+      "clean": { "inplace": "Silicone gaskets work from -20 to 220 °C and suit SIP and CIP." }
+    }
+  }
+}

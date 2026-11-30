@@ -114,6 +114,69 @@
     });
   }
 
+  /* Product guide: three questions, then suggested products. Without JS it stays hidden and the full list is shown. */
+  (function () {
+    var root = document.querySelector('[data-guide]');
+    if (!root) return;
+    var dataEl = root.querySelector('[data-guide-data]');
+    var data; try { data = JSON.parse(dataEl.textContent); } catch (e) { return; }
+    root.hidden = false;
+    var steps = Array.prototype.slice.call(root.querySelectorAll('.guide-step'));
+    var dots = Array.prototype.slice.call(root.querySelectorAll('.guide-dots li'));
+    var back = root.querySelector('[data-guide-back]');
+    var count = root.querySelector('[data-guide-count]');
+    var result = root.querySelector('[data-guide-result]');
+    var form = root.querySelector('.guide-form');
+    var nav = root.querySelector('.guide-nav');
+    var cards = Array.prototype.slice.call(root.querySelectorAll('.gcard'));
+    var list = root.querySelector('.gcards');
+    var answers = {}; var cur = 0;
+    function show(i, focus) {
+      cur = i;
+      steps.forEach(function (s, k) { s.hidden = k !== i; });
+      dots.forEach(function (d, k) { d.classList.toggle('is-on', k <= i); });
+      back.hidden = i === 0;
+      count.textContent = 'Question ' + (i + 1) + ' of ' + steps.length;
+      form.hidden = false; nav.hidden = false; result.hidden = true;
+      if (focus) { var lg = steps[i].querySelector('legend'); if (lg) lg.focus({ preventScroll: true }); }
+    }
+    function finish() {
+      var score = {};
+      data.questions.forEach(function (qid) {
+        var w = (data.weights[qid] || {})[answers[qid]] || {};
+        Object.keys(w).forEach(function (slug) { score[slug] = (score[slug] || 0) + w[slug]; });
+      });
+      var ranked = Object.keys(score).filter(function (s) { return score[s] > 0; }).sort(function (a, b) { return score[b] - score[a]; });
+      var top = ranked.length ? score[ranked[0]] : 0;
+      var picks = ranked.filter(function (s) { return score[s] >= top * 0.5; }).slice(0, 3);
+      cards.forEach(function (c) { c.hidden = true; });
+      picks.forEach(function (slug) {
+        var c = root.querySelector('.gcard[data-slug="' + slug + '"]'); if (!c) return;
+        var why = (data.why[slug] || {}); var text = why[answers.need] || why['default'] || '';
+        c.querySelector('[data-why]').textContent = text;
+        var ul = c.querySelector('[data-extra]'); ul.innerHTML = '';
+        var ex = (data.extra[slug] || {});
+        ['clean', 'duty'].forEach(function (qid) {
+          var line = (ex[qid] || {})[answers[qid]];
+          if (line) { var li = document.createElement('li'); li.textContent = line; ul.appendChild(li); }
+        });
+        c.hidden = false; list.appendChild(c);
+      });
+      form.hidden = true; nav.hidden = true; result.hidden = false;
+      dots.forEach(function (d) { d.classList.add('is-on'); });
+      result.focus({ preventScroll: true });
+    }
+    form.addEventListener('change', function (e) {
+      var t = e.target; if (!t || t.type !== 'radio') return;
+      answers[t.name] = t.value;
+      setTimeout(function () { if (cur < steps.length - 1) show(cur + 1, true); else finish(); }, 180);
+    });
+    back.addEventListener('click', function () { if (cur > 0) show(cur - 1, true); });
+    root.querySelector('[data-guide-restart]').addEventListener('click', function () {
+      answers = {}; form.reset(); show(0, true);
+    });
+  })();
+
   /* Count-up numbers when they scroll into view */
   var counters = document.querySelectorAll('[data-count]');
   if (counters.length && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {

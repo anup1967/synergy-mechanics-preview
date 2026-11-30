@@ -15,6 +15,7 @@ const read = (p) => JSON.parse(readFileSync(join(ROOT, p), 'utf8'));
 
 const site = read('content/site.json');
 const home = read('content/home.json');
+const guide = read('content/guide.json');
 const pages = read('content/pages.json');
 const products = readdirSync(join(ROOT, 'content/products'))
   .filter((f) => f.endsWith('.json'))
@@ -295,9 +296,23 @@ const brochureCard = () => `<div class="brochure-card" data-reveal>
   <div class="bc-copy"><p class="kicker">Brochure</p><h3>${esc(dl.brochure.title)}</h3><p>${esc(brochureReady ? dl.brochure.text : dl.brochure.soon)}</p></div>
   <a class="btn" href="/downloads/#brochure">${brochureReady ? 'Get the brochure' : 'Request the brochure'}</a>
 </div>`;
+const guideCard = (p) => `<li class="gcard" data-slug="${esc(p.slug)}" hidden>
+    <a class="gcard-media" href="/solutions/${p.slug}/" tabindex="-1" aria-hidden="true"><img src="${esc(productImage(p.slug))}" alt="" loading="lazy" decoding="async"></a>
+    <div class="gcard-body"><p class="gcard-brand">${esc(brandOf(p.slug))}</p><h5><a href="/solutions/${p.slug}/">${esc(p.title)}</a></h5><p class="gcard-why" data-why></p><ul class="gcard-extra" data-extra></ul>
+    <div class="gcard-actions"><a class="ptile-link" href="/solutions/${p.slug}/">View details <span aria-hidden="true">→</span></a>${enqBtn(p.slug, 'ptile-enq')}</div></div></li>`;
+const guideBlock = () => `<div class="guide" data-guide hidden aria-labelledby="guide-h">
+    <div class="guide-head"><p class="kicker">${esc(guide.kicker)}</p><h3 id="guide-h">${esc(guide.heading)}</h3><p>${esc(guide.text)}</p></div>
+    <ol class="guide-dots" aria-hidden="true">${guide.questions.map((q, i) => `<li${i === 0 ? ' class="is-on"' : ''}></li>`).join('')}</ol>
+    <form class="guide-form" novalidate>${guide.questions.map((q, i) => `<fieldset class="guide-step" data-step="${i}"${i ? ' hidden' : ''}><legend tabindex="-1">${esc(q.q)}</legend><div class="guide-options">${q.options.map((o) => `<label class="guide-opt"><input type="radio" name="${esc(q.id)}" value="${esc(o.v)}"><span class="guide-opt-l">${esc(o.l)}</span>${o.hint ? `<small>${esc(o.hint)}</small>` : ''}</label>`).join('')}</div></fieldset>`).join('')}</form>
+    <div class="guide-nav"><button type="button" class="guide-link" data-guide-back hidden>← Back</button><span class="guide-count" data-guide-count>Question 1 of ${guide.questions.length}</span></div>
+    <div class="guide-result" data-guide-result hidden tabindex="-1" aria-live="polite"><h4>Our suggestion</h4><ul class="gcards">${products.map(guideCard).join('')}</ul>
+      <p class="guide-foot"><button type="button" class="guide-link" data-guide-restart>Start again</button><a class="guide-link" href="/contact/">Talk to our team</a></p></div>
+    <script type="application/json" data-guide-data>${JSON.stringify({ questions: guide.questions.map((q) => q.id), weights: guide.weights, why: guide.why, extra: guide.extra }).replace(/</g, '\\u003c')}</script>
+  </div>`;
 const productFinder = () => { const f = home.finder; return `<section class="finder section" id="products" aria-labelledby="finder-h">
   <div class="wrap">
     <div class="why-head" data-reveal><p class="kicker">${esc(f.kicker)}</p><h2 id="finder-h">${esc(f.heading)}</h2><p class="lead">${esc(f.text)}</p></div>
+    ${guideBlock()}
     <div class="finder-tools" data-finder-tools hidden>
       <label class="sr-only" for="finder-q">Search products</label>
       <input id="finder-q" type="search" placeholder="Search: silicone, PFA, peristaltic, hose, clamp…" autocomplete="off" data-finder-q>
