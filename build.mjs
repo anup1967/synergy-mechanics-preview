@@ -110,7 +110,7 @@ ${robots}
 <script src="/js/flag.js"></script>
 <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/private-downloads/*","/api/*"]}},{"not":{"selector_matches":"[download], [target=_blank]"}}]},"eagerness":"moderate"}]}</script>
 <link rel="stylesheet" href="/css/main.css?v=${assetVer}">
-${path === '/' ? '<link rel="preload" href="/media/hero-poster.jpg" as="image" fetchpriority="high">' : ''}
+${path === '/' ? '<link rel="preload" href="/media/coil-p-poster.jpg" as="image" media="(max-width: 760px) and (orientation: portrait)" fetchpriority="high"><link rel="preload" href="/media/coil-poster.jpg" as="image" media="not all and (max-width: 760px) and (orientation: portrait)" fetchpriority="high">' : ''}
 <meta name="sm-products" content="${esc(JSON.stringify(enqTitles))}">
 ${extraHead}
 </head>
@@ -213,7 +213,7 @@ const productPhoto = (slug, caption) => `
   <div class="product-photo-stage" data-tilt-view><img src="${esc(productImage(slug))}" alt="${isPhoto(slug) ? esc(media.main[slug].alt) : ''}" loading="eager" decoding="async"></div>
   <figcaption>${esc(caption || (isPhoto(slug) ? 'Photograph of a Synergy Mechanics product.' : 'Illustrative concept image, not a photograph of an actual Synergy Mechanics product.'))}</figcaption>
 </figure>`;
-const bgVideo = (name, cls = '') => `<div class="bg-video ${cls}" aria-hidden="true"><video muted loop playsinline preload="none" tabindex="-1" disablepictureinpicture disableremoteplayback data-bg-video data-src="/media/${name}.mp4" data-src-sm="/media/${name}-sm.mp4"></video></div>`;
+const bgVideo = (name, cls = '') => `<div class="bg-video ${cls}" aria-hidden="true" style="--poster:url(/media/${name}-poster.jpg);--poster-p:url(/media/${name}-p-poster.jpg)"><video muted loop playsinline preload="none" tabindex="-1" disablepictureinpicture disableremoteplayback data-bg-video data-src="/media/${name}.mp4" data-src-sm="/media/${name}-sm.mp4" data-src-p="/media/${name}-p.mp4"></video></div>`;
 const photoGallery = (slug) => { const g = media.gallery[slug]; return g && g.length ? `<section class="wrap photos" aria-labelledby="photos-${slug}"><h2 id="photos-${slug}">Photographs</h2><ul class="photo-grid">${g.map((p) => `<li><figure><img src="${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy" decoding="async"><figcaption>${esc(p.caption)}</figcaption></figure></li>`).join('')}</ul></section>` : ''; };
 const bgPhoto = (key, cls = '') => `<div class="bg-photo ${cls}" aria-hidden="true"><img src="${esc(media.backgrounds[key])}" alt="" loading="lazy" decoding="async"></div>`;
 const photoBand = (key, kicker, text) => `<section class="photo-band" aria-label="${esc(kicker)}">${bgPhoto(key)}<div class="wrap"><p class="kicker">${esc(kicker)}</p><p class="pb-text">${esc(text)}</p></div></section>`;
@@ -239,15 +239,15 @@ function pathDiagram() {
       <path class="ribbon-current ribbon-current-2" d="M25 35 C80 35 95 14 155 14 S230 46 265 35 S340 16 395 25 S470 47 505 35 S580 14 635 25 S710 47 745 35 S820 14 875 25 S950 47 985 35 S1060 14 1175 35"/>
       <path class="ribbon-bubbles" d="M25 35 C80 35 95 14 155 14 S230 46 265 35 S340 16 395 25 S470 47 505 35 S580 14 635 25 S710 47 745 35 S820 14 875 25 S950 47 985 35 S1060 14 1175 35"/>
     </svg>
-    <svg class="path-ribbon path-ribbon-tall" viewBox="0 0 100 600" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <svg class="path-ribbon path-ribbon-tall" viewBox="0 0 124 600" preserveAspectRatio="none" aria-hidden="true" focusable="false">
       <defs><linearGradient id="ribbon-surface-tall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f1f1ec"/><stop offset=".2" stop-color="#c4cbbf"/><stop offset=".5" stop-color="#8aa39d"/><stop offset=".8" stop-color="#47686a"/><stop offset="1" stop-color="#6f8f8a"/></linearGradient><linearGradient id="ribbon-glint-tall"><stop stop-color="#eeeee8"/><stop offset=".45" stop-color="#ffffff"/><stop offset="1" stop-color="#f1f1ec"/></linearGradient></defs>
-      <path class="ribbon-shadow" d="M34 0 C34 40 62 55 62 95 S28 145 34 195 S62 245 62 295 S28 345 34 395 S62 445 62 495 S34 550 34 600"/>
-      <path class="ribbon-body" d="M30 0 C30 40 58 55 58 95 S24 145 30 195 S58 245 58 295 S24 345 30 395 S58 445 58 495 S30 550 30 600"/>
-      <path class="ribbon-edge" d="M26 0 C26 40 54 55 54 95 S20 145 26 195 S54 245 54 295 S20 345 26 395 S54 445 54 495 S26 550 26 600"/>
-      <path class="ribbon-runner" d="M30 0 C30 40 58 55 58 95 S24 145 30 195 S58 245 58 295 S24 345 30 395 S58 445 58 495 S30 550 30 600"/>
-      <path class="ribbon-current" d="M30 0 C30 40 58 55 58 95 S24 145 30 195 S58 245 58 295 S24 345 30 395 S58 445 58 495 S30 550 30 600"/>
-      <path class="ribbon-current ribbon-current-2" d="M30 0 C30 40 58 55 58 95 S24 145 30 195 S58 245 58 295 S24 345 30 395 S58 445 58 495 S30 550 30 600"/>
-      <path class="ribbon-bubbles" d="M30 0 C30 40 58 55 58 95 S24 145 30 195 S58 245 58 295 S24 345 30 395 S58 445 58 495 S30 550 30 600"/>
+      <path class="ribbon-shadow" d="M32.0 0 L33.5 10 L37.7 20 L44.4 30 L52.7 40 L62.0 50 L71.3 60 L79.6 70 L86.3 80 L90.5 90 L92.0 100 L90.5 110 L86.3 120 L79.6 130 L71.3 140 L62.0 150 L52.7 160 L44.4 170 L37.7 180 L33.5 190 L32.0 200 L33.5 210 L37.7 220 L44.4 230 L52.7 240 L62.0 250 L71.3 260 L79.6 270 L86.3 280 L90.5 290 L92.0 300 L90.5 310 L86.3 320 L79.6 330 L71.3 340 L62.0 350 L52.7 360 L44.4 370 L37.7 380 L33.5 390 L32.0 400 L33.5 410 L37.7 420 L44.4 430 L52.7 440 L62.0 450 L71.3 460 L79.6 470 L86.3 480 L90.5 490 L92.0 500 L90.5 510 L86.3 520 L79.6 530 L71.3 540 L62.0 550 L52.7 560 L44.4 570 L37.7 580 L33.5 590 L32.0 600"/>
+      <path class="ribbon-body" d="M32.0 0 L33.5 10 L37.7 20 L44.4 30 L52.7 40 L62.0 50 L71.3 60 L79.6 70 L86.3 80 L90.5 90 L92.0 100 L90.5 110 L86.3 120 L79.6 130 L71.3 140 L62.0 150 L52.7 160 L44.4 170 L37.7 180 L33.5 190 L32.0 200 L33.5 210 L37.7 220 L44.4 230 L52.7 240 L62.0 250 L71.3 260 L79.6 270 L86.3 280 L90.5 290 L92.0 300 L90.5 310 L86.3 320 L79.6 330 L71.3 340 L62.0 350 L52.7 360 L44.4 370 L37.7 380 L33.5 390 L32.0 400 L33.5 410 L37.7 420 L44.4 430 L52.7 440 L62.0 450 L71.3 460 L79.6 470 L86.3 480 L90.5 490 L92.0 500 L90.5 510 L86.3 520 L79.6 530 L71.3 540 L62.0 550 L52.7 560 L44.4 570 L37.7 580 L33.5 590 L32.0 600"/>
+      <path class="ribbon-edge" d="M32.0 0 L33.5 10 L37.7 20 L44.4 30 L52.7 40 L62.0 50 L71.3 60 L79.6 70 L86.3 80 L90.5 90 L92.0 100 L90.5 110 L86.3 120 L79.6 130 L71.3 140 L62.0 150 L52.7 160 L44.4 170 L37.7 180 L33.5 190 L32.0 200 L33.5 210 L37.7 220 L44.4 230 L52.7 240 L62.0 250 L71.3 260 L79.6 270 L86.3 280 L90.5 290 L92.0 300 L90.5 310 L86.3 320 L79.6 330 L71.3 340 L62.0 350 L52.7 360 L44.4 370 L37.7 380 L33.5 390 L32.0 400 L33.5 410 L37.7 420 L44.4 430 L52.7 440 L62.0 450 L71.3 460 L79.6 470 L86.3 480 L90.5 490 L92.0 500 L90.5 510 L86.3 520 L79.6 530 L71.3 540 L62.0 550 L52.7 560 L44.4 570 L37.7 580 L33.5 590 L32.0 600"/>
+      <path class="ribbon-runner" d="M32.0 0 L33.5 10 L37.7 20 L44.4 30 L52.7 40 L62.0 50 L71.3 60 L79.6 70 L86.3 80 L90.5 90 L92.0 100 L90.5 110 L86.3 120 L79.6 130 L71.3 140 L62.0 150 L52.7 160 L44.4 170 L37.7 180 L33.5 190 L32.0 200 L33.5 210 L37.7 220 L44.4 230 L52.7 240 L62.0 250 L71.3 260 L79.6 270 L86.3 280 L90.5 290 L92.0 300 L90.5 310 L86.3 320 L79.6 330 L71.3 340 L62.0 350 L52.7 360 L44.4 370 L37.7 380 L33.5 390 L32.0 400 L33.5 410 L37.7 420 L44.4 430 L52.7 440 L62.0 450 L71.3 460 L79.6 470 L86.3 480 L90.5 490 L92.0 500 L90.5 510 L86.3 520 L79.6 530 L71.3 540 L62.0 550 L52.7 560 L44.4 570 L37.7 580 L33.5 590 L32.0 600"/>
+      <path class="ribbon-current" d="M32.0 0 L33.5 10 L37.7 20 L44.4 30 L52.7 40 L62.0 50 L71.3 60 L79.6 70 L86.3 80 L90.5 90 L92.0 100 L90.5 110 L86.3 120 L79.6 130 L71.3 140 L62.0 150 L52.7 160 L44.4 170 L37.7 180 L33.5 190 L32.0 200 L33.5 210 L37.7 220 L44.4 230 L52.7 240 L62.0 250 L71.3 260 L79.6 270 L86.3 280 L90.5 290 L92.0 300 L90.5 310 L86.3 320 L79.6 330 L71.3 340 L62.0 350 L52.7 360 L44.4 370 L37.7 380 L33.5 390 L32.0 400 L33.5 410 L37.7 420 L44.4 430 L52.7 440 L62.0 450 L71.3 460 L79.6 470 L86.3 480 L90.5 490 L92.0 500 L90.5 510 L86.3 520 L79.6 530 L71.3 540 L62.0 550 L52.7 560 L44.4 570 L37.7 580 L33.5 590 L32.0 600"/>
+      <path class="ribbon-current ribbon-current-2" d="M32.0 0 L33.5 10 L37.7 20 L44.4 30 L52.7 40 L62.0 50 L71.3 60 L79.6 70 L86.3 80 L90.5 90 L92.0 100 L90.5 110 L86.3 120 L79.6 130 L71.3 140 L62.0 150 L52.7 160 L44.4 170 L37.7 180 L33.5 190 L32.0 200 L33.5 210 L37.7 220 L44.4 230 L52.7 240 L62.0 250 L71.3 260 L79.6 270 L86.3 280 L90.5 290 L92.0 300 L90.5 310 L86.3 320 L79.6 330 L71.3 340 L62.0 350 L52.7 360 L44.4 370 L37.7 380 L33.5 390 L32.0 400 L33.5 410 L37.7 420 L44.4 430 L52.7 440 L62.0 450 L71.3 460 L79.6 470 L86.3 480 L90.5 490 L92.0 500 L90.5 510 L86.3 520 L79.6 530 L71.3 540 L62.0 550 L52.7 560 L44.4 570 L37.7 580 L33.5 590 L32.0 600"/>
+      <path class="ribbon-bubbles" d="M32.0 0 L33.5 10 L37.7 20 L44.4 30 L52.7 40 L62.0 50 L71.3 60 L79.6 70 L86.3 80 L90.5 90 L92.0 100 L90.5 110 L86.3 120 L79.6 130 L71.3 140 L62.0 150 L52.7 160 L44.4 170 L37.7 180 L33.5 190 L32.0 200 L33.5 210 L37.7 220 L44.4 230 L52.7 240 L62.0 250 L71.3 260 L79.6 270 L86.3 280 L90.5 290 L92.0 300 L90.5 310 L86.3 320 L79.6 330 L71.3 340 L62.0 350 L52.7 360 L44.4 370 L37.7 380 L33.5 390 L32.0 400 L33.5 410 L37.7 420 L44.4 430 L52.7 440 L62.0 450 L71.3 460 L79.6 470 L86.3 480 L90.5 490 L92.0 500 L90.5 510 L86.3 520 L79.6 530 L71.3 540 L62.0 550 L52.7 560 L44.4 570 L37.7 580 L33.5 590 L32.0 600"/>
     </svg>${nodes}</ol>`;
 }
 
@@ -414,7 +414,7 @@ add('/', layout({
   body: `
 <div class="dark-stage">
 <section class="hero">
-  ${bgVideo('hero', 'bg-hero')}
+  ${bgVideo('coil', 'bg-hero')}
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <p class="hero-slogan">${esc(site.slogan)}</p>
@@ -437,7 +437,7 @@ ${statsBand()}
 <div class="fade-to-light" aria-hidden="true"></div>
 ${productFinder()}
 <section class="on-dark path-section section">
-  ${bgVideo('coil', 'bg-path')}
+  ${bgVideo('hall', 'bg-path')}
   <div class="wrap">
     <div class="path-head">
       <h2>${esc(home.path.heading)}</h2>

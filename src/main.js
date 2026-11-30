@@ -177,50 +177,75 @@
     });
   })();
 
-  /* Background footage: load and play only near the viewport, never on data saver or reduced motion */
+  /* Background footage: loads and plays near the viewport. Phones get a lighter upright version.
+     Reduced-motion visitors start paused and can press "Play animation". If playback is blocked,
+     the still frame drifts slowly instead, so the section never looks broken. */
   (function () {
     var vids = document.querySelectorAll('[data-bg-video]');
     if (!vids.length) return;
     var conn = navigator.connection || {};
-    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches || conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '');
-    if (still || !('IntersectionObserver' in window)) return;
-    var narrow = window.matchMedia('(max-width: 640px)').matches;
-    var small = narrow || window.matchMedia('(max-width: 900px)').matches || /(^|-)3g$/.test(conn.effectiveType || '') || (conn.downlink && conn.downlink < 3);
-    function ensure(v) {
-      if (!v.getAttribute('src')) {
-        v.setAttribute('src', small && v.getAttribute('data-src-sm') ? v.getAttribute('data-src-sm') : v.getAttribute('data-src'));
-        v.preload = 'auto';
-        v.load();
-      }
+    var portrait = window.matchMedia('(max-width: 760px) and (orientation: portrait)');
+    var small = window.matchMedia('(max-width: 1100px)');
+    function pick(v) {
+      var d = v.dataset;
+      if (portrait.matches && d.srcP) return d.srcP;
+      if ((small.matches || conn.saveData || /(^|-)(2g|3g)$/.test(conn.effectiveType || '')) && d.srcSm) return d.srcSm;
+      return d.src;
+    }
+    function fail(v) { if (v.parentNode) v.parentNode.classList.add('no-video'); }
+    function ready(v) { v.classList.add('is-ready'); if (v.parentNode) v.parentNode.classList.remove('no-video'); }
+    function load(v) {
+      if (v.getAttribute('src')) return;
+      v.setAttribute('src', pick(v));
+      v.preload = 'auto';
+      v.load();
+      setTimeout(function () { if (!v.classList.contains('is-ready') && root.getAttribute('data-motion') !== 'paused') fail(v); }, 7000);
+    }
+    function play(v) {
+      var p = v.play();
+      if (p && p.then) p.then(null, function () { fail(v); });
     }
     vids.forEach(function (v) {
-      /* fade in only once a real frame is on screen, so there is never a black flash */
-      function ready() { v.classList.add('is-ready'); }
-      if ('requestVideoFrameCallback' in v) v.addEventListener('playing', function () { v.requestVideoFrameCallback(ready); }, { once: true });
-      else v.addEventListener('playing', ready, { once: true });
+      v.muted = true; v.defaultMuted = true; v.setAttribute('playsinline', '');
+      v.addEventListener('error', function () { fail(v); });
+      v.addEventListener('playing', function () {
+        if ('requestVideoFrameCallback' in v) v.requestVideoFrameCallback(function () { ready(v); }); else ready(v);
+      });
     });
     var visible = [];
+    function sync(v) {
+      var on = visible.indexOf(v) >= 0 && root.getAttribute('data-motion') !== 'paused';
+      if (on) { load(v); play(v); } else if (v.getAttribute('src')) { v.pause(); }
+    }
+    if (!('IntersectionObserver' in window)) { vids.forEach(function (v) { visible.push(v); sync(v); }); return; }
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
-        var v = e.target, k = visible.indexOf(v);
-        if (e.isIntersecting && k < 0) visible.push(v);
+        var k = visible.indexOf(e.target);
+        if (e.isIntersecting && k < 0) visible.push(e.target);
         if (!e.isIntersecting && k >= 0) visible.splice(k, 1);
-        if (e.isIntersecting) {
-          if (narrow && !v.closest('.hero')) return;
-          ensure(v);
-          if (root.getAttribute('data-motion') !== 'paused') { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-        } else if (v.getAttribute('src')) { v.pause(); }
+        sync(e.target);
       });
     }, { rootMargin: '300px 0px' });
     vids.forEach(function (v) { io.observe(v); });
-    var mo = new MutationObserver(function () {
-      vids.forEach(function (v) {
-        if (!v.getAttribute('src')) return;
-        if (root.getAttribute('data-motion') === 'paused') v.pause();
-        else if (visible.indexOf(v) >= 0) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-      });
-    });
-    mo.observe(root, { attributes: true, attributeFilter: ['data-motion'] });
+    new MutationObserver(function () { vids.forEach(sync); }).observe(root, { attributes: true, attributeFilter: ['data-motion'] });
+    /* some phones pause video when the tab is hidden; resume on return */
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) vids.forEach(sync); });
+  })();
+
+  /* Quick-contact bar on phones: appears after the first screen, hides near the footer */
+  (function () {
+    var bar = document.querySelector('.mbar');
+    if (!bar) return;
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var y = window.scrollY || window.pageYOffset, h = document.documentElement.scrollHeight - window.innerHeight;
+      var on = y > Math.max(500, window.innerHeight * 0.7) && y < h - 420;
+      bar.classList.toggle('is-on', on);
+      document.body.classList.toggle('has-mbar', true);
+    }
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; window.requestAnimationFrame(update); } }, { passive: true });
+    update();
   })();
 
   /* Count-up numbers when they scroll into view */
@@ -247,7 +272,10 @@
   /* Pause or resume all animation on the page */
   var buttons = document.querySelectorAll('[data-motion-toggle]');
   var paused = false;
-  try { paused = sessionStorage.getItem('sm-motion') === 'paused'; } catch (e) {}
+  try {
+    var stored = sessionStorage.getItem('sm-motion');
+    paused = stored ? stored === 'paused' : window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  } catch (e) { paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
   function applyMotion() {
     if (paused) root.setAttribute('data-motion', 'paused'); else root.removeAttribute('data-motion');
     buttons.forEach(function (b) {
