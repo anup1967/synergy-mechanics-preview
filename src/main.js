@@ -177,6 +177,44 @@
     });
   })();
 
+  /* Background footage: load and play only near the viewport, never on data saver or reduced motion */
+  (function () {
+    var vids = document.querySelectorAll('[data-bg-video]');
+    if (!vids.length) return;
+    var conn = navigator.connection || {};
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches || conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '');
+    if (still || !('IntersectionObserver' in window)) return;
+    var narrow = window.matchMedia('(max-width: 640px)').matches;
+    function ensure(v) {
+      if (!v.getAttribute('src')) { v.setAttribute('src', v.getAttribute('data-src')); v.load(); }
+    }
+    vids.forEach(function (v) {
+      v.addEventListener('playing', function () { v.classList.add('is-ready'); });
+    });
+    var visible = [];
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        var v = e.target, k = visible.indexOf(v);
+        if (e.isIntersecting && k < 0) visible.push(v);
+        if (!e.isIntersecting && k >= 0) visible.splice(k, 1);
+        if (e.isIntersecting) {
+          if (narrow && !v.closest('.hero')) return;
+          ensure(v);
+          if (root.getAttribute('data-motion') !== 'paused') { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        } else if (v.getAttribute('src')) { v.pause(); }
+      });
+    }, { rootMargin: '150px 0px' });
+    vids.forEach(function (v) { io.observe(v); });
+    var mo = new MutationObserver(function () {
+      vids.forEach(function (v) {
+        if (!v.getAttribute('src')) return;
+        if (root.getAttribute('data-motion') === 'paused') v.pause();
+        else if (visible.indexOf(v) >= 0) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      });
+    });
+    mo.observe(root, { attributes: true, attributeFilter: ['data-motion'] });
+  })();
+
   /* Count-up numbers when they scroll into view */
   var counters = document.querySelectorAll('[data-count]');
   if (counters.length && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {

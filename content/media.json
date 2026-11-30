@@ -1,0 +1,46 @@
+{
+  "note": "Photographs and footage supplied by Synergy Mechanics. Photos with people in them are not used until each person has given written consent.",
+  "main": {
+    "synsil-silicone-tubing": { "src": "/images/photos/synsil-tubing-coil.webp", "alt": "Coil of translucent platinum-cured silicone tubing" },
+    "gaskets-fittings": { "src": "/images/photos/gaskets-clear.webp", "alt": "Set of clear silicone tri-clamp gaskets in several sizes" },
+    "hose-assemblies": { "src": "/images/photos/hose-braided.webp", "alt": "Braided silicone hose, cut to length" }
+  },
+  "gallery": {
+    "synsil-silicone-tubing": [
+      { "src": "/images/photos/synsil-tubing-coil-2.webp", "alt": "Coil of SynSil silicone tubing", "caption": "SynSil tubing, cut and coiled" }
+    ],
+    "gaskets-fittings": [
+      { "src": "/images/photos/gaskets-set.webp", "alt": "Silicone gaskets in assorted sizes", "caption": "Silicone gaskets in assorted sizes" },
+      { "src": "/images/photos/gaskets-large.webp", "alt": "Large and small silicone tri-clamp gaskets", "caption": "Large and small tri-clamp gaskets" },
+      { "src": "/images/photos/gaskets-ptfe.webp", "alt": "Four translucent blue-green sanitary gaskets", "caption": "Sanitary gaskets" },
+      { "src": "/images/photos/fittings-engraved.webp", "alt": "Stainless steel hose barbs and tri-clamp ferrules marked with the Synergy Mechanics logo", "caption": "Stainless steel fittings, marked with our logo" },
+      { "src": "/images/photos/fittings-set.webp", "alt": "Stainless steel hose fittings and ferrules in several sizes", "caption": "Fittings and ferrules in several sizes" },
+      { "src": "/images/photos/silicone-moulded-parts.webp", "alt": "Moulded silicone stoppers, a bulb and a flange", "caption": "Custom moulded silicone parts" }
+    ],
+    "hose-assemblies": [
+      { "src": "/images/photos/hose-braided-triclamp.webp", "alt": "Braided silicone hose with a stainless steel tri-clamp end fitting", "caption": "Braided hose with a tri-clamp end fitting" },
+      { "src": "/images/photos/hose-braided-2.webp", "alt": "Braided silicone hose seen from the open end", "caption": "Braided reinforcement" },
+      { "src": "/images/photos/hose-wire-reinforced.webp", "alt": "Clear silicone hose reinforced with a helical wire, with a stainless steel end", "caption": "Wire-reinforced hose" },
+      { "src": "/images/photos/hose-fabric-reinforced.webp", "alt": "White fabric-reinforced hose with a stainless steel end", "caption": "Fabric-reinforced hose" }
+    ]
+  },
+  "factory": {
+    "heading": "Inside our factory",
+    "text": "Tubing, hose and gaskets are made in our own plant in Dombivli, with extrusion, curing, moulding and hose assembly under one roof.",
+    "items": [
+      { "src": "/images/factory/extruder.webp", "alt": "Extruder machine with its control screen", "caption": "Extruder" },
+      { "src": "/images/factory/infrared-curing-tower.webp", "alt": "Vertical infrared curing tower glowing orange inside the plant", "caption": "Infrared curing tower" },
+      { "src": "/images/factory/horizontal-curing-zones.webp", "alt": "Long stainless steel horizontal curing line, labelled zone 3", "caption": "Horizontal curing zones" },
+      { "src": "/images/factory/extrusion-line.webp", "alt": "Extrusion and haul-off line running down a green-floored hall", "caption": "Extrusion line" },
+      { "src": "/images/factory/extrusion-hall.webp", "alt": "Production hall with the extrusion line along one side", "caption": "Production hall" },
+      { "src": "/images/factory/puller-cutter.webp", "alt": "Puller and cutter machine feeding white silicone tubing", "caption": "Puller and cutter" },
+      { "src": "/images/factory/tubing-coiler.webp", "alt": "Stainless steel coiler laying silicone tubing into a coil", "caption": "Tubing coiler" },
+      { "src": "/images/factory/two-roll-mill.webp", "alt": "Two-roll mill used to prepare silicone sheet", "caption": "Silicone mixing mill" },
+      { "src": "/images/factory/hydraulic-press.webp", "alt": "Hydraulic press", "caption": "Hydraulic press" },
+      { "src": "/images/factory/hydraulic-press-controls.webp", "alt": "Controls on the hydraulic press", "caption": "Press controls" },
+      { "src": "/images/factory/hose-crimper-front.webp", "alt": "Hydraulic crimping machine used for hose assemblies, front view", "caption": "Hose crimping machine" },
+      { "src": "/images/factory/hose-crimper-side.webp", "alt": "Hydraulic crimping machine used for hose assemblies, side view", "caption": "Hose crimping, side view" }
+    ],
+    "strip": ["extruder", "infrared-curing-tower", "tubing-coiler", "hose-crimper-front"]
+  }
+}

@@ -16,6 +16,7 @@ const read = (p) => JSON.parse(readFileSync(join(ROOT, p), 'utf8'));
 const site = read('content/site.json');
 const home = read('content/home.json');
 const guide = read('content/guide.json');
+const media = read('content/media.json');
 const pages = read('content/pages.json');
 const products = readdirSync(join(ROOT, 'content/products'))
   .filter((f) => f.endsWith('.json'))
@@ -33,6 +34,7 @@ const today = new Date().toISOString().slice(0, 10);
 
 /* ---------- helpers ---------- */
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const extLink = (w, cls = '') => `<a class="ext-link ${cls}" href="${esc(w.url)}" target="_blank" rel="noopener noreferrer">${esc(w.label)} <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>`;
 const paras = (arr) => arr.map((p) => `<p>${esc(p)}</p>`).join('\n');
 const isPending = (i) => typeof i === 'object' && i && i.pending;
 const textOf = (i) => (typeof i === 'string' ? i : i.text);
@@ -72,9 +74,9 @@ function layout({ path, title, description, body, noindex = false, ogTitle, extr
   const robots = PREVIEW || noindex ? '<meta name="robots" content="noindex,nofollow">' : '';
   const snList = (p) => (['pharma-grade-tubing', 'hose-assemblies'].includes(p.slug) ? clean(p.materials) : clean(p.options)).filter((t) => t.length <= 36).slice(0, 6);
   const snFam = (p) => `<li><a class="sn-fam" href="/solutions/${p.slug}/"><span class="sn-thumb"><img src="${esc(productImage(p.slug))}" alt="" width="96" height="72" loading="lazy" decoding="async"></span><span class="sn-ft"><b>${esc(p.title)}</b><em>${esc(p.lead)}</em></span></a><ul class="sn-mats">${snList(p).map((t) => `<li><a href="/solutions/${p.slug}/">${esc(t)}</a></li>`).join('')}</ul></li>`;
-  const snItem = (name, kicker, href, fams, allLabel) => `<li class="sn-item"><a class="sn-link" href="${href}"><b>${esc(name)}</b><small>${esc(kicker)}</small></a><button class="sn-toggle" type="button" aria-expanded="false" aria-label="Show ${esc(name)} products"><span aria-hidden="true"></span></button><div class="sn-panel"><p class="sn-title">${esc(name)} products</p><ul class="sn-fams">${fams.map(snFam).join('')}</ul><a class="sn-all" href="${href}">${esc(allLabel)} <span aria-hidden="true">→</span></a></div></li>`;
+  const snItem = (name, kicker, href, fams, allLabel, web) => `<li class="sn-item"><a class="sn-link" href="${href}"><b>${esc(name)}</b><small>${esc(kicker)}</small></a><button class="sn-toggle" type="button" aria-expanded="false" aria-label="Show ${esc(name)} products"><span aria-hidden="true"></span></button><div class="sn-panel"><p class="sn-title">${esc(name)} products</p><ul class="sn-fams">${fams.map(snFam).join('')}</ul><a class="sn-all" href="${href}">${esc(allLabel)} <span aria-hidden="true">→</span></a>${web ? extLink(web, 'sn-ext') : ''}</div></li>`;
   const menu = `<div class="subnav" id="subnav-solutions" data-subnav>
-        <div class="sn-col"><ul class="sn-list">${brandData.brands.map((b) => snItem(b.name, b.kicker, `/solutions/${b.slug}/`, b.families.map((x) => bySlug[x]), `See all ${b.name}`)).join('')}</ul><a class="sn-allsol" href="/solutions/">All solutions <span aria-hidden="true">→</span></a></div>
+        <div class="sn-col"><ul class="sn-list">${brandData.brands.map((b) => snItem(b.name, b.kicker, `/solutions/${b.slug}/`, b.families.map((x) => bySlug[x]), `See all ${b.name}`, b.website)).join('')}</ul><a class="sn-allsol" href="/solutions/">All solutions <span aria-hidden="true">→</span></a></div>
       </div>`;
   const nav = site.nav
     .map((n) => n.href === '/solutions/'
@@ -147,6 +149,7 @@ ${body}
           <li><a href="/downloads/">Downloads</a></li>
           <li><a href="/inclusion/">Inclusion and community</a></li>
           <li><a href="/contact/">Contact</a></li>
+          <li>${extLink({ url: brandData.brands.find((x) => x.website).website.url, label: 'SaniSure website' })}</li>
         </ul>
       </div>
       <div>
@@ -165,6 +168,7 @@ ${body}
       <ul>
         <li><a href="/privacy/">Privacy policy</a></li>
         <li><a href="/terms/">Terms of service</a></li>
+        <li><button type="button" class="motion-toggle" data-motion-toggle aria-pressed="false">Pause animation</button></li>
       </ul>
     </div>
   </div>
@@ -179,6 +183,7 @@ ${turnstile}
 
 const cta = (c, href = '/contact/') => `
 <section class="cta section">
+  ${bgVideo('hall', 'bg-cta')}
   <div class="wrap">
     <h2>${esc(c.heading)}</h2>
     <p>${esc(c.text)}</p>
@@ -199,13 +204,19 @@ const completeProductImages = {
   'pumps-pump-tubing': '/images/products/pumps-pump-tubing-complete.webp',
   'hose-assemblies': '/images/products/hose-assemblies-complete.webp'
 };
-const productImage = (slug) => completeProductImages[slug] || `/images/products/${slug}-cutout.webp`;
+const productImage = (slug) => (media.main[slug] && media.main[slug].src) || completeProductImages[slug] || `/images/products/${slug}-cutout.webp`;
+const isPhoto = (slug) => !!media.main[slug];
 
-const productPhoto = (slug, caption = 'Illustrative concept image, not a photograph of an actual Synergy Mechanics product.') => `
+const productPhoto = (slug, caption) => `
 <figure class="product-photo">
-  <div class="product-photo-stage" data-tilt-view><img src="${esc(productImage(slug))}" alt="" loading="eager" decoding="async"></div>
-  <figcaption>${esc(caption)}</figcaption>
+  <div class="product-photo-stage" data-tilt-view><img src="${esc(productImage(slug))}" alt="${isPhoto(slug) ? esc(media.main[slug].alt) : ''}" loading="eager" decoding="async"></div>
+  <figcaption>${esc(caption || (isPhoto(slug) ? 'Photograph of a Synergy Mechanics product.' : 'Illustrative concept image, not a photograph of an actual Synergy Mechanics product.'))}</figcaption>
 </figure>`;
+const bgVideo = (name, cls = '') => `<div class="bg-video ${cls}" aria-hidden="true"><video muted loop playsinline preload="none" tabindex="-1" poster="/media/${name}-poster.jpg" data-bg-video data-src="/media/${name}.mp4"></video></div>`;
+const photoGallery = (slug) => { const g = media.gallery[slug]; return g && g.length ? `<section class="wrap photos" aria-labelledby="photos-${slug}"><h2 id="photos-${slug}">Photographs</h2><ul class="photo-grid">${g.map((p) => `<li><figure><img src="${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy" decoding="async"><figcaption>${esc(p.caption)}</figcaption></figure></li>`).join('')}</ul></section>` : ''; };
+const factoryItems = () => media.factory.items.map((p) => `<li><figure><img src="${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy" decoding="async"><figcaption>${esc(p.caption)}</figcaption></figure></li>`).join('');
+const factoryGallery = () => `<section class="wrap factory" id="facility" aria-labelledby="facility-h"><div class="factory-head"><h2 id="facility-h">${esc(media.factory.heading)}</h2><p class="lead">${esc(media.factory.text)}</p></div><ul class="photo-grid factory-grid">${factoryItems()}</ul></section>`;
+const factoryStrip = () => { const pick = media.factory.items.filter((p) => media.factory.strip.some((k) => p.src.includes(`/${k}.`))); return `<section class="factory-strip section" aria-labelledby="fs-h"><div class="wrap"><div class="why-head" data-reveal><p class="kicker">Made in our own plant</p><h2 id="fs-h">${esc(media.factory.heading)}</h2><p class="lead">${esc(media.factory.text)}</p></div><ul class="photo-grid strip-grid" data-reveal>${pick.map((p) => `<li><figure><img src="${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy" decoding="async"><figcaption>${esc(p.caption)}</figcaption></figure></li>`).join('')}</ul><p class="strip-more"><a class="btn btn-ghost" href="/about/#facility">See the facility <span aria-hidden="true">→</span></a></p></div></section>`; };
 
 /* ---------- fluid path (order: prepare, move, carry, join, connect) ---------- */
 const pathOrder = ['mixing', 'pumps-pump-tubing', 'pharma-grade-tubing', 'synsil-silicone-tubing', 'gaskets-fittings', 'hose-assemblies'];
@@ -353,7 +364,7 @@ const brandColumn = (b) => {
       <h2><a href="/solutions/${b.slug}/">${esc(b.name)}</a></h2>
       <p>${esc(b.short)}</p>
       <ul class="brand-fams">${fams.map((p) => `<li><a href="/solutions/${p.slug}/">${esc(p.title)}</a></li>`).join('')}</ul>
-      <a class="btn brand-more" href="/solutions/${b.slug}/">See ${esc(b.name)} <span aria-hidden="true">→</span></a>
+      <a class="btn brand-more" href="/solutions/${b.slug}/">See ${esc(b.name)} <span aria-hidden="true">→</span></a>${b.website ? extLink(b.website, 'brand-ext') : ''}
     </div>
   </li>`;
 };
@@ -402,6 +413,7 @@ add('/', layout({
   body: `
 <div class="dark-stage">
 <section class="hero">
+  ${bgVideo('hero', 'bg-hero')}
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <p class="hero-slogan">${esc(site.slogan)}</p>
@@ -424,6 +436,7 @@ ${statsBand()}
 <div class="fade-to-light" aria-hidden="true"></div>
 ${productFinder()}
 <section class="on-dark path-section section">
+  ${bgVideo('coil', 'bg-path')}
   <div class="wrap">
     <div class="path-head">
       <h2>${esc(home.path.heading)}</h2>
@@ -433,13 +446,14 @@ ${productFinder()}
   </div>
 </section>
 ${brandStrip()}
+${factoryStrip()}
 ${customSection()}
 ${whySection()}
 ${trustedSection()}
 ${roshiniGlimpse()}
 ${aboutCompact()}
 ${faqSection()}
-<section class="cta section"><div class="wrap cta-row"><div><h2>${esc(home.cta.heading)}</h2><p>${esc(home.cta.text)}</p></div><div class="actions"><a class="btn" href="/contact/">${esc(home.cta.button)}</a></div></div></section>`
+<section class="cta section">${bgVideo('hall', 'bg-cta')}<div class="wrap cta-row"><div><h2>${esc(home.cta.heading)}</h2><p>${esc(home.cta.text)}</p></div><div class="actions"><a class="btn" href="/contact/">${esc(home.cta.button)}</a></div></div></section>`
 }));
 
 // Solutions overview: three brand columns
@@ -460,7 +474,7 @@ add('/solutions/', layout({
   <ul class="brand-cols">${brandData.brands.map(brandColumn).join('')}</ul>
   ${alsoBlock()}
   <p class="brand-note">${esc(sol.note)} <a href="/contact/">Contact us</a>.</p>
-  <p class="brand-note"><small>Images are illustrative concept images, not photographs of actual products.</small></p>
+  <p class="brand-note"><small>Images captioned as photographs show Synergy Mechanics products. The others are illustrative concept images.</small></p>
 </section>
 ${customSection(true)}
 ${cta(home.cta)}`
@@ -470,7 +484,7 @@ ${cta(home.cta)}`
 for (const b of brandData.brands) {
   const fams = famList(b);
   const famSection = (p) => `<article class="brand-family" id="${esc(p.slug)}">
-    <figure class="brand-family-img"><img src="${esc(productImage(p.slug))}" alt="" loading="lazy" decoding="async"><figcaption>Illustrative concept image</figcaption></figure>
+    <figure class="brand-family-img"><img src="${esc(productImage(p.slug))}" alt="${isPhoto(p.slug) ? esc(media.main[p.slug].alt) : ''}" loading="lazy" decoding="async"><figcaption>${isPhoto(p.slug) ? 'Photograph' : 'Illustrative concept image'}</figcaption></figure>
     <div>
       <h3>${esc(p.title)}</h3>
       <p>${esc(p.lead)}</p>
@@ -492,7 +506,7 @@ for (const b of brandData.brands) {
       <p class="brand-kicker"><a href="/solutions/">Solutions</a> / ${esc(b.kicker)}</p>
       <h1>${esc(b.name)}</h1>
       <p class="lead">${esc(b.lead)}</p>
-      <div class="actions"><a class="btn" href="/contact/?product=${esc(fams[0].slug)}">${esc(site.ctaLabel)}</a></div>
+      <div class="actions"><a class="btn" href="/contact/?product=${esc(fams[0].slug)}">${esc(site.ctaLabel)}</a>${b.website ? extLink(b.website, 'btn btn-ghost') : ''}</div>
     </div>
     <div class="brand-head-imgs">${fams.map((p) => `<img src="${esc(productImage(p.slug))}" alt="" decoding="async">`).join('')}</div>
   </div>
@@ -504,7 +518,7 @@ for (const b of brandData.brands) {
 </section>
 ${specs ? `<section class="wrap"><div class="rail"><h2>Key specifications</h2><div class="rail-body">${specs}</div></div></section>` : ''}
 ${sizes ? `<section class="wrap"><div class="rail"><h2>Sizes</h2><div class="rail-body">${sizes}</div></div></section>` : ''}
-<section class="wrap" style="padding-block:var(--section)"><p><small>Images are illustrative concept images, not photographs of actual products. Other brands: ${brandData.brands.filter((o) => o.slug !== b.slug).map((o) => `<a href="/solutions/${o.slug}/">${esc(o.name)}</a>`).join(' · ')}.</small></p></section>
+<section class="wrap" style="padding-block:var(--section)"><p><small>Images captioned as photographs show Synergy Mechanics products. The others are illustrative concept images. Other brands: ${brandData.brands.filter((o) => o.slug !== b.slug).map((o) => `<a href="/solutions/${o.slug}/">${esc(o.name)}</a>`).join(' · ')}.</small></p></section>
 ${customSection(true)}
 ${cta(home.cta)}`
   }));
@@ -553,6 +567,7 @@ for (const p of products) {
 <div class="wrap spec">
 ${sections}
 </div>
+${photoGallery(p.slug)}
 <div class="wrap related">
   <h2>Other solutions</h2>
   <ul>${others.map((o) => `<li><a href="/solutions/${o.slug}/">${esc(o.title)}</a></li>`).join('')}</ul>
@@ -581,6 +596,7 @@ add('/about/', layout({
     </div></div></section>
   </div>
 </section>
+${factoryGallery()}
 ${pendingBlock(pendingIn(ab.sections).concat([site.legalName]))}
 ${cta(home.cta)}`
 }));

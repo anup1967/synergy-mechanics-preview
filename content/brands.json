@@ -83,7 +83,11 @@
           "text": "Sterilisation and compliance by material",
           "pending": "Confirm per material, with supplier reports."
         }
-      ]
+      ],
+      "website": {
+        "url": "https://sanisure.com",
+        "label": "Visit sanisure.com"
+      }
     },
     {
       "slug": "arai-pumps",
