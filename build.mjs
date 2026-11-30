@@ -796,9 +796,9 @@ const notFoundHtml = layout({
 /* ---------- write ---------- */
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
-/* Trademark mark after every SynSil and SaniSure in visible text, alt text and labels.
+/* Trademark mark after every SynSil, SaniSure and Synergy Mechanics in visible text, alt text and labels.
    Tags, URLs, scripts and styles are left alone. Already-marked names are skipped. */
-const TM = /\b(SynSil|SaniSure)(?!™)/g;
+const TM = /\b(SynSil|SaniSure|Synergy Mechanics)(?!™)/g;
 const ATTR = /\b(alt|aria-label|title|content|placeholder|data-titles)="([^"]*)"/g;
 function withTm(html) {
   let skip = false;
