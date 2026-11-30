@@ -2413,3 +2413,39 @@ html[data-motion="paused"] .hero::before, html[data-motion="paused"] .hero::afte
   .hero-photo-stage { animation: none; will-change: auto; }
   .hero-photo-stage .hero-pump { animation: pump-in 1s cubic-bezier(.2,.75,.2,1) .3s backwards; }
 }
+
+/* ===== v36: machine photos as quiet background only ===== */
+.bg-photo { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: #0c2227; }
+.bg-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bg-photo::after { content: ""; position: absolute; inset: 0; }
+
+/* Page headers with a dim photo behind the title */
+.page-head.photo-head { position: relative; isolation: isolate; overflow: hidden; background: #0c2227; color: #f1f1ec; padding-block: clamp(3.5rem, 8vw, 6.5rem) clamp(2.5rem, 5vw, 4.5rem); }
+.photo-head .bg-photo { z-index: -1; }
+.photo-head .bg-photo img { opacity: .5; object-position: center 55%; }
+.photo-head .bg-photo::after { background: linear-gradient(90deg, rgba(9,43,49,.95) 0%, rgba(9,43,49,.82) 45%, rgba(9,43,49,.55) 100%), linear-gradient(0deg, rgba(9,43,49,.7), transparent 40%); }
+.photo-head h1 { color: #fff; }
+.photo-head .lead { color: rgba(236,240,234,.88); max-width: 40rem; }
+.photo-head .wrap { position: relative; z-index: 1; }
+
+/* Slim dim band between sections */
+.photo-band { position: relative; isolation: isolate; overflow: hidden; background: #0c2227; color: #f1f1ec; padding-block: clamp(2.8rem, 6vw, 4.6rem); }
+.photo-band .bg-photo { z-index: -1; }
+.photo-band .bg-photo img { opacity: .42; object-position: center 60%; }
+.photo-band .bg-photo::after { background: linear-gradient(90deg, rgba(9,43,49,.94), rgba(9,43,49,.7) 55%, rgba(9,43,49,.5)); }
+.photo-band .kicker { color: #9af5e0; }
+.photo-band .kicker::before { background: #6ff0d3; }
+.pb-text { margin: .4rem 0 0; max-width: 34rem; font-family: var(--serif, 'Lora', Georgia, serif); font-size: clamp(1.4rem, 2.8vw, 2.1rem); line-height: 1.25; color: #fff; }
+
+/* Custom orders: quiet texture on the right, fading out under the text */
+.custom { position: relative; isolation: isolate; overflow: hidden; }
+.custom .bg-photo.bg-faint { z-index: -1; background: transparent; left: 42%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%); mask-image: linear-gradient(90deg, transparent, #000 45%); }
+.custom .bg-faint img { opacity: .07; filter: grayscale(1) contrast(1.05); mix-blend-mode: multiply; }
+.custom .bg-faint::after { display: none; }
+@media (max-width: 760px) { .custom .bg-photo.bg-faint { left: 0; opacity: .6; } }
+
+/* Product page closing band: matching still instead of footage */
+.cta .bg-cta-photo { z-index: -1; }
+.cta .bg-cta-photo img { opacity: .45; object-position: center 55%; }
+.cta .bg-cta-photo::after { background: linear-gradient(90deg, rgba(9,43,49,.93), rgba(14,34,39,.74)); }
+.cta { position: relative; isolation: isolate; overflow: hidden; }

@@ -182,9 +182,9 @@ ${turnstile}
 `;
 }
 
-const cta = (c, href = '/contact/') => `
+const cta = (c, href = '/contact/', bg = '') => `
 <section class="cta section">
-  ${bgVideo('hall', 'bg-cta')}
+  ${bg ? bgPhoto(bg, 'bg-cta-photo') : bgVideo('hall', 'bg-cta')}
   <div class="wrap">
     <h2>${esc(c.heading)}</h2>
     <p>${esc(c.text)}</p>
@@ -215,9 +215,8 @@ const productPhoto = (slug, caption) => `
 </figure>`;
 const bgVideo = (name, cls = '') => `<div class="bg-video ${cls}" aria-hidden="true"><video muted loop playsinline preload="none" tabindex="-1" disablepictureinpicture disableremoteplayback data-bg-video data-src="/media/${name}.mp4" data-src-sm="/media/${name}-sm.mp4"></video></div>`;
 const photoGallery = (slug) => { const g = media.gallery[slug]; return g && g.length ? `<section class="wrap photos" aria-labelledby="photos-${slug}"><h2 id="photos-${slug}">Photographs</h2><ul class="photo-grid">${g.map((p) => `<li><figure><img src="${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy" decoding="async"><figcaption>${esc(p.caption)}</figcaption></figure></li>`).join('')}</ul></section>` : ''; };
-const factoryItems = () => media.factory.items.map((p) => `<li><figure><img src="${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy" decoding="async"><figcaption>${esc(p.caption)}</figcaption></figure></li>`).join('');
-const factoryGallery = () => `<section class="wrap factory" id="facility" aria-labelledby="facility-h"><div class="factory-head"><h2 id="facility-h">${esc(media.factory.heading)}</h2><p class="lead">${esc(media.factory.text)}</p></div><ul class="photo-grid factory-grid">${factoryItems()}</ul></section>`;
-const factoryStrip = () => { const pick = media.factory.items.filter((p) => media.factory.strip.some((k) => p.src.includes(`/${k}.`))); return `<section class="factory-strip section" aria-labelledby="fs-h"><div class="wrap"><div class="why-head" data-reveal><p class="kicker">Made in our own plant</p><h2 id="fs-h">${esc(media.factory.heading)}</h2><p class="lead">${esc(media.factory.text)}</p></div><ul class="photo-grid strip-grid" data-reveal>${pick.map((p) => `<li><figure><img src="${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy" decoding="async"><figcaption>${esc(p.caption)}</figcaption></figure></li>`).join('')}</ul><p class="strip-more"><a class="btn btn-ghost" href="/about/#facility">See the facility <span aria-hidden="true">→</span></a></p></div></section>`; };
+const bgPhoto = (key, cls = '') => `<div class="bg-photo ${cls}" aria-hidden="true"><img src="${esc(media.backgrounds[key])}" alt="" loading="lazy" decoding="async"></div>`;
+const photoBand = (key, kicker, text) => `<section class="photo-band" aria-label="${esc(kicker)}">${bgPhoto(key)}<div class="wrap"><p class="kicker">${esc(kicker)}</p><p class="pb-text">${esc(text)}</p></div></section>`;
 
 /* ---------- fluid path (order: prepare, move, carry, join, connect) ---------- */
 const pathOrder = ['mixing', 'pumps-pump-tubing', 'pharma-grade-tubing', 'synsil-silicone-tubing', 'gaskets-fittings', 'hose-assemblies'];
@@ -273,6 +272,7 @@ const whySection = () => `<section class="why section" aria-labelledby="why-h">
   </div>
 </section>`;
 const customSection = (compact = false) => { const c = home.custom; return `<section ${compact ? '' : 'id="custom-orders" '}class="custom ${compact ? 'custom-compact' : 'section'}" aria-labelledby="custom-h${compact ? '2' : ''}">
+  ${compact ? '' : bgPhoto('hydraulic-press', 'bg-faint')}
   <div class="wrap custom-grid">
     <div data-reveal>
       <p class="kicker">${esc(c.kicker)}</p>
@@ -447,7 +447,7 @@ ${productFinder()}
   </div>
 </section>
 ${brandStrip()}
-${factoryStrip()}
+${photoBand('puller-cutter', 'Made in India', 'Our products are made in our own plant in Dombivli, Maharashtra.')}
 ${customSection()}
 ${whySection()}
 ${trustedSection()}
@@ -574,7 +574,7 @@ ${photoGallery(p.slug)}
   <ul>${others.map((o) => `<li><a href="/solutions/${o.slug}/">${esc(o.title)}</a></li>`).join('')}</ul>
 </div>
 <div style="height:var(--section)"></div>
-${cta(home.cta)}`
+${cta(home.cta, '/contact/', ({ 'synsil-silicone-tubing': 'extruder', 'gaskets-fittings': 'hydraulic-press', 'hose-assemblies': 'hose-crimper-front' })[p.slug] || '')}`
   }));
 }
 
@@ -586,7 +586,7 @@ add('/about/', layout({
   description: ab.metaDescription,
   current: '/about/',
   body: `
-<section class="page-head"><div class="wrap"><h1>${esc(ab.title)}</h1><p class="lead">${esc(ab.lead)}</p></div></section>
+<section class="page-head photo-head">${bgPhoto('horizontal-curing-zones')}<div class="wrap"><h1>${esc(ab.title)}</h1><p class="lead">${esc(ab.lead)}</p></div></section>
 <section class="wrap" style="padding-bottom:var(--section)">
   <div class="spec">
     ${ab.sections.map((s) => `<section><div class="rail"><h2>${esc(s.heading)}</h2><div class="rail-body prose">${paras(s.paragraphs)}</div></div></section>`).join('')}
@@ -597,7 +597,6 @@ add('/about/', layout({
     </div></div></section>
   </div>
 </section>
-${factoryGallery()}
 ${pendingBlock(pendingIn(ab.sections).concat([site.legalName]))}
 ${cta(home.cta)}`
 }));
@@ -610,7 +609,7 @@ add('/quality-support/', layout({
   description: q.metaDescription,
   current: '/quality-support/',
   body: `
-<section class="page-head"><div class="wrap"><h1>${esc(q.title)}</h1><p class="lead">${esc(q.lead)}</p></div></section>
+<section class="page-head photo-head">${bgPhoto('infrared-curing-tower')}<div class="wrap"><h1>${esc(q.title)}</h1><p class="lead">${esc(q.lead)}</p></div></section>
 <section class="wrap" style="padding-bottom:var(--section)">
   <div class="pairs">${q.services.map((s) => `<div><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div>`).join('')}</div>
   <div class="spec" style="margin-top:clamp(2rem,5vw,4rem)">
