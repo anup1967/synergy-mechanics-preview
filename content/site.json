@@ -8,27 +8,53 @@
     "pending": "Business directories list the company as Synergy Mechanics Private Limited. Confirm the exact registered name before it appears in the footer and legal pages."
   },
   "nav": [
-    { "label": "Solutions", "href": "/solutions/" },
-    { "label": "Quality and support", "href": "/quality-support/" },
-    { "label": "About", "href": "/about/" },
-    { "label": "Inclusion", "href": "/inclusion/" }
+    {
+      "label": "Solutions",
+      "href": "/solutions/"
+    },
+    {
+      "label": "Quality and support",
+      "href": "/quality-support/"
+    },
+    {
+      "label": "About",
+      "href": "/about/"
+    },
+    {
+      "label": "Inclusion",
+      "href": "/inclusion/"
+    }
   ],
   "ctaLabel": "Discuss a project",
   "contact": {
     "email": "sales@synergymechanics.com",
     "phones": [
-      { "label": "+91 87925 97776", "tel": "+918792597776" },
-      { "label": "+91 81493 06088", "tel": "+918149306088" }
+      {
+        "label": "+91 87925 97776",
+        "tel": "+918792597776"
+      },
+      {
+        "label": "+91 81493 06088",
+        "tel": "+918149306088"
+      }
     ],
     "head": {
       "name": "Head office",
-      "lines": ["2nd Floor, Magnolia, Eden Woods Complex", "Gladys Alwares Road", "Thane (West), Maharashtra 400610"]
+      "lines": [
+        "2nd Floor, Magnolia, Eden Woods Complex",
+        "Gladys Alwares Road",
+        "Thane (West), Maharashtra 400610"
+      ]
     },
     "factory": {
       "name": "Factory",
-      "lines": ["W-95 & 96, Phase II, MIDC", "Dombivli (East), Thane, Maharashtra 421203"]
+      "lines": [
+        "W-95 & 96, Phase II, MIDC",
+        "Dombivli (East), Thane, Maharashtra 421203"
+      ]
     }
   },
   "turnstileSiteKey": "",
-  "formEndpoint": "/api/contact"
+  "formEndpoint": "/api/contact",
+  "slogan": "Driven by Passion, Powered by Innovation"
 }

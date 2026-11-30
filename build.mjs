@@ -131,6 +131,7 @@ ${body}
     <div class="footer-grid">
       <div>
         <p class="footer-brand">${esc(site.name)}</p>
+        <p class="footer-slogan">${esc(site.slogan)}</p>
         <p>${esc(site.tagline)}. India partner for SaniSure USA.</p>
       </div>
       <div>
@@ -388,6 +389,7 @@ add('/', layout({
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
+      <p class="hero-slogan">${esc(site.slogan)}</p>
       <h1>${home.hero.heading.split(' ').map((w, i) => `<span class="hw${/^BioPharma/.test(w) ? ' hw-em' : ''}" style="--w:${i}"><span>${esc(w)}</span></span>`).join(' ')}</h1>
       <p class="lead">${esc(home.hero.lead)}</p>
       <div class="actions">
