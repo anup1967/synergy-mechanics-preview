@@ -7,10 +7,11 @@
   "lead": "Sanitary gaskets, fittings and clamps that join the parts of a fluid path.",
   "what": [
     "Gaskets seal each connection and fittings join tubing, hose and equipment. We offer sanitary gaskets, fittings and clamps for BioPharma fluid paths.",
-    "Our tri-clamp silicone gaskets work from -20 to 220 °C, suit SIP and CIP cleaning, and are packed in a cleanroom."
+    "Our SynSil tri-clamp gaskets are moulded from high-purity platinum-cured silicone for leak-proof sealing of sterile pipelines. They work from -20 to 220 °C, suit SIP and CIP cleaning, are free from animal-derived content and are packed in a cleanroom."
   ],
   "applications": [
     "Sealing sanitary connections, including SIP and CIP lines",
+    "Chromatography skids, reactors and food and beverage processing lines",
     "Joining tubing and hose",
     "Changing tube size with reducing connectors",
     "Splitting or combining flow with Y connectors"
@@ -30,6 +31,10 @@
     {
       "text": "Ask us which documentation is available for the gaskets and fittings you are considering.",
       "always": true
+    },
+    {
+      "text": "Compliance with FDA 21 CFR for the silicone gaskets",
+      "pending": "Stated in the SynSil catalogue. Provide the supporting test report before it is published."
     },
     {
       "text": "Lot number certification to support compliance",

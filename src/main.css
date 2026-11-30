@@ -2236,3 +2236,15 @@ a { color: var(--green-700); }
 .site-header { view-transition-name: site-header; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .22s; animation-timing-function: ease-out; }
 @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+
+/* v28: larger header logo so the trademark mark reads clearly */
+.brand .logo-svg { height: clamp(5.6rem, 7.2vw, 6.8rem); }
+.site-header.is-scrolled .brand .logo-svg { height: 5rem; }
+.header-row { min-height: clamp(6.4rem, 8vw, 7.4rem); }
+.site-header.is-scrolled .header-row { min-height: 5.6rem; }
+@media (max-width: 760px) {
+  .brand .logo-svg { height: 4.8rem; }
+  .site-header.is-scrolled .brand .logo-svg { height: 4.2rem; }
+  .header-row { min-height: 5.6rem; }
+  .site-header.is-scrolled .header-row { min-height: 4.8rem; }
+}

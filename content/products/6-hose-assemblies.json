@@ -4,50 +4,57 @@
   "short": "Hose assemblies",
   "art": "hose",
   "metaDescription": "Custom sanitary hose assemblies in silicone, PVC, polyurethane and FEP or PTFE lined hose, built in a cleanroom, pressure tested and precision crimped.",
-  "lead": "Custom-built hose assemblies for sanitary applications.",
+  "lead": "Custom-built hose assemblies, and the SynSil PRH, WRH and WFH reinforced silicone hose ranges.",
   "what": [
-    "We build hose assemblies to order in different materials, for sanitary hose applications in BioPharma and related processes.",
-    "Assemblies are built in a cleanroom, pressure tested at 1.5 times working pressure and precision crimped. Our PRH, WRH and WFH hoses are supplied in 10 m packs for assemblies and spares."
+    "We build hose assemblies to order in different materials, for sanitary hose applications in BioPharma and related processes. Bulk hose is cut to length and the end fittings (stainless steel 316L) are fitted in-house.",
+    "Assemblies are built in a cleanroom, pressure tested at 1.5 times working pressure and precision crimped, so the assembly is not contaminated during the build.",
+    "Our SynSil hoses are platinum-cured silicone with a reinforcement layer for strength, pressure and vacuum resistance. They stand up to autoclave, gamma, CIP and SIP, so they can be reused across batches."
   ],
   "applications": [
-    "Fluid transfer",
-    "Vacuum pump connections",
+    "Pharmaceutical liquid, buffer and media transfer",
+    "WFI and purified water distribution",
+    "Vacuum transfer and bioreactor suction",
+    "Powder and granule conveying",
+    "CIP and SIP return lines",
     "Steam",
-    "Bioprocess",
-    "Powder conveying"
+    "High-pressure transfer in biotech production",
+    "Load cell applications",
+    "Food and beverage processing"
   ],
   "materials": [
     "Silicone",
     "PVC",
     "Polyurethane",
     "FEP-lined",
-    "PTFE-lined"
+    "PTFE-lined",
+    "SynSil hose: platinum-cured silicone"
   ],
   "options": [
     "Braided, wire-reinforced or anti-static",
     "Custom lengths and end fittings",
-    "PRH, WRH and WFH hose ranges",
-    "Inside diameters from 0.25 to 2.5 in",
-    "Working pressure 30 to 180 PSI, burst pressure 60 to 350 PSI",
-    "Temperature up to 175 to 200 °C depending on the hose",
-    "10 m packs"
+    "PRH hose: polyester braid, 0.25 to 1 in inside diameter, 75 to 160 PSI working pressure, to 200 °C",
+    "WRH hose: stainless-steel helical wire, 1 to 2.5 in inside diameter, 30 to 60 PSI working pressure, vacuum resistant, to 175 °C",
+    "WFH hose: fabric and wire reinforced, 0.5 to 2.5 in inside diameter, 80 to 180 PSI working pressure, to 175 °C",
+    "Burst pressure 60 to 350 PSI across the three ranges",
+    "10 m packs, translucent or white"
   ],
   "documentation": [
     {
       "text": "Ask us which documentation is available for the hose assembly you are considering.",
       "always": true
     },
+    "Pressure integrity records and full batch traceability",
     {
-      "text": "Compliance with USP Class VI and 3A Sanitary Standard 18-01",
-      "pending": "The live site states these. Say which materials and assemblies they apply to, and provide the supporting documents."
+      "text": "Compliance with USP Class VI, 3A Sanitary Standard 18-01 and RoHS",
+      "pending": "Stated in the SynSil hose brochure and on the live site. Say which hoses and assemblies they apply to, and provide the supporting documents."
     },
     {
       "text": "Pressure ratings by hose type and assembly",
       "pending": "The ranges above come from the hose brochure. Provide the rating for each hose type so customers can match them."
     },
     {
-      "text": "Load cell applications",
-      "pending": "Listed on the live site without explanation. Confirm what it means or remove it."
+      "text": "Wire grade in the WRH hose",
+      "pending": "The brochure says SS 316 in one place and SS 304 in another. Confirm the grade before it is stated."
     }
   ],
   "inquire": [
