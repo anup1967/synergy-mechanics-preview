@@ -13,30 +13,51 @@ const open = (label, cls = '', vb = '0 0 520 330') =>
   `<svg class="art ${cls}" viewBox="${vb}" role="img" aria-label="${label}" focusable="false">`;
 
 export function pumpArt() {
-  return `${open('Illustration of a peristaltic pump. Rollers on a rotating head squeeze a flexible tube and push fluid along it, from the inlet on the left to the outlet on the right.', 'art-pump', '0 8 520 330')}
-<path d="M108,150 A152,152 0 0 0 412,150 L388,150 A128,128 0 0 1 132,150 Z" ${st(v('silicone'), v('steel'), 2)}/>
-<path d="M20,150 H148 A112,112 0 0 0 372,150 H500" fill="none" style="stroke:${v('steel')};stroke-width:31;stroke-linecap:butt"/>
-<path d="M20,150 H148 A112,112 0 0 0 372,150 H500" fill="none" style="stroke:${v('clear')};stroke-width:28;stroke-linecap:butt"/>
-<path d="M20,150 H148 A112,112 0 0 0 372,150 H500" fill="none" style="stroke:${v('media')};stroke-width:17;stroke-linecap:butt"/>
-<path class="flow" d="M20,150 H148 A112,112 0 0 0 372,150 H500" fill="none" style="stroke:#fff;stroke-opacity:.6;stroke-width:5;stroke-linecap:round;stroke-dasharray:14 38"><animate attributeName="stroke-dashoffset" from="0" to="-52" dur="0.9s" repeatCount="indefinite"/></path>
-<g class="particles" aria-hidden="true">${Array.from({ length: 9 }, (_, i) => `<circle r="${i % 3 === 0 ? 5.5 : 4}" class="particle ${i % 2 ? 'p-mint' : 'p-sky'}"><animateMotion dur="7.2s" begin="-${(i * 0.8).toFixed(1)}s" repeatCount="indefinite" path="M20,150 H148 A112,112 0 0 0 372,150 H500"/></circle>`).join('')}</g>
-<defs><radialGradient id="rotor-face" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#fafaf6"/><stop offset=".65" stop-color="#ecece6"/><stop offset="1" stop-color="#c4cbbf"/></radialGradient></defs>
+  const PATH = 'M20,150 H148 A112,112 0 0 0 372,150 H500';
+  const roller = (x, y) => `<g><circle cx="${x}" cy="${y}" r="17" style="fill:#0d1d21;opacity:.35"/><circle cx="${x}" cy="${y}" r="15" style="fill:url(#pm-roller);stroke:#4f605e;stroke-width:1.6"/><circle cx="${x}" cy="${y}" r="9.5" style="fill:none;stroke:#fff;stroke-opacity:.55;stroke-width:1"/><circle cx="${x}" cy="${y}" r="5" style="fill:#25373a;stroke:#0d1d21;stroke-width:1"/><circle cx="${x - 1.4}" cy="${y - 1.6}" r="1.6" style="fill:#fff;opacity:.7"/></g>`;
+  const screw = (x, y) => `<g><circle cx="${x}" cy="${y}" r="8" style="fill:url(#pm-screw);stroke:#5d6e6c;stroke-width:1.2"/><path d="M${x - 5},${y - 1} L${x + 5},${y + 1}" style="stroke:#3b4b4d;stroke-width:1.8;stroke-linecap:round"/></g>`;
+  return `${open('Illustration of a peristaltic pump. Rollers on a rotating head squeeze a flexible tube inside the pump housing and push fluid along it, from the inlet on the left to the outlet on the right.', 'art-pump', '0 8 520 330')}
+<defs>
+  <linearGradient id="pm-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f8f7"/><stop offset=".45" stop-color="#d3dcda"/><stop offset="1" stop-color="#a9b8b5"/></linearGradient>
+  <linearGradient id="pm-motor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a5358"/><stop offset="1" stop-color="#14262b"/></linearGradient>
+  <radialGradient id="pm-cavity" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#1b3b42"/><stop offset=".7" stop-color="#0f2429"/><stop offset="1" stop-color="#071317"/></radialGradient>
+  <radialGradient id="pm-disc" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#4b676c"/><stop offset=".6" stop-color="#2a4147"/><stop offset="1" stop-color="#162a2f"/></radialGradient>
+  <radialGradient id="pm-roller" cx="38%" cy="32%" r="80%"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#c5d0ce"/><stop offset="1" stop-color="#7d8e8b"/></radialGradient>
+  <radialGradient id="pm-screw" cx="38%" cy="32%" r="80%"><stop offset="0" stop-color="#fbfcfc"/><stop offset="1" stop-color="#97a7a4"/></radialGradient>
+  <radialGradient id="pm-shadow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+  <linearGradient id="pm-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".5" stop-color="#fff" stop-opacity=".03"/><stop offset="1" stop-color="#fff" stop-opacity=".1"/></linearGradient>
+</defs>
+<ellipse cx="260" cy="333" rx="200" ry="8" style="fill:url(#pm-shadow)"/>
+<rect x="146" y="282" width="228" height="50" rx="9" style="fill:url(#pm-motor);stroke:#0b171a;stroke-width:1.5"/>
+<g style="stroke:#0b171a;stroke-width:2;stroke-linecap:round;opacity:.7"><path d="M170,300 H232"/><path d="M170,310 H232"/><path d="M170,320 H232"/></g>
+<circle cx="300" cy="306" r="4" style="fill:#6ff0d3"/><circle cx="338" cy="306" r="12" style="fill:url(#pm-roller);stroke:#4f605e;stroke-width:1.5"/><path d="M338,306 V297" style="stroke:#25373a;stroke-width:2.5;stroke-linecap:round"/>
+<rect x="92" y="12" width="336" height="280" rx="28" style="fill:url(#pm-body);stroke:#6d7f7c;stroke-width:2"/>
+<rect x="97" y="17" width="326" height="270" rx="24" style="fill:none;stroke:#fff;stroke-opacity:.7;stroke-width:1.3"/>
+<circle cx="260" cy="150" r="136" style="fill:#8fa09d;stroke:#5d6e6c;stroke-width:1.5"/>
+<circle cx="260" cy="150" r="131" style="fill:url(#pm-cavity);stroke:#050d10;stroke-width:3"/>
+<path d="${PATH}" fill="none" style="stroke:#6f8582;stroke-width:34;stroke-linecap:butt"/>
+<path d="${PATH}" fill="none" style="stroke:#e3efed;stroke-width:30;stroke-linecap:butt"/>
+<path d="${PATH}" fill="none" style="stroke:#7fdcc8;stroke-width:19;stroke-linecap:butt"/>
+<path d="M20,142 H148 M372,142 H500" fill="none" style="stroke:#fff;stroke-opacity:.75;stroke-width:3;stroke-linecap:round"/>
+<path class="flow" d="${PATH}" fill="none" style="stroke:#fff;stroke-opacity:.6;stroke-width:5;stroke-linecap:round;stroke-dasharray:14 38"><animate attributeName="stroke-dashoffset" from="0" to="-52" dur="0.9s" repeatCount="indefinite"/></path>
+<g class="particles" aria-hidden="true">${Array.from({ length: 9 }, (_, i) => `<circle r="${i % 3 === 0 ? 5.5 : 4}" class="particle ${i % 2 ? 'p-mint' : 'p-sky'}"><animateMotion dur="7.2s" begin="-${(i * 0.8).toFixed(1)}s" repeatCount="indefinite" path="${PATH}"/></circle>`).join('')}</g>
 <g class="rotor">
   <animateTransform attributeName="transform" type="rotate" from="0 260 150" to="-360 260 150" dur="6s" repeatCount="indefinite"/>
-  <circle cx="260" cy="150" r="106" style="fill:none;stroke:none"/>
-  <circle cx="260" cy="150" r="93" style="fill:none;stroke:#8aa39d;stroke-width:3;stroke-linecap:round;stroke-dasharray:1 14.5;opacity:.85"/>
-  <circle cx="260" cy="150" r="76" style="fill:url(#rotor-face);stroke:#6f8f8a;stroke-width:2"/>
-  <circle cx="260" cy="150" r="52" style="fill:none;stroke:#1d4b52;stroke-width:1.5;stroke-opacity:.4;stroke-dasharray:4 7"/>
-  <g style="stroke:#1d4b52;stroke-width:4.5;stroke-linecap:round">
-    <path d="M260,150 L260,240"/><path d="M260,150 L182,105"/><path d="M260,150 L338,105"/>
-  </g>
-  <g style="fill:#fff;stroke:#092b31;stroke-width:3">
-    <circle cx="260" cy="240" r="14"/><circle cx="182" cy="105" r="14"/><circle cx="338" cy="105" r="14"/>
-  </g>
-  <g style="fill:#8aa39d"><circle cx="260" cy="240" r="5"/><circle cx="182" cy="105" r="5"/><circle cx="338" cy="105" r="5"/></g>
-  <circle cx="260" cy="150" r="13" style="fill:#092b31"/>
-  <circle cx="260" cy="150" r="5" style="fill:#8aa39d"/>
+  <g style="stroke:#0b171a;stroke-width:21;stroke-linecap:round"><path d="M260,150 L260,240"/><path d="M260,150 L182,105"/><path d="M260,150 L338,105"/></g>
+  <g style="stroke:#3e5a60;stroke-width:17;stroke-linecap:round"><path d="M260,150 L260,240"/><path d="M260,150 L182,105"/><path d="M260,150 L338,105"/></g>
+  <g style="stroke:#6c8b90;stroke-width:3;stroke-linecap:round;opacity:.8"><path d="M256,156 L256,236"/><path d="M254,146 L182,102"/><path d="M262,142 L336,100"/></g>
+  <circle cx="260" cy="150" r="52" style="fill:url(#pm-disc);stroke:#0b171a;stroke-width:2"/>
+  <circle cx="260" cy="150" r="40" style="fill:none;stroke:#8fb0b4;stroke-opacity:.35;stroke-width:1.2"/>
+  <circle cx="260" cy="150" r="19" style="fill:url(#pm-roller);stroke:#4f605e;stroke-width:1.6"/>
+  <path d="M252,150 L256,143 H264 L268,150 L264,157 H256 Z" style="fill:#25373a;stroke:#0b171a;stroke-width:1"/>
+  ${roller(260, 240)}${roller(182, 105)}${roller(338, 105)}
 </g>
+<circle cx="260" cy="150" r="131" style="fill:url(#pm-glass);stroke:none"/>
+<path d="M156,88 A122,122 0 0 1 222,34" fill="none" style="stroke:#fff;stroke-opacity:.5;stroke-width:3.5;stroke-linecap:round"/>
+<path d="M382,224 A122,122 0 0 1 332,262" fill="none" style="stroke:#fff;stroke-opacity:.22;stroke-width:3;stroke-linecap:round"/>
+<g><rect x="80" y="133" width="36" height="34" rx="6" style="fill:#25393d;stroke:#0b171a;stroke-width:1.5"/><rect x="84" y="137" width="28" height="4" rx="2" style="fill:#fff;opacity:.2"/><rect x="404" y="133" width="36" height="34" rx="6" style="fill:#25393d;stroke:#0b171a;stroke-width:1.5"/><rect x="408" y="137" width="28" height="4" rx="2" style="fill:#fff;opacity:.2"/></g>
+<path d="M20,150 H80 M440,150 H500" fill="none" style="stroke:#e3efed;stroke-width:30;stroke-opacity:0"/>
+${screw(116, 38)}${screw(404, 38)}${screw(116, 266)}${screw(404, 266)}
 ${txt(22, 128, 'Inlet')}${txt(498, 128, 'Outlet', 'end')}
 </svg>`;
 }

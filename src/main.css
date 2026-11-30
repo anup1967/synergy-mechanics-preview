@@ -2277,3 +2277,19 @@ a { color: var(--green-700); }
 @keyframes hw-grow { from { width: 0; opacity: 0; } }
 @keyframes hero-fade { from { opacity: 0; transform: translateY(14px); } }
 @media (max-width: 980px) { .hero h1 { max-width: 14ch; font-size: clamp(2.7rem, 10.5vw, 4.3rem); } .hero-copy { max-width: 36rem; } }
+
+/* v30: hero shows the realistic pump image, gently floating over a soft glow */
+.hero-grid > .hero-photo { width: min(100%, 34rem); margin-inline: auto; transform: none; position: relative; }
+.hero-grid > .hero-photo:hover { transform: none; }
+.hero-photo-stage { position: relative; z-index: 1; }
+.hero-photo-stage::after { content: ""; position: absolute; left: 14%; right: 14%; bottom: -1.2%; height: 7%; border-radius: 50%; background: radial-gradient(ellipse, rgba(0,0,0,.5), transparent 70%); z-index: -1; }
+.hero-photo-stage img { display: block; width: 100%; height: auto; }
+.hero-grid > .hero-photo::before { inset: -8%; background: radial-gradient(ellipse 55% 50% at 50% 48%, rgba(111,240,211,.22), transparent 70%); }
+.hero-photo figcaption { position: relative; z-index: 1; margin-top: .6rem; text-align: center; font-size: .82rem; color: rgba(236,240,234,.72); }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-photo-stage { animation: pump-float 7s ease-in-out infinite; will-change: transform; }
+  .hero-photo-stage img { animation: pump-in 1s cubic-bezier(.2,.75,.2,1) .35s backwards; }
+}
+@keyframes pump-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+@keyframes pump-in { from { opacity: 0; transform: translateX(26px) scale(.97); } }
+@media (max-width: 980px) { .hero-grid > .hero-photo { width: min(100%, 26rem); } }

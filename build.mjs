@@ -5,7 +5,7 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { pumpArt, icons } from './src/art.mjs';
+import { icons } from './src/art.mjs';
 import { logoSvg } from './src/logo.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
@@ -396,7 +396,10 @@ add('/', layout({
       </div>
       <ul class="quick" aria-label="Quick links"><li><a href="#products" data-quick="tubing">Tubing</a></li><li><a href="#products" data-quick="mixing">Mixing</a></li><li><a href="#products" data-quick="pumps">Pumps</a></li><li><a href="#products" data-quick="fittings">Fittings and hose</a></li><li><a class="quick-custom" href="#custom-orders">✦ Custom orders</a></li></ul>
     </div>
-    ${figure(pumpArt(), home.hero.artCaption)}
+    <figure class="panel hero-photo">
+      <div class="hero-photo-stage"><img src="${esc(productImage('pumps-pump-tubing'))}" width="1200" height="1200" alt="Peristaltic pump with a clear pump head, a stainless steel housing and silicone tubing with tri-clamp ends" loading="eager" fetchpriority="high" decoding="async"></div>
+      <figcaption>${esc(home.hero.artCaption)}</figcaption>
+    </figure>
   </div>
 </section>
 ${statsBand()}

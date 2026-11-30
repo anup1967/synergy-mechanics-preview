@@ -1,235 +1,235 @@
 {
- "title": "Fluid handling and single-use technologies for BioPharma",
- "metaDescription": "Single-use and fluid handling solutions for BioPharma manufacturers in India: tubing, gaskets, mixing, pumps and hose assemblies. India partner for SaniSure USA.",
- "hero": {
-  "heading": "Fluid handling for BioPharma, built around your process.",
-  "lead": "Single-use and fluid handling systems for BioPharma manufacturers, with application support from the Synergy Mechanics team. We are the India partner for SaniSure USA.",
-  "primary": "Discuss a project",
-  "secondary": "Explore solutions",
-  "artCaption": "Illustration of a peristaltic pump: rollers squeeze the tube and move the fluid along it. Not a product photograph."
- },
- "path": {
-  "heading": "Where our solutions sit in a fluid path",
-  "intro": "A BioPharma fluid path moves a product from one step to the next. Each part of it is something we supply or build. Choose any part below to open its page.",
-  "caption": "Simplified illustration. Real fluid paths vary by process."
- },
- "approach": {
-  "heading": "More than a supplier",
-  "intro": "We work with your team on the application, not only the order.",
-  "items": [
-   {
-    "title": "Application support",
-    "text": "Guidance tailored to your process and the fluids you handle."
-   },
-   {
-    "title": "Technical trials",
-    "text": "Test a solution in your setup before you scale it up."
-   },
-   {
-    "title": "Documentation and quality assurance",
-    "text": "Documentation that supports your quality and compliance processes. What is available depends on the product, so ask when you inquire."
-   },
-   {
-    "title": "After-sales service",
-    "text": "Inventory, spares and responsive assistance once you are running."
-   }
-  ]
- },
- "about": {
-  "heading": "A process partner for BioPharma manufacturers",
-  "text": "Synergy Mechanics provides fluid handling and single-use technologies for the BioPharma industry. Our partnership with SaniSure USA brings its products and solutions to the Indian market, alongside the assemblies and systems we build ourselves.",
-  "link": "About Synergy Mechanics"
- },
- "cta": {
-  "heading": "Tell us about your fluid path",
-  "text": "Share your application, fluid and quantities. We will come back with the right product and the documentation available for it.",
-  "button": "Discuss a project",
-  "brochure": "Get the brochure"
- },
- "why": {
-  "heading": "Why choose Synergy Mechanics",
-  "intro": "Reliable delivery, validated products and engineers who understand your process.",
-  "cards": [
-   {
-    "title": "99% on-time delivery",
-    "text": "Reliable delivery to keep your operations running smoothly."
-   },
-   {
-    "title": "Globally sourced, validated products",
-    "text": "World-class products meeting international standards. Ask which documentation and lot records come with each product."
-   },
-   {
-    "title": "Application support and technical expertise",
-    "text": "Expert guidance for your specific applications, with technical trials before you scale up."
-   },
-   {
-    "title": "Trusted by India's leading BioPharma companies",
-    "text": "A proven track record with industry leaders."
-   }
-  ]
- },
- "custom": {
-  "kicker": "Custom orders",
-  "heading": "Built to your specification",
-  "text": "Standard sizes are only the start. If your process needs a different size, length or fitting, tell us and we will work out what is possible.",
-  "chips": [
-   "Custom inside diameter and wall thickness",
-   "Custom cut lengths",
-   "Custom SynSil sizes",
-   "Hose assemblies with custom lengths and end fittings",
-   "Braided, wire-reinforced or anti-static hose"
-  ],
-  "steps": [
-   "Share your requirement or drawing",
-   "We confirm the specification with you",
-   "Order and delivery"
-  ],
-  "button": "Request a custom order",
-  "note": "Custom orders available across tubing and hose assemblies. Ask about other products."
- },
- "stats": [
-  {
-   "value": 99,
-   "suffix": "%",
-   "label": "On-time delivery rate"
+  "title": "Fluid handling and single-use technologies for BioPharma",
+  "metaDescription": "Single-use and fluid handling solutions for BioPharma manufacturers in India: tubing, gaskets, mixing, pumps and hose assemblies. India partner for SaniSure USA.",
+  "hero": {
+    "heading": "Fluid handling for BioPharma, built around your process.",
+    "lead": "Single-use and fluid handling systems for BioPharma manufacturers, with application support from the Synergy Mechanics team. We are the India partner for SaniSure USA.",
+    "primary": "Discuss a project",
+    "secondary": "Explore solutions",
+    "artCaption": "Illustrative concept image of a peristaltic pump, not a photograph of an actual Synergy Mechanics product."
   },
-  {
-   "value": 20,
-   "suffix": "+",
-   "label": "Products and solutions"
+  "path": {
+    "heading": "Where our solutions sit in a fluid path",
+    "intro": "A BioPharma fluid path moves a product from one step to the next. Each part of it is something we supply or build. Choose any part below to open its page.",
+    "caption": "Simplified illustration. Real fluid paths vary by process."
   },
-  {
-   "value": 10,
-   "suffix": "+",
-   "label": "Industry partners"
+  "approach": {
+    "heading": "More than a supplier",
+    "intro": "We work with your team on the application, not only the order.",
+    "items": [
+      {
+        "title": "Application support",
+        "text": "Guidance tailored to your process and the fluids you handle."
+      },
+      {
+        "title": "Technical trials",
+        "text": "Test a solution in your setup before you scale it up."
+      },
+      {
+        "title": "Documentation and quality assurance",
+        "text": "Documentation that supports your quality and compliance processes. What is available depends on the product, so ask when you inquire."
+      },
+      {
+        "title": "After-sales service",
+        "text": "Inventory, spares and responsive assistance once you are running."
+      }
+    ]
   },
-  {
-   "value": 5,
-   "suffix": "+",
-   "label": "Years of experience"
-  }
- ],
- "trusted": {
-  "heading": "Trusted by industry leaders",
-  "names": [
-   {
-    "name": "Reliance Industries",
-    "file": "reliance"
-   },
-   {
-    "name": "Biocon",
-    "file": "biocon"
-   },
-   {
-    "name": "CN Water",
-    "file": "cn-water"
-   },
-   {
-    "name": "Aurobindo",
-    "file": "aurobindo"
-   },
-   {
-    "name": "Zydus",
-    "file": "zydus"
-   },
-   {
-    "name": "Serum Institute",
-    "file": "serum-institute"
-   },
-   {
-    "name": "Gland Pharma",
-    "file": "gland-pharma"
-   },
-   {
-    "name": "Kashiv Biosciences",
-    "file": "kashiv"
-   }
-  ]
- },
- "finder": {
-  "kicker": "Find your product",
-  "heading": "Go straight to what you need",
-  "text": "Search by product, material or use, or pick a category.",
-  "cats": [
-   [
-    "all",
-    "All products"
-   ],
-   [
-    "tubing",
-    "Tubing"
-   ],
-   [
-    "mixing",
-    "Mixing"
-   ],
-   [
-    "pumps",
-    "Pumps"
-   ],
-   [
-    "fittings",
-    "Fittings and hose"
-   ]
-  ]
- },
- "mission": {
-  "title": "Mission",
-  "text": "To engineer and deliver reliable BioPharma solutions that simplify processes, reduce costs, and ensure regulatory confidence without compromise."
- },
- "vision": {
-  "title": "Vision",
-  "text": "To be the most trusted partner in BioPharma process solutions, delivering reliability, adaptability and innovation for every stage of your journey."
- },
- "inclusion": {
-  "kicker": "Community and inclusion",
-  "heading": "Inclusion is a practice,",
-  "headingEm": "not a statement.",
-  "lead": "Disability emerges when people meet physical, social or attitudinal barriers. When those barriers are removed, people can participate fully and thrive.",
+  "about": {
+    "heading": "A process partner for BioPharma manufacturers",
+    "text": "Synergy Mechanics provides fluid handling and single-use technologies for the BioPharma industry. Our partnership with SaniSure USA brings its products and solutions to the Indian market, alongside the assemblies and systems we build ourselves.",
+    "link": "About Synergy Mechanics"
+  },
+  "cta": {
+    "heading": "Tell us about your fluid path",
+    "text": "Share your application, fluid and quantities. We will come back with the right product and the documentation available for it.",
+    "button": "Discuss a project",
+    "brochure": "Get the brochure"
+  },
   "why": {
-   "title": "Why this matters",
-   "text": "People with intellectual, developmental, physical, sensory or psychosocial disabilities often face barriers created by systems that overlook difference. Inclusion begins with awareness, empathy and consistent action."
+    "heading": "Why choose Synergy Mechanics",
+    "intro": "Reliable delivery, validated products and engineers who understand your process.",
+    "cards": [
+      {
+        "title": "99% on-time delivery",
+        "text": "Reliable delivery to keep your operations running smoothly."
+      },
+      {
+        "title": "Globally sourced, validated products",
+        "text": "World-class products meeting international standards. Ask which documentation and lot records come with each product."
+      },
+      {
+        "title": "Application support and technical expertise",
+        "text": "Expert guidance for your specific applications, with technical trials before you scale up."
+      },
+      {
+        "title": "Trusted by India's leading BioPharma companies",
+        "text": "A proven track record with industry leaders."
+      }
+    ]
   },
-  "commitment": {
-   "title": "Our commitment",
-   "text": "We believe progress must be human-centred. Beyond systems and performance, impact is defined by how we show up for communities that are often unseen or underserved. That belief has led our team to volunteer with Roshini Daycare & Respite Home Foundation in Thane."
+  "custom": {
+    "kicker": "Custom orders",
+    "heading": "Built to your specification",
+    "text": "Standard sizes are only the start. If your process needs a different size, length or fitting, tell us and we will work out what is possible.",
+    "chips": [
+      "Custom inside diameter and wall thickness",
+      "Custom cut lengths",
+      "Custom SynSil sizes",
+      "Hose assemblies with custom lengths and end fittings",
+      "Braided, wire-reinforced or anti-static hose"
+    ],
+    "steps": [
+      "Share your requirement or drawing",
+      "We confirm the specification with you",
+      "Order and delivery"
+    ],
+    "button": "Request a custom order",
+    "note": "Custom orders available across tubing and hose assemblies. Ask about other products."
   },
-  "engage": {
-   "title": "How we engage",
-   "items": [
+  "stats": [
     {
-     "icon": "heart",
-     "t": "Hands-on volunteering",
-     "d": "Supporting daily activities alongside the Roshini team."
+      "value": 99,
+      "suffix": "%",
+      "label": "On-time delivery rate"
     },
     {
-     "icon": "people",
-     "t": "Time with students",
-     "d": "Spending time with the children and young adults."
+      "value": 20,
+      "suffix": "+",
+      "label": "Products and solutions"
     },
     {
-     "icon": "spark",
-     "t": "Creativity and confidence",
-     "d": "Joining initiatives that encourage creativity, confidence and connection."
+      "value": 10,
+      "suffix": "+",
+      "label": "Industry partners"
+    },
+    {
+      "value": 5,
+      "suffix": "+",
+      "label": "Years of experience"
     }
-   ],
-   "closing": "A long-term association built on respect, presence and continuity."
+  ],
+  "trusted": {
+    "heading": "Trusted by industry leaders",
+    "names": [
+      {
+        "name": "Reliance Industries",
+        "file": "reliance"
+      },
+      {
+        "name": "Biocon",
+        "file": "biocon"
+      },
+      {
+        "name": "CN Water",
+        "file": "cn-water"
+      },
+      {
+        "name": "Aurobindo",
+        "file": "aurobindo"
+      },
+      {
+        "name": "Zydus",
+        "file": "zydus"
+      },
+      {
+        "name": "Serum Institute",
+        "file": "serum-institute"
+      },
+      {
+        "name": "Gland Pharma",
+        "file": "gland-pharma"
+      },
+      {
+        "name": "Kashiv Biosciences",
+        "file": "kashiv"
+      }
+    ]
   },
-  "roshini": {
-   "name": "Roshini Daycare & Respite Home Foundation",
-   "place": "Thane",
-   "meaning": "Roshini means “light”",
-   "founded": "Founded on 18 January 2025",
-   "text": "A daycare and respite home for children and young adults with intellectual and developmental disabilities. Roshini provides holistic support through structured care, creative expression, vocational exposure, computer basics and life-skills development. Its work is rooted in patience, dignity and belief in every individual's potential.",
-   "tags": [
-    "Structured care",
-    "Creative expression",
-    "Vocational exposure",
-    "Computer basics",
-    "Life-skills"
-   ],
-   "stands": "The foundation stands for abilities over limitations, and for gentle, consistent guidance that helps each child build confidence, independence and belonging."
+  "finder": {
+    "kicker": "Find your product",
+    "heading": "Go straight to what you need",
+    "text": "Search by product, material or use, or pick a category.",
+    "cats": [
+      [
+        "all",
+        "All products"
+      ],
+      [
+        "tubing",
+        "Tubing"
+      ],
+      [
+        "mixing",
+        "Mixing"
+      ],
+      [
+        "pumps",
+        "Pumps"
+      ],
+      [
+        "fittings",
+        "Fittings and hose"
+      ]
+    ]
   },
-  "button": "Read our full commitment"
- }
+  "mission": {
+    "title": "Mission",
+    "text": "To engineer and deliver reliable BioPharma solutions that simplify processes, reduce costs, and ensure regulatory confidence without compromise."
+  },
+  "vision": {
+    "title": "Vision",
+    "text": "To be the most trusted partner in BioPharma process solutions, delivering reliability, adaptability and innovation for every stage of your journey."
+  },
+  "inclusion": {
+    "kicker": "Community and inclusion",
+    "heading": "Inclusion is a practice,",
+    "headingEm": "not a statement.",
+    "lead": "Disability emerges when people meet physical, social or attitudinal barriers. When those barriers are removed, people can participate fully and thrive.",
+    "why": {
+      "title": "Why this matters",
+      "text": "People with intellectual, developmental, physical, sensory or psychosocial disabilities often face barriers created by systems that overlook difference. Inclusion begins with awareness, empathy and consistent action."
+    },
+    "commitment": {
+      "title": "Our commitment",
+      "text": "We believe progress must be human-centred. Beyond systems and performance, impact is defined by how we show up for communities that are often unseen or underserved. That belief has led our team to volunteer with Roshini Daycare & Respite Home Foundation in Thane."
+    },
+    "engage": {
+      "title": "How we engage",
+      "items": [
+        {
+          "icon": "heart",
+          "t": "Hands-on volunteering",
+          "d": "Supporting daily activities alongside the Roshini team."
+        },
+        {
+          "icon": "people",
+          "t": "Time with students",
+          "d": "Spending time with the children and young adults."
+        },
+        {
+          "icon": "spark",
+          "t": "Creativity and confidence",
+          "d": "Joining initiatives that encourage creativity, confidence and connection."
+        }
+      ],
+      "closing": "A long-term association built on respect, presence and continuity."
+    },
+    "roshini": {
+      "name": "Roshini Daycare & Respite Home Foundation",
+      "place": "Thane",
+      "meaning": "Roshini means “light”",
+      "founded": "Founded on 18 January 2025",
+      "text": "A daycare and respite home for children and young adults with intellectual and developmental disabilities. Roshini provides holistic support through structured care, creative expression, vocational exposure, computer basics and life-skills development. Its work is rooted in patience, dignity and belief in every individual's potential.",
+      "tags": [
+        "Structured care",
+        "Creative expression",
+        "Vocational exposure",
+        "Computer basics",
+        "Life-skills"
+      ],
+      "stands": "The foundation stands for abilities over limitations, and for gentle, consistent guidance that helps each child build confidence, independence and belonging."
+    },
+    "button": "Read our full commitment"
+  }
 }
