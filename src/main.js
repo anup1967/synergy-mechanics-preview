@@ -185,11 +185,19 @@
     var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches || conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '');
     if (still || !('IntersectionObserver' in window)) return;
     var narrow = window.matchMedia('(max-width: 640px)').matches;
+    var small = narrow || window.matchMedia('(max-width: 900px)').matches || /(^|-)3g$/.test(conn.effectiveType || '') || (conn.downlink && conn.downlink < 3);
     function ensure(v) {
-      if (!v.getAttribute('src')) { v.setAttribute('src', v.getAttribute('data-src')); v.load(); }
+      if (!v.getAttribute('src')) {
+        v.setAttribute('src', small && v.getAttribute('data-src-sm') ? v.getAttribute('data-src-sm') : v.getAttribute('data-src'));
+        v.preload = 'auto';
+        v.load();
+      }
     }
     vids.forEach(function (v) {
-      v.addEventListener('playing', function () { v.classList.add('is-ready'); });
+      /* fade in only once a real frame is on screen, so there is never a black flash */
+      function ready() { v.classList.add('is-ready'); }
+      if ('requestVideoFrameCallback' in v) v.addEventListener('playing', function () { v.requestVideoFrameCallback(ready); }, { once: true });
+      else v.addEventListener('playing', ready, { once: true });
     });
     var visible = [];
     var io = new IntersectionObserver(function (entries) {
@@ -203,7 +211,7 @@
           if (root.getAttribute('data-motion') !== 'paused') { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
         } else if (v.getAttribute('src')) { v.pause(); }
       });
-    }, { rootMargin: '150px 0px' });
+    }, { rootMargin: '300px 0px' });
     vids.forEach(function (v) { io.observe(v); });
     var mo = new MutationObserver(function () {
       vids.forEach(function (v) {

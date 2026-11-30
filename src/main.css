@@ -2398,3 +2398,18 @@ html[data-motion="paused"] .bg-video video { visibility: visible; }
 .motion-toggle { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .motion-toggle:hover { color: #9af5e0; }
 html[data-motion="paused"] .hero::before, html[data-motion="paused"] .hero::after, html[data-motion="paused"] .hero-photo-stage, html[data-motion="paused"] .hero-photo-stage img { animation-play-state: paused; }
+
+/* ===== v35: smaller animated hero pump, smoother footage ===== */
+.bg-video video { filter: none; transform: translateZ(0); backface-visibility: hidden; transition: opacity 1.1s ease; }
+.bg-video { contain: strict; }
+.hero-grid > .hero-photo { width: min(100%, 25rem); justify-self: center; transform: none; }
+.hero-grid > .hero-photo:hover { transform: none; }
+.hero-photo .art, .hero-grid > .panel .hero-pump { filter: none; display: block; width: 100%; height: auto; overflow: visible; }
+.hero-photo-stage { max-width: 100%; }
+.hero-photo figcaption { max-width: 22rem; margin-inline: auto; }
+.hero-pump .flow { animation: none; }
+@media (max-width: 980px) { .hero-grid > .hero-photo { width: min(100%, 19rem); } }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-photo-stage { animation: none; will-change: auto; }
+  .hero-photo-stage .hero-pump { animation: pump-in 1s cubic-bezier(.2,.75,.2,1) .3s backwards; }
+}

@@ -5,7 +5,7 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { icons } from './src/art.mjs';
+import { icons, heroPumpArt } from './src/art.mjs';
 import { logoSvg } from './src/logo.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
@@ -110,6 +110,7 @@ ${robots}
 <script src="/js/flag.js"></script>
 <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/private-downloads/*","/api/*"]}},{"not":{"selector_matches":"[download], [target=_blank]"}}]},"eagerness":"moderate"}]}</script>
 <link rel="stylesheet" href="/css/main.css?v=${assetVer}">
+${path === '/' ? '<link rel="preload" href="/media/hero-poster.jpg" as="image" fetchpriority="high">' : ''}
 <meta name="sm-products" content="${esc(JSON.stringify(enqTitles))}">
 ${extraHead}
 </head>
@@ -212,7 +213,7 @@ const productPhoto = (slug, caption) => `
   <div class="product-photo-stage" data-tilt-view><img src="${esc(productImage(slug))}" alt="${isPhoto(slug) ? esc(media.main[slug].alt) : ''}" loading="eager" decoding="async"></div>
   <figcaption>${esc(caption || (isPhoto(slug) ? 'Photograph of a Synergy Mechanics product.' : 'Illustrative concept image, not a photograph of an actual Synergy Mechanics product.'))}</figcaption>
 </figure>`;
-const bgVideo = (name, cls = '') => `<div class="bg-video ${cls}" aria-hidden="true"><video muted loop playsinline preload="none" tabindex="-1" poster="/media/${name}-poster.jpg" data-bg-video data-src="/media/${name}.mp4"></video></div>`;
+const bgVideo = (name, cls = '') => `<div class="bg-video ${cls}" aria-hidden="true"><video muted loop playsinline preload="none" tabindex="-1" disablepictureinpicture disableremoteplayback data-bg-video data-src="/media/${name}.mp4" data-src-sm="/media/${name}-sm.mp4"></video></div>`;
 const photoGallery = (slug) => { const g = media.gallery[slug]; return g && g.length ? `<section class="wrap photos" aria-labelledby="photos-${slug}"><h2 id="photos-${slug}">Photographs</h2><ul class="photo-grid">${g.map((p) => `<li><figure><img src="${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy" decoding="async"><figcaption>${esc(p.caption)}</figcaption></figure></li>`).join('')}</ul></section>` : ''; };
 const factoryItems = () => media.factory.items.map((p) => `<li><figure><img src="${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy" decoding="async"><figcaption>${esc(p.caption)}</figcaption></figure></li>`).join('');
 const factoryGallery = () => `<section class="wrap factory" id="facility" aria-labelledby="facility-h"><div class="factory-head"><h2 id="facility-h">${esc(media.factory.heading)}</h2><p class="lead">${esc(media.factory.text)}</p></div><ul class="photo-grid factory-grid">${factoryItems()}</ul></section>`;
@@ -426,7 +427,7 @@ add('/', layout({
       <ul class="quick" aria-label="Quick links"><li><a href="#products" data-quick="tubing">Tubing</a></li><li><a href="#products" data-quick="mixing">Mixing</a></li><li><a href="#products" data-quick="pumps">Pumps</a></li><li><a href="#products" data-quick="fittings">Fittings and hose</a></li><li><a class="quick-custom" href="#custom-orders">✦ Custom orders</a></li></ul>
     </div>
     <figure class="panel hero-photo">
-      <div class="hero-photo-stage"><img src="${esc(productImage('pumps-pump-tubing'))}" width="1200" height="1200" alt="Peristaltic pump with a clear pump head, a stainless steel housing and silicone tubing with tri-clamp ends" loading="eager" fetchpriority="high" decoding="async"></div>
+      <div class="hero-photo-stage">${heroPumpArt()}</div>
       <figcaption>${esc(home.hero.artCaption)}</figcaption>
     </figure>
   </div>

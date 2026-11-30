@@ -62,6 +62,78 @@ ${txt(22, 128, 'Inlet')}${txt(498, 128, 'Outlet', 'end')}
 </svg>`;
 }
 
+// Realistic, animated hero pump: stainless housing, clear pump head, ivory rollers,
+// silicone tube with tri-clamp ends. Still an illustration, not a product photo.
+export function heroPumpArt() {
+  const PATH = 'M62,420 V352 Q62,285 130,285 H192 A68,68 0 0 0 328,285 H390 Q478,285 478,352 V420';
+  const CX = 260, CY = 285;
+  const roller = (a) => {
+    const r = 45, x = (CX + r * Math.cos(a)).toFixed(1), y = (CY + r * Math.sin(a)).toFixed(1);
+    return `<g><circle cx="${x}" cy="${y}" r="17" style="fill:#0a1a1d;opacity:.28"/><circle cx="${x}" cy="${y}" r="15.5" style="fill:url(#hp-roller);stroke:#8d9a93;stroke-width:1"/><circle cx="${x}" cy="${y}" r="10" style="fill:none;stroke:#fff;stroke-opacity:.55;stroke-width:.9"/><circle cx="${x}" cy="${y}" r="5.2" style="fill:url(#hp-steel-r);stroke:#5e6d6a;stroke-width:.8"/><path d="M${(+x - 3).toFixed(1)},${y} H${(+x + 3).toFixed(1)}" style="stroke:#3c4a48;stroke-width:1.3;stroke-linecap:round"/></g>`;
+  };
+  const screw = (x, y) => `<g><circle cx="${x}" cy="${y}" r="7" style="fill:url(#hp-steel-r);stroke:#6b7a77;stroke-width:1"/><path d="M${x - 4},${y - 1} L${x + 4},${y + 1}" style="stroke:#46544f;stroke-width:1.6;stroke-linecap:round"/></g>`;
+  const ferrule = (x) => `<g>
+    <rect x="${x - 10}" y="412" width="20" height="24" rx="3" style="fill:url(#hp-steel-h);stroke:#6f7e7b;stroke-width:1"/>
+    <rect x="${x - 21}" y="434" width="42" height="10" rx="3.5" style="fill:url(#hp-steel-h);stroke:#6f7e7b;stroke-width:1"/>
+    <rect x="${x - 25}" y="429" width="50" height="9" rx="4.5" style="fill:url(#hp-clamp);stroke:#46544f;stroke-width:1"/>
+    <circle cx="${x + 25}" cy="433.5" r="4.6" style="fill:url(#hp-steel-r);stroke:#46544f;stroke-width:1"/>
+    <ellipse cx="${x}" cy="445" rx="16" ry="4.2" style="fill:#16282c;stroke:#8d9a93;stroke-width:1"/>
+    <ellipse cx="${x}" cy="444.5" rx="11" ry="2.6" style="fill:#050d10"/>
+  </g>`;
+  const handle = (w, c, o = 1) => `<path d="M228,104 V74 Q228,58 244,58 H284 Q300,58 300,74 V104" fill="none" style="stroke:${c};stroke-width:${w};stroke-linecap:round;stroke-linejoin:round;opacity:${o}"/>`;
+  return `<svg class="art art-pump hero-pump" viewBox="20 36 500 450" role="img" aria-label="Animated illustration of a peristaltic pump. Rollers on a rotating head squeeze a clear silicone tube and push fluid from the inlet on the left to the outlet on the right." focusable="false">
+<defs>
+  <linearGradient id="hp-front" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#aab6b4"/><stop offset=".06" stop-color="#e4eae8"/><stop offset=".2" stop-color="#b3bfbd"/><stop offset=".46" stop-color="#dde4e2"/><stop offset=".7" stop-color="#9eacaa"/><stop offset=".92" stop-color="#c9d2d0"/><stop offset="1" stop-color="#8e9c9a"/></linearGradient>
+  <linearGradient id="hp-front-v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#0b1c20" stop-opacity=".28"/></linearGradient>
+  <linearGradient id="hp-top" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f4f7f6"/><stop offset="1" stop-color="#cdd6d4"/></linearGradient>
+  <linearGradient id="hp-side" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#94a3a0"/><stop offset=".6" stop-color="#76878a"/><stop offset="1" stop-color="#5f7173"/></linearGradient>
+  <linearGradient id="hp-steel-h" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8e9c9a"/><stop offset=".3" stop-color="#f6f9f8"/><stop offset=".55" stop-color="#c0cbc9"/><stop offset="1" stop-color="#7d8c89"/></linearGradient>
+  <linearGradient id="hp-clamp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8eeed"/><stop offset=".5" stop-color="#a9b6b3"/><stop offset="1" stop-color="#6e7d7a"/></linearGradient>
+  <radialGradient id="hp-steel-r" cx="38%" cy="32%" r="80%"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#c3cdcb"/><stop offset="1" stop-color="#7b8a87"/></radialGradient>
+  <radialGradient id="hp-roller" cx="36%" cy="30%" r="85%"><stop offset="0" stop-color="#fffefa"/><stop offset=".55" stop-color="#ece8dc"/><stop offset="1" stop-color="#bcb7a6"/></radialGradient>
+  <radialGradient id="hp-cavity" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#8f9d9b"/><stop offset=".65" stop-color="#6b7b79"/><stop offset="1" stop-color="#46585a"/></radialGradient>
+  <radialGradient id="hp-shadow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+  <linearGradient id="hp-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".42" stop-color="#dff7f2" stop-opacity=".06"/><stop offset=".7" stop-color="#fff" stop-opacity=".02"/><stop offset="1" stop-color="#fff" stop-opacity=".22"/></linearGradient>
+  <pattern id="hp-brush" width="4" height="3" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#fff" fill-opacity=".22"/><rect y="1.5" width="4" height=".7" fill="#0b1c20" fill-opacity=".07"/></pattern>
+</defs>
+<ellipse cx="270" cy="458" rx="232" ry="13" style="fill:url(#hp-shadow)"/>
+<rect x="128" y="436" width="46" height="18" rx="7" style="fill:#0b1417"/><rect x="346" y="436" width="46" height="18" rx="7" style="fill:#0b1417"/>
+<path d="M420,130 L460,96 V406 L420,440 Z" style="fill:url(#hp-side);stroke:#4f605d;stroke-width:1.4;stroke-linejoin:round"/>
+<path d="M100,130 L140,96 H460 L420,130 Z" style="fill:url(#hp-top);stroke:#7f8f8c;stroke-width:1.4;stroke-linejoin:round"/>
+<path d="M100,130 L140,96 H460 L420,130 Z" style="fill:url(#hp-brush);opacity:.6"/>
+${handle(17, '#3f4d4b')}${handle(13, '#9aa8a5')}${handle(9, '#e6ecea')}${handle(2.4, '#fff', .9)}
+<rect x="100" y="130" width="320" height="310" rx="20" style="fill:url(#hp-front);stroke:#76867f;stroke-width:1.6"/>
+<rect x="100" y="130" width="320" height="310" rx="20" style="fill:url(#hp-brush)"/>
+<rect x="100" y="130" width="320" height="310" rx="20" style="fill:url(#hp-front-v)"/>
+<rect x="104" y="134" width="312" height="302" rx="17" style="fill:none;stroke:#fff;stroke-opacity:.7;stroke-width:1.2"/>
+<circle cx="${CX}" cy="${CY}" r="96" style="fill:#33403f;opacity:.35"/>
+<rect x="162" y="190" width="208" height="208" rx="38" style="fill:#0b1c20;opacity:.28"/><rect x="156" y="181" width="208" height="208" rx="38" style="fill:#6f7e7b;stroke:#3d4c4a;stroke-width:1.6"/><rect x="158" y="183" width="204" height="204" rx="36" style="fill:none;stroke:#fff;stroke-opacity:.35;stroke-width:1"/>
+<circle cx="${CX}" cy="${CY}" r="84" style="fill:url(#hp-cavity);stroke:#2f3f3e;stroke-width:2.4"/>
+<path d="${PATH}" fill="none" style="stroke:#9fb2af;stroke-width:20;stroke-linecap:butt"/>
+<path d="${PATH}" fill="none" style="stroke:#f4f8f7;stroke-width:17;stroke-linecap:butt"/>
+<path d="${PATH}" fill="none" style="stroke:#b6e6dc;stroke-width:9.5;stroke-linecap:butt;opacity:.7"/>
+<path class="flow" d="${PATH}" fill="none" style="stroke:#4fc7ad;stroke-opacity:.55;stroke-width:4;stroke-linecap:round;stroke-dasharray:12 34"><animate attributeName="stroke-dashoffset" from="0" to="-46" dur="0.85s" repeatCount="indefinite"/></path>
+<path d="M62,352 V420 M478,352 V420" fill="none" style="stroke:#fff;stroke-opacity:.7;stroke-width:2.2;stroke-linecap:round" transform="translate(-3,0)"/>
+<g class="rotor">
+  <animateTransform attributeName="transform" type="rotate" from="0 ${CX} ${CY}" to="-360 ${CX} ${CY}" dur="6s" repeatCount="indefinite"/>
+  <g style="stroke:#26302f;stroke-width:15;stroke-linecap:round"><path d="M${CX},${CY} L${CX},${CY + 45}"/><path d="M${CX},${CY} L${(CX - 39).toFixed(1)},${(CY - 22.5).toFixed(1)}"/><path d="M${CX},${CY} L${(CX + 39).toFixed(1)},${(CY - 22.5).toFixed(1)}"/></g>
+  <g style="stroke:url(#hp-steel-h);stroke-width:11;stroke-linecap:round"><path d="M${CX},${CY} L${CX},${CY + 45}"/><path d="M${CX},${CY} L${(CX - 39).toFixed(1)},${(CY - 22.5).toFixed(1)}"/><path d="M${CX},${CY} L${(CX + 39).toFixed(1)},${(CY - 22.5).toFixed(1)}"/></g>
+  <circle cx="${CX}" cy="${CY}" r="23" style="fill:url(#hp-steel-r);stroke:#4f5e5b;stroke-width:1.4"/>
+  <circle cx="${CX}" cy="${CY}" r="15" style="fill:none;stroke:#fff;stroke-opacity:.6;stroke-width:1"/>
+  <circle cx="${CX}" cy="${CY}" r="7" style="fill:#5a6866;stroke:#2f3b3a;stroke-width:1"/>
+  ${roller(Math.PI / 2)}${roller(Math.PI / 2 + 2 * Math.PI / 3)}${roller(Math.PI / 2 + 4 * Math.PI / 3)}
+</g>
+<rect x="160" y="185" width="200" height="200" rx="34" style="fill:url(#hp-glass);stroke:#f2fbf9;stroke-opacity:.85;stroke-width:2.2"/>
+<rect x="165" y="190" width="190" height="190" rx="30" style="fill:none;stroke:#fff;stroke-opacity:.3;stroke-width:1"/>
+<path d="M178,222 Q182,200 206,196 H236" fill="none" style="stroke:#fff;stroke-opacity:.75;stroke-width:3.4;stroke-linecap:round"/>
+<path d="M342,350 Q338,372 316,376" fill="none" style="stroke:#fff;stroke-opacity:.3;stroke-width:2.6;stroke-linecap:round"/>
+${screw(176, 201)}${screw(344, 201)}${screw(176, 369)}${screw(344, 369)}
+<g><rect x="144" y="271" width="22" height="28" rx="5" style="fill:url(#hp-steel-h);stroke:#5d6c69;stroke-width:1.2"/><rect x="354" y="271" width="22" height="28" rx="5" style="fill:url(#hp-steel-h);stroke:#5d6c69;stroke-width:1.2"/></g>
+<g><rect x="128" y="406" width="84" height="20" rx="5" style="fill:#1d2c30;stroke:#0b1417;stroke-width:1"/><circle cx="146" cy="416" r="4" style="fill:#6ff0d3"/><path d="M160,416 H200" style="stroke:#8aa09d;stroke-width:2;stroke-linecap:round;stroke-dasharray:3 4"/><circle cx="360" cy="416" r="13" style="fill:url(#hp-steel-r);stroke:#4f5e5b;stroke-width:1.2"/><path d="M360,416 V406" style="stroke:#26302f;stroke-width:2.6;stroke-linecap:round"/></g>
+${ferrule(62)}${ferrule(478)}
+</svg>`;
+}
+
 export function tubingArt() {
   return `${open('Illustration of a length of tubing in side section and cross section, with the inside diameter and wall thickness marked.', 'art-tubing')}
 <g ${st(v('clear'), v('steel'), 2)}>
