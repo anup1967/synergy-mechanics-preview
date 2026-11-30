@@ -2449,3 +2449,9 @@ html[data-motion="paused"] .hero::before, html[data-motion="paused"] .hero::afte
 .cta .bg-cta-photo img { opacity: .45; object-position: center 55%; }
 .cta .bg-cta-photo::after { background: linear-gradient(90deg, rgba(9,43,49,.93), rgba(14,34,39,.74)); }
 .cta { position: relative; isolation: isolate; overflow: hidden; }
+
+/* Real photographs: show the whole cut-out, never zoomed or cropped */
+.product-photo.is-real .product-photo-stage img { width: 88%; height: 88%; max-width: 100%; object-fit: contain; margin: auto; }
+.product-photo.is-real .product-photo-stage { display: grid; place-items: center; }
+.product-photo.is-real, .product-photo.is-real .product-photo-stage { min-width: 0; }
+.product-photo.is-real .product-photo-stage { width: 100%; box-sizing: border-box; }

@@ -209,7 +209,7 @@ const productImage = (slug) => (media.main[slug] && media.main[slug].src) || com
 const isPhoto = (slug) => !!media.main[slug];
 
 const productPhoto = (slug, caption) => `
-<figure class="product-photo">
+<figure class="product-photo${isPhoto(slug) ? " is-real" : ""}">
   <div class="product-photo-stage" data-tilt-view><img src="${esc(productImage(slug))}" alt="${isPhoto(slug) ? esc(media.main[slug].alt) : ''}" loading="eager" decoding="async"></div>
   <figcaption>${esc(caption || (isPhoto(slug) ? 'Photograph of a Synergy Mechanics product.' : 'Illustrative concept image, not a photograph of an actual Synergy Mechanics product.'))}</figcaption>
 </figure>`;
