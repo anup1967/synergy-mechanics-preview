@@ -2216,3 +2216,23 @@ a { color: var(--green-700); }
 .on-dark :focus-visible, .hero :focus-visible, .cta :focus-visible, .site-footer :focus-visible, .site-header :focus-visible { outline-color: var(--accent); }
 .site-footer a:hover { color: var(--accent-300); }
 @media (max-width: 1000px) { .path .label { box-shadow: 0 0 0 1px rgba(111,240,211,.6); } }
+
+/* ===== v27: smoother scrolling and browsing =====
+   1) no filters on anything that animates (the cause of dropped frames)
+   2) animations pause while off screen (main.js)
+   3) below-the-fold sections are skipped until near the viewport
+   4) cross-page fade, header stays put */
+.art .particle { filter: none; stroke: rgba(111,240,211,.38); stroke-width: 7px; paint-order: stroke; }
+.hero-grid > .panel .art { filter: none; }
+.path-ribbon .ribbon-shadow { filter: none; stroke: rgba(3,8,10,.34); stroke-width: 44; }
+.path-ribbon .ribbon-runner, .path-ribbon .ribbon-bubbles { filter: none; }
+.path-ribbon .ribbon-runner { stroke-opacity: 1; }
+.is-paused, .is-paused * { animation-play-state: paused !important; }
+.ptile-media img, .brand-imgs img { will-change: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  .why, .custom, .trusted, .about-compact, .faq, .glimpse, .cta, .site-footer { content-visibility: auto; contain-intrinsic-size: auto 640px; }
+}
+@view-transition { navigation: auto; }
+.site-header { view-transition-name: site-header; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .22s; animation-timing-function: ease-out; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }

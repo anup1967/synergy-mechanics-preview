@@ -73,7 +73,7 @@ function layout({ path, title, description, body, noindex = false, ogTitle, extr
   const snFam = (p) => `<li><a class="sn-fam" href="/solutions/${p.slug}/"><span class="sn-thumb"><img src="${esc(productImage(p.slug))}" alt="" width="96" height="72" loading="lazy" decoding="async"></span><span class="sn-ft"><b>${esc(p.title)}</b><em>${esc(p.lead)}</em></span></a><ul class="sn-mats">${snList(p).map((t) => `<li><a href="/solutions/${p.slug}/">${esc(t)}</a></li>`).join('')}</ul></li>`;
   const snItem = (name, kicker, href, fams, allLabel) => `<li class="sn-item"><a class="sn-link" href="${href}"><b>${esc(name)}</b><small>${esc(kicker)}</small></a><button class="sn-toggle" type="button" aria-expanded="false" aria-label="Show ${esc(name)} products"><span aria-hidden="true"></span></button><div class="sn-panel"><p class="sn-title">${esc(name)} products</p><ul class="sn-fams">${fams.map(snFam).join('')}</ul><a class="sn-all" href="${href}">${esc(allLabel)} <span aria-hidden="true">→</span></a></div></li>`;
   const menu = `<div class="subnav" id="subnav-solutions" data-subnav>
-        <div class="sn-col"><ul class="sn-list">${brandData.brands.map((b) => snItem(b.name, b.kicker, `/solutions/${b.slug}/`, b.families.map((x) => bySlug[x]), `See all ${b.name}`)).join('')}${brandData.also.families.map((slug) => snItem(bySlug[slug].title, 'Synergy Mechanics', `/solutions/${slug}/`, [bySlug[slug]], `Open ${bySlug[slug].title}`)).join('')}</ul><a class="sn-allsol" href="/solutions/">All solutions <span aria-hidden="true">→</span></a></div>
+        <div class="sn-col"><ul class="sn-list">${brandData.brands.map((b) => snItem(b.name, b.kicker, `/solutions/${b.slug}/`, b.families.map((x) => bySlug[x]), `See all ${b.name}`)).join('')}</ul><a class="sn-allsol" href="/solutions/">All solutions <span aria-hidden="true">→</span></a></div>
       </div>`;
   const nav = site.nav
     .map((n) => n.href === '/solutions/'
@@ -796,12 +796,31 @@ const notFoundHtml = layout({
 /* ---------- write ---------- */
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
+/* Trademark mark after every SynSil and SaniSure in visible text, alt text and labels.
+   Tags, URLs, scripts and styles are left alone. Already-marked names are skipped. */
+const TM = /\b(SynSil|SaniSure)(?!™)/g;
+const ATTR = /\b(alt|aria-label|title|content|placeholder|data-titles)="([^"]*)"/g;
+function withTm(html) {
+  let skip = false;
+  return html
+    .split(/(<[^>]+>)/)
+    .map((chunk) => {
+      if (chunk.startsWith('<')) {
+        const t = /^<\/?\s*([a-zA-Z0-9]+)/.exec(chunk);
+        const name = t ? t[1].toLowerCase() : '';
+        if (name === 'script' || name === 'style') skip = !chunk.startsWith('</');
+        return chunk.replace(ATTR, (m, k, v) => `${k}="${v.replace(TM, '$1™')}"`);
+      }
+      return skip ? chunk : chunk.replace(TM, '$1™');
+    })
+    .join('');
+}
 for (const pg of out) {
   const dir = pg.path === '/' ? OUT : join(OUT, pg.path);
   mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, 'index.html'), pg.html);
+  writeFileSync(join(dir, 'index.html'), withTm(pg.html));
 }
-writeFileSync(join(OUT, '404.html'), notFoundHtml);
+writeFileSync(join(OUT, '404.html'), withTm(notFoundHtml));
 
 mkdirSync(join(OUT, 'css'), { recursive: true });
 mkdirSync(join(OUT, 'js'), { recursive: true });

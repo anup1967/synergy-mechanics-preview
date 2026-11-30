@@ -342,6 +342,21 @@
 })();
 
 (function () {
+  /* Pause the diagram, ribbon and particle animations while they are off screen, so scrolling stays smooth */
+  if (!('IntersectionObserver' in window)) return;
+  var targets = document.querySelectorAll('svg.art, svg.path-ribbon');
+  if (!targets.length) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      var svg = e.target;
+      svg.classList.toggle('is-paused', !e.isIntersecting);
+      try { if (e.isIntersecting) { svg.unpauseAnimations(); } else { svg.pauseAnimations(); } } catch (err) { /* SMIL not available */ }
+    });
+  }, { rootMargin: '120px 0px' });
+  Array.prototype.forEach.call(targets, function (t) { io.observe(t); });
+})();
+
+(function () {
   /* Header condenses once the page is scrolled */
   var hdr = document.querySelector('.site-header');
   if (!hdr) return;

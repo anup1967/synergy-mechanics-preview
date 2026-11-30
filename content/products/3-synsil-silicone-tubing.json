@@ -3,26 +3,53 @@
   "title": "SynSil™ silicone tubing",
   "short": "SynSil™ tubing",
   "art": "synsil",
-  "metaDescription": "SynSil platinum-cured silicone tubing from Synergy Mechanics, in standard and custom sizes, for cost-sensitive BioPharma applications.",
-  "lead": "Platinum-cured silicone tubing for cost-sensitive applications.",
-  "what": ["SynSil™ is the Synergy Mechanics silicone tubing line. It is platinum-cured silicone, offered in standard and custom sizes, for applications where cost matters."],
-  "applications": ["Fluid transfer", "Pumping with peristaltic pumps", "Cost-sensitive BioPharma applications"],
-  "materials": ["Platinum-cured silicone"],
-  "options": ["Standard sizes", "Custom sizes"],
+  "metaDescription": "SynSil platinum-cured silicone tubing: 3 to 25 mm inside diameter, gamma and autoclave sterilisable, made and packed in a cleanroom.",
+  "lead": "Platinum-cured silicone tubing, made and packed in a cleanroom, for BioPharma fluid handling.",
+  "what": [
+    "SynSil is the Synergy Mechanics silicone tubing line. It is platinum-cured silicone in inside diameters from 3 to 25 mm and walls from 1 to 6 mm, made and packed in an ISO Class 7 cleanroom.",
+    "It is phthalate-free, nitrosamine-free and BSE/TSE-free, and can be sterilised by gamma or autoclave."
+  ],
+  "applications": [
+    "Fluid transfer for injectables, vaccines and biologics",
+    "Peristaltic pump lines",
+    "Filling operations",
+    "Laboratory and diagnostic sampling",
+    "Food, dairy and beverage contact"
+  ],
+  "materials": [
+    "Platinum-cured silicone, 50 to 60 Shore A"
+  ],
+  "options": [
+    "Inside diameter 3 to 25 mm, outside diameter 5 to 35 mm, wall 1 to 6 mm",
+    "10 m standard packs and 30 m packs",
+    "Custom lengths and custom sizes",
+    "Batch-level certificate of analysis and validation documents"
+  ],
   "documentation": [
-    { "text": "Ask us which documentation is available for SynSil™ tubing.", "always": true },
+    {
+      "text": "Ask us which documentation is available for SynSil tubing.",
+      "always": true
+    },
+    "Batch-level certificate of analysis and validation documents",
+    {
+      "text": "USP Class VI and FDA 21 CFR 177.2600 statements",
+      "pending": "Stated in the SynSil catalogue. Publish after the USP Class VI and FDA test reports are on file."
+    },
+    {
+      "text": "Test reports behind the regulatory statements",
+      "pending": "Provide the USP Class VI and FDA test reports and the ISO Class 7 cleanroom certificate, and say which documents customers receive."
+    },
     {
       "text": "Proprietary formulation",
       "pending": "Confirm Synergy Mechanics owns the formulation and the SynSil name, and whether the trademark is registered."
-    },
-    {
-      "text": "Ultra-smooth inner surface, autoclave compatible, cleanroom manufactured and packed",
-      "pending": "Each of these is a performance or manufacturing claim. Provide test data or process records, and the cleanroom class if one is stated."
-    },
-    {
-      "text": "Compliance test documentation",
-      "pending": "Name the tests and standards, and say which documents customers receive."
     }
   ],
-  "inquire": ["Application and fluid", "Inside diameter and wall thickness", "Length and quantity", "Pump type, if it will be pumped", "Sterilisation method", "Documentation your quality team needs"]
+  "inquire": [
+    "Application and fluid",
+    "Inside diameter and wall thickness",
+    "Length and quantity",
+    "Pump type, if it will be pumped",
+    "Sterilisation method",
+    "Documentation your quality team needs"
+  ]
 }

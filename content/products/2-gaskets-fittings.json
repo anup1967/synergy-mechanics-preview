@@ -5,16 +5,43 @@
   "art": "fittings",
   "metaDescription": "Sanitary gaskets, fittings and clamps for BioPharma fluid paths: silicone, EPDM, PTFE-encapsulated EPDM and FKM gaskets; PP, PC and PVDF fittings.",
   "lead": "Sanitary gaskets, fittings and clamps that join the parts of a fluid path.",
-  "what": ["Gaskets seal each connection and fittings join tubing, hose and equipment. We offer sanitary gaskets, fittings and clamps for BioPharma fluid paths."],
-  "applications": ["Sealing sanitary connections", "Joining tubing and hose", "Changing tube size with reducing connectors", "Splitting or combining flow with Y connectors"],
-  "materials": ["Gaskets: silicone, EPDM, PTFE-encapsulated EPDM, FKM", "Fittings: PP, PC, PVDF"],
-  "options": ["Straight connectors", "Reducing connectors", "Y connectors", "Clamps"],
+  "what": [
+    "Gaskets seal each connection and fittings join tubing, hose and equipment. We offer sanitary gaskets, fittings and clamps for BioPharma fluid paths.",
+    "Our tri-clamp silicone gaskets work from -20 to 220 °C, suit SIP and CIP cleaning, and are packed in a cleanroom."
+  ],
+  "applications": [
+    "Sealing sanitary connections, including SIP and CIP lines",
+    "Joining tubing and hose",
+    "Changing tube size with reducing connectors",
+    "Splitting or combining flow with Y connectors"
+  ],
+  "materials": [
+    "Gaskets: silicone, EPDM, PTFE-encapsulated EPDM, FKM",
+    "Fittings: PP, PC, PVDF"
+  ],
+  "options": [
+    "Tri-clamp silicone gaskets, -20 to 220 °C",
+    "Straight connectors",
+    "Reducing connectors",
+    "Y connectors",
+    "Clamps"
+  ],
   "documentation": [
-    { "text": "Ask us which documentation is available for the gaskets and fittings you are considering.", "always": true },
+    {
+      "text": "Ask us which documentation is available for the gaskets and fittings you are considering.",
+      "always": true
+    },
     {
       "text": "Lot number certification to support compliance",
       "pending": "The live site says gaskets, fittings and clamps carry lot certification. Confirm which products, and what the certificate states."
     }
   ],
-  "inquire": ["Connection size and type", "Gasket or fitting material and why", "Fluid, temperature and pressure", "Cleaning or sterilisation method", "Quantity", "Documentation your quality team needs"]
+  "inquire": [
+    "Connection size and type",
+    "Gasket or fitting material and why",
+    "Fluid, temperature and pressure",
+    "Cleaning or sterilisation method",
+    "Quantity",
+    "Documentation your quality team needs"
+  ]
 }

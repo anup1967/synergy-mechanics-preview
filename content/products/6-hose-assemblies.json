@@ -3,26 +3,60 @@
   "title": "Hose assemblies",
   "short": "Hose assemblies",
   "art": "hose",
-  "metaDescription": "Custom-built sanitary hose assemblies for BioPharma in silicone, PVC, polyurethane, and FEP or PTFE lined hose, braided, wire-reinforced and anti-static.",
+  "metaDescription": "Custom sanitary hose assemblies in silicone, PVC, polyurethane and FEP or PTFE lined hose, built in a cleanroom, pressure tested and precision crimped.",
   "lead": "Custom-built hose assemblies for sanitary applications.",
-  "what": ["We build hose assemblies to order in different materials, for sanitary hose applications in BioPharma and related processes."],
-  "applications": ["Fluid transfer", "Vacuum pump connections", "Steam", "Bioprocess", "Powder conveying"],
-  "materials": ["Silicone", "PVC", "Polyurethane", "FEP-lined", "PTFE-lined"],
-  "options": ["Braided", "Wire-reinforced", "Anti-static", "Custom lengths and end fittings"],
+  "what": [
+    "We build hose assemblies to order in different materials, for sanitary hose applications in BioPharma and related processes.",
+    "Assemblies are built in a cleanroom, pressure tested at 1.5 times working pressure and precision crimped. Our PRH, WRH and WFH hoses are supplied in 10 m packs for assemblies and spares."
+  ],
+  "applications": [
+    "Fluid transfer",
+    "Vacuum pump connections",
+    "Steam",
+    "Bioprocess",
+    "Powder conveying"
+  ],
+  "materials": [
+    "Silicone",
+    "PVC",
+    "Polyurethane",
+    "FEP-lined",
+    "PTFE-lined"
+  ],
+  "options": [
+    "Braided, wire-reinforced or anti-static",
+    "Custom lengths and end fittings",
+    "PRH, WRH and WFH hose ranges",
+    "Inside diameters from 0.25 to 2.5 in",
+    "Working pressure 30 to 180 PSI, burst pressure 60 to 350 PSI",
+    "Temperature up to 175 to 200 °C depending on the hose",
+    "10 m packs"
+  ],
   "documentation": [
-    { "text": "Ask us which documentation is available for the hose assembly you are considering.", "always": true },
+    {
+      "text": "Ask us which documentation is available for the hose assembly you are considering.",
+      "always": true
+    },
     {
       "text": "Compliance with USP Class VI and 3A Sanitary Standard 18-01",
       "pending": "The live site states these. Say which materials and assemblies they apply to, and provide the supporting documents."
     },
     {
-      "text": "Suitable for high-pressure applications",
-      "pending": "The live site headline says high pressure. Provide pressure ratings by hose type and assembly."
+      "text": "Pressure ratings by hose type and assembly",
+      "pending": "The ranges above come from the hose brochure. Provide the rating for each hose type so customers can match them."
     },
     {
       "text": "Load cell applications",
       "pending": "Listed on the live site without explanation. Confirm what it means or remove it."
     }
   ],
-  "inquire": ["Application and medium", "Hose material and reinforcement", "Inside diameter and length", "Operating pressure, temperature and vacuum", "End fittings", "Steam or sterilisation requirements", "Documentation your quality team needs"]
+  "inquire": [
+    "Application and medium",
+    "Hose material and reinforcement",
+    "Inside diameter and length",
+    "Operating pressure, temperature and vacuum",
+    "End fittings",
+    "Steam or sterilisation requirements",
+    "Documentation your quality team needs"
+  ]
 }
