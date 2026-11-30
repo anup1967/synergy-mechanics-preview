@@ -387,8 +387,8 @@ add('/', layout({
 <div class="dark-stage">
 <section class="hero">
   <div class="wrap hero-grid">
-    <div>
-      <h1>${esc(home.hero.heading)}</h1>
+    <div class="hero-copy">
+      <h1>${home.hero.heading.split(' ').map((w, i) => `<span class="hw${/^BioPharma/.test(w) ? ' hw-em' : ''}" style="--w:${i}"><span>${esc(w)}</span></span>`).join(' ')}</h1>
       <p class="lead">${esc(home.hero.lead)}</p>
       <div class="actions">
         <a class="btn" href="/contact/">${esc(home.hero.primary)}</a>
