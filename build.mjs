@@ -25,7 +25,7 @@ const products = readdirSync(join(ROOT, 'content/products'))
 
 const brandData = read('content/brands.json');
 import { createHash } from 'node:crypto';
-const assetVer = createHash('md5').update(readFileSync(join(ROOT, 'src/main.css'))).update(readFileSync(join(ROOT, 'src/main.js'))).digest('hex').slice(0, 8);
+const assetVer = createHash('md5').update(readFileSync(join(ROOT, 'src/main.css'))).update(readFileSync(join(ROOT, 'src/main.js'))).update(readFileSync(join(ROOT, 'src/flag.js'))).digest('hex').slice(0, 8);
 const faq = read('content/faq.json');
 const dl = read('content/downloads.json');
 const brochureReady = existsSync(join(ROOT, 'public/private-downloads/synergy-brochure.pdf'));
@@ -73,7 +73,7 @@ function layout({ path, title, description, body, noindex = false, ogTitle, extr
   const fullTitle = path === '/' ? `${site.name} | ${site.tagline}` : `${title} | ${site.name}`;
   const robots = PREVIEW || noindex ? '<meta name="robots" content="noindex,nofollow">' : '';
   const snList = (p) => (['pharma-grade-tubing', 'hose-assemblies'].includes(p.slug) ? clean(p.materials) : clean(p.options)).filter((t) => t.length <= 36).slice(0, 6);
-  const snFam = (p) => `<li><a class="sn-fam" href="/solutions/${p.slug}/"><span class="sn-thumb"><img src="${esc(productImage(p.slug))}" alt="" width="96" height="72" loading="lazy" decoding="async"></span><span class="sn-ft"><b>${esc(p.title)}</b><em>${esc(p.lead)}</em></span></a><ul class="sn-mats">${snList(p).map((t) => `<li><a href="/solutions/${p.slug}/">${esc(t)}</a></li>`).join('')}</ul></li>`;
+  const snFam = (p) => `<li><a class="sn-fam" href="/solutions/${p.slug}/"><span class="sn-thumb"><img ${imgAttrs(productImage(p.slug), '96px')} alt="" width="96" height="72" loading="lazy" decoding="async"></span><span class="sn-ft"><b>${esc(p.title)}</b><em>${esc(p.lead)}</em></span></a><ul class="sn-mats">${snList(p).map((t) => `<li><a href="/solutions/${p.slug}/">${esc(t)}</a></li>`).join('')}</ul></li>`;
   const snItem = (name, kicker, href, fams, allLabel, web) => `<li class="sn-item"><a class="sn-link" href="${href}"><b>${esc(name)}</b><small>${esc(kicker)}</small></a><button class="sn-toggle" type="button" aria-expanded="false" aria-label="Show ${esc(name)} products"><span aria-hidden="true"></span></button><div class="sn-panel"><p class="sn-title">${esc(name)} products</p><ul class="sn-fams">${fams.map(snFam).join('')}</ul><a class="sn-all" href="${href}">${esc(allLabel)} <span aria-hidden="true">→</span></a>${web ? extLink(web, 'sn-ext') : ''}</div></li>`;
   const menu = `<div class="subnav" id="subnav-solutions" data-subnav>
         <div class="sn-col"><ul class="sn-list">${brandData.brands.map((b) => snItem(b.name, b.kicker, `/solutions/${b.slug}/`, b.families.map((x) => bySlug[x]), `See all ${b.name}`, b.website)).join('')}</ul><a class="sn-allsol" href="/solutions/">All solutions <span aria-hidden="true">→</span></a></div>
@@ -100,14 +100,22 @@ ${robots}
 <meta property="og:title" content="${esc(ogTitle || fullTitle)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${url(path)}">
-<meta property="og:image" content="${url('/og.png')}">
-<meta property="og:image:alt" content="Synergy Mechanics: fluid handling for BioPharma">
+<meta property="og:image" content="${url(ogFor(path))}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(ogTitle || fullTitle)}">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:title" content="${esc(ogTitle || fullTitle)}">
+<meta name="twitter:description" content="${esc(description)}">
+<meta name="twitter:image" content="${url(ogFor(path))}">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#173028">
+<meta name="theme-color" content="#092b31">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/fonts/InterDisplay-ExtraBold.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/fonts/Inter-Medium.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="/fonts/Lora-Variable.woff" as="font" type="font/woff" crossorigin>
-<script src="/js/flag.js"></script>
+<script src="/js/flag.js?v=${assetVer}"></script>
 <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/private-downloads/*","/api/*"]}},{"not":{"selector_matches":"[download], [target=_blank]"}}]},"eagerness":"moderate"}]}</script>
 <link rel="stylesheet" href="/css/main.css?v=${assetVer}">
 ${path === '/' ? '<link rel="preload" href="/media/coil-p-poster.jpg" as="image" media="(max-width: 760px) and (orientation: portrait)" fetchpriority="high"><link rel="preload" href="/media/coil-poster.jpg" as="image" media="not all and (max-width: 760px) and (orientation: portrait)" fetchpriority="high">' : ''}
@@ -134,7 +142,7 @@ ${body}
   <div class="wrap">
     <div class="footer-grid">
       <div>
-        <p class="footer-brand">${esc(site.name)}</p>
+        <a class="footer-logo" href="/" aria-label="Synergy Mechanics home">${logoSvg('logo-svg footer-logo-svg', 'lgf')}</a>
         <p class="footer-slogan">${esc(site.slogan)}</p>
         <p>${esc(site.tagline)}. India partner for SaniSure USA.</p>
       </div>
@@ -208,14 +216,35 @@ const completeProductImages = {
 const productImage = (slug) => (media.main[slug] && media.main[slug].src) || completeProductImages[slug] || `/images/products/${slug}-cutout.webp`;
 const isPhoto = (slug) => !!media.main[slug];
 
+
+// Share card per page: /og/<slug>.jpg when one was rendered (scripts/make-og.py), else the home card
+const ogFor = (path) => {
+  const seg = path.split('/').filter(Boolean);
+  const key = seg.length ? seg[seg.length - 1] : 'home';
+  return existsSync(join(ROOT, 'public/og', `${key}.jpg`)) ? `/og/${key}.jpg` : '/og/home.jpg';
+};
+// Responsive images: when a smaller variant (-480 or -800) exists next to an image, offer both
+const imgAttrs = (src, sizes) => {
+  const m = /^(.*)\.webp$/.exec(src || '');
+  if (m) {
+    for (const w of [480, 800]) {
+      const small = `${m[1]}-${w}.webp`;
+      if (existsSync(join(ROOT, 'public', small))) {
+        const full = src.includes('/factory/') ? 1600 : (src.includes('/solutions/') ? 1536 : 1200);
+        return `src="${esc(src)}" srcset="${esc(small)} ${w}w, ${esc(src)} ${full}w" sizes="${sizes}"`;
+      }
+    }
+  }
+  return `src="${esc(src)}"`;
+};
 const productPhoto = (slug, caption) => `
 <figure class="product-photo${isPhoto(slug) ? " is-real" : ""}">
-  <div class="product-photo-stage" data-tilt-view><img src="${esc(productImage(slug))}" alt="${isPhoto(slug) ? esc(media.main[slug].alt) : ''}" loading="eager" decoding="async"></div>
+  <div class="product-photo-stage" data-tilt-view><img ${imgAttrs(productImage(slug), '(max-width: 1000px) 90vw, 560px')} alt="${isPhoto(slug) ? esc(media.main[slug].alt) : ''}" loading="eager" decoding="async"></div>
   <figcaption>${esc(caption || (isPhoto(slug) ? 'Photograph of a Synergy Mechanics product.' : 'Illustrative concept image, not a photograph of an actual Synergy Mechanics product.'))}</figcaption>
 </figure>`;
 const bgVideo = (name, cls = '') => `<div class="bg-video ${cls}" aria-hidden="true" style="--poster:url(/media/${name}-poster.jpg);--poster-p:url(/media/${name}-p-poster.jpg)"><video muted loop playsinline preload="none" tabindex="-1" disablepictureinpicture disableremoteplayback data-bg-video data-src="/media/${name}.mp4" data-src-sm="/media/${name}-sm.mp4" data-src-p="/media/${name}-p.mp4"></video></div>`;
-const photoGallery = (slug) => { const g = media.gallery[slug]; return g && g.length ? `<section class="wrap photos" aria-labelledby="photos-${slug}"><h2 id="photos-${slug}">Photographs</h2><ul class="photo-grid">${g.map((p) => `<li><figure><img src="${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy" decoding="async"><figcaption>${esc(p.caption)}</figcaption></figure></li>`).join('')}</ul></section>` : ''; };
-const bgPhoto = (key, cls = '') => `<div class="bg-photo ${cls}" aria-hidden="true"><img src="${esc(media.backgrounds[key])}" alt="" loading="lazy" decoding="async"></div>`;
+const photoGallery = (slug) => { const g = media.gallery[slug]; return g && g.length > 1 ? `<section class="wrap photos" aria-labelledby="photos-${slug}"><h2 id="photos-${slug}">Photographs</h2><ul class="photo-grid">${g.map((p) => `<li><figure><img ${imgAttrs(p.src, '(max-width: 600px) 90vw, (max-width: 1000px) 45vw, 300px')} alt="${esc(p.alt)}" loading="lazy" decoding="async"><figcaption>${esc(p.caption)}</figcaption></figure></li>`).join('')}</ul></section>` : ''; };
+const bgPhoto = (key, cls = '') => `<div class="bg-photo ${cls}" aria-hidden="true"><img ${imgAttrs(media.backgrounds[key], '100vw')} alt="" loading="lazy" decoding="async"></div>`;
 const photoBand = (key, kicker, text) => `<section class="photo-band" aria-label="${esc(kicker)}">${bgPhoto(key)}<div class="wrap"><p class="kicker">${esc(kicker)}</p><p class="pb-text">${esc(text)}</p></div></section>`;
 
 /* ---------- fluid path (order: prepare, move, carry, join, connect) ---------- */
@@ -293,7 +322,7 @@ const productTile = (p, i) => {
   const tags = clean(p.materials).filter((t) => t.length <= 26).slice(0, 3);
   const kw = [p.title, p.lead, brandOf(p.slug), ...clean(p.materials), ...clean(p.options), ...clean(p.applications)].join(' ').toLowerCase();
   return `<li class="ptile" data-cat="${catOf[p.slug] || 'other'}" data-kw="${esc(kw)}" style="--i:${i}">
-    <a class="ptile-media" href="/solutions/${p.slug}/" tabindex="-1" aria-hidden="true"><img src="${esc(productImage(p.slug))}" alt="" loading="lazy" decoding="async"></a>
+    <a class="ptile-media" href="/solutions/${p.slug}/" tabindex="-1" aria-hidden="true"><img ${imgAttrs(productImage(p.slug), '(max-width: 600px) 36vw, (max-width: 1000px) 45vw, 380px')} alt="" loading="lazy" decoding="async"></a>
     <div class="ptile-body">
       <p class="ptile-brand">${esc(brandOf(p.slug))}</p>
       <h3><a href="/solutions/${p.slug}/">${esc(p.title)}</a></h3>
@@ -309,7 +338,7 @@ const brochureCard = () => `<div class="brochure-card" data-reveal>
   <a class="btn" href="/downloads/#brochure">${brochureReady ? 'Get the brochure' : 'Request the brochure'}</a>
 </div>`;
 const guideCard = (p) => `<li class="gcard" data-slug="${esc(p.slug)}" hidden>
-    <a class="gcard-media" href="/solutions/${p.slug}/" tabindex="-1" aria-hidden="true"><img src="${esc(productImage(p.slug))}" alt="" loading="lazy" decoding="async"></a>
+    <a class="gcard-media" href="/solutions/${p.slug}/" tabindex="-1" aria-hidden="true"><img ${imgAttrs(productImage(p.slug), '(max-width: 600px) 40vw, 300px')} alt="" loading="lazy" decoding="async"></a>
     <div class="gcard-body"><p class="gcard-brand">${esc(brandOf(p.slug))}</p><h5><a href="/solutions/${p.slug}/">${esc(p.title)}</a></h5><p class="gcard-why" data-why></p><ul class="gcard-extra" data-extra></ul>
     <div class="gcard-actions"><a class="ptile-link" href="/solutions/${p.slug}/">View details <span aria-hidden="true">→</span></a>${enqBtn(p.slug, 'ptile-enq')}</div></div></li>`;
 const guideBlock = () => `<div class="guide" data-guide hidden aria-labelledby="guide-h">
@@ -349,6 +378,32 @@ const faqSection = () => `<section class="faq section" id="faq" aria-labelledby=
   <div class="why-head" data-reveal><p class="kicker">FAQ</p><h2 id="faq-h">Questions, answered</h2><p class="lead">${esc(faq.intro)}</p></div>
   <div class="faq-list" data-reveal>${faq.items.map((f, i) => `<details class="faq-item"><summary><span>${esc(f.q)}</span><span class="faq-mark" aria-hidden="true"></span></summary><div class="faq-a"><p>${esc(f.a)}</p></div></details>`).join('')}</div>
 </div></section>`;
+const addr = (lines, locality, postal) => ({ '@type': 'PostalAddress', streetAddress: lines.slice(0, -1).join(', '), addressLocality: locality, addressRegion: 'Maharashtra', postalCode: postal, addressCountry: 'IN' });
+const orgLd = () => ({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${site.domain}/#organization`,
+      name: `${site.name}`,
+      url: site.domain,
+      logo: `${site.domain}/icon-512.png`,
+      image: `${site.domain}/og/home.jpg`,
+      slogan: site.slogan,
+      description: site.tagline,
+      email: site.contact.email,
+      telephone: site.contact.phones[0].tel,
+      address: addr(site.contact.head.lines, 'Thane (West)', '400610'),
+      location: [
+        { '@type': 'Place', name: 'Head office', address: addr(site.contact.head.lines, 'Thane (West)', '400610') },
+        { '@type': 'Place', name: 'Factory', address: addr(site.contact.factory.lines, 'Dombivli (East)', '421203') },
+      ],
+      areaServed: 'IN',
+      contactPoint: [{ '@type': 'ContactPoint', contactType: 'sales', email: site.contact.email, telephone: site.contact.phones[0].tel, areaServed: 'IN' }],
+    },
+    { '@type': 'WebSite', '@id': `${site.domain}/#website`, url: site.domain, name: site.name, publisher: { '@id': `${site.domain}/#organization` }, inLanguage: 'en-IN' },
+  ],
+});
 const faqLd = () => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) })}</script>`;
 
 /* ---------- pages ---------- */
@@ -359,7 +414,7 @@ const famList = (b) => b.families.map((slug) => bySlug[slug]);
 const brandColumn = (b) => {
   const fams = famList(b);
   return `<li class="brand-col brand-${b.slug}">
-    <a class="brand-col-media" href="/solutions/${b.slug}/" tabindex="-1" aria-hidden="true"><span class="brand-imgs">${fams.map((p) => `<img src="${esc(productImage(p.slug))}" alt="" loading="eager" decoding="async">`).join('')}</span></a>
+    <a class="brand-col-media" href="/solutions/${b.slug}/" tabindex="-1" aria-hidden="true"><span class="brand-imgs">${fams.map((p) => `<img ${imgAttrs(productImage(p.slug), '(max-width: 760px) 45vw, 200px')} alt="" loading="eager" decoding="async">`).join('')}</span></a>
     <div class="brand-col-body">
       <p class="brand-kicker">${esc(b.kicker)}</p>
       <h2><a href="/solutions/${b.slug}/">${esc(b.name)}</a></h2>
@@ -410,7 +465,7 @@ add('/', layout({
   title: home.title,
   description: home.metaDescription,
   current: '/',
-  extraHead: `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: site.name, url: site.domain })}</script>${faqLd()}`,
+  extraHead: `<script type="application/ld+json">${JSON.stringify(orgLd())}</script>${faqLd()}`,
   body: `
 <div class="dark-stage">
 <section class="hero">
@@ -485,7 +540,7 @@ ${cta(home.cta)}`
 for (const b of brandData.brands) {
   const fams = famList(b);
   const famSection = (p) => `<article class="brand-family" id="${esc(p.slug)}">
-    <figure class="brand-family-img"><img src="${esc(productImage(p.slug))}" alt="${isPhoto(p.slug) ? esc(media.main[p.slug].alt) : ''}" loading="lazy" decoding="async"><figcaption>${isPhoto(p.slug) ? 'Photograph' : 'Illustrative concept image'}</figcaption></figure>
+    <figure class="brand-family-img"><img ${imgAttrs(productImage(p.slug), '(max-width: 760px) 90vw, 360px')} alt="${isPhoto(p.slug) ? esc(media.main[p.slug].alt) : ''}" loading="lazy" decoding="async"><figcaption>${isPhoto(p.slug) ? 'Photograph' : 'Illustrative concept image'}</figcaption></figure>
     <div>
       <h3>${esc(p.title)}</h3>
       <p>${esc(p.lead)}</p>
@@ -509,7 +564,7 @@ for (const b of brandData.brands) {
       <p class="lead">${esc(b.lead)}</p>
       <div class="actions"><a class="btn" href="/contact/?product=${esc(fams[0].slug)}">${esc(site.ctaLabel)}</a>${b.website ? extLink(b.website, 'btn btn-ghost') : ''}</div>
     </div>
-    <div class="brand-head-imgs">${fams.map((p) => `<img src="${esc(productImage(p.slug))}" alt="" decoding="async">`).join('')}</div>
+    <div class="brand-head-imgs">${fams.map((p) => `<img ${imgAttrs(productImage(p.slug), '(max-width: 760px) 45vw, 280px')} alt="" decoding="async">`).join('')}</div>
   </div>
 </section>
 <section class="wrap section">
@@ -861,7 +916,15 @@ writeFileSync(join(OUT, '404.html'), withTm(notFoundHtml));
 
 mkdirSync(join(OUT, 'css'), { recursive: true });
 mkdirSync(join(OUT, 'js'), { recursive: true });
-cpSync(join(ROOT, 'src/main.css'), join(OUT, 'css/main.css'));
+// Minify CSS: strip comments and redundant whitespace (strings and calc() spacing are preserved)
+const minifyCss = (css) => css
+  .replace(/\/\*[\s\S]*?\*\//g, '')
+  .replace(/\s+/g, ' ')
+  .replace(/\s*([{};,>])\s*/g, '$1')
+  .replace(/;}/g, '}')
+  .replace(/\s*!important/g, '!important')
+  .trim();
+writeFileSync(join(OUT, 'css/main.css'), minifyCss(readFileSync(join(ROOT, 'src/main.css'), 'utf8')));
 cpSync(join(ROOT, 'src/main.js'), join(OUT, 'js/main.js'));
 cpSync(join(ROOT, 'src/flag.js'), join(OUT, 'js/flag.js'));
 if (existsSync(join(ROOT, 'public'))) cpSync(join(ROOT, 'public'), OUT, { recursive: true });

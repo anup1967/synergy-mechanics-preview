@@ -189,7 +189,8 @@
     function pick(v) {
       var d = v.dataset;
       if (portrait.matches && d.srcP) return d.srcP;
-      if ((small.matches || conn.saveData || /(^|-)(2g|3g)$/.test(conn.effectiveType || '')) && d.srcSm) return d.srcSm;
+      var px = window.innerWidth * (window.devicePixelRatio || 1);
+      if ((small.matches || px <= 1600 || conn.saveData || /(^|-)(2g|3g)$/.test(conn.effectiveType || '')) && d.srcSm) return d.srcSm;
       return d.src;
     }
     function fail(v) { if (v.parentNode) v.parentNode.classList.add('no-video'); }
@@ -236,11 +237,15 @@
   (function () {
     var bar = document.querySelector('.mbar');
     if (!bar) return;
-    var ticking = false;
+    var ticking = false, footerSeen = false;
+    var foot = document.querySelector('.site-footer, .cta');
+    if (foot && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { es.forEach(function (e) { footerSeen = e.isIntersecting; update(); }); }).observe(document.querySelector('.site-footer'));
+    }
     function update() {
       ticking = false;
       var y = window.scrollY || window.pageYOffset, h = document.documentElement.scrollHeight - window.innerHeight;
-      var on = y > Math.max(500, window.innerHeight * 0.7) && y < h - 420;
+      var on = y > Math.max(500, window.innerHeight * 0.7) && !footerSeen && y < h - 120;
       bar.classList.toggle('is-on', on);
       document.body.classList.toggle('has-mbar', true);
     }

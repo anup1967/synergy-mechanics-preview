@@ -46,7 +46,7 @@ for (const f of pages) {
       if (html.toLowerCase().includes(bad.toLowerCase())) problems.push(`${rel}: unverified claim in production: "${bad}"`);
   }
 }
-for (const need of ['/sitemap.xml', '/robots.txt', '/favicon.svg', '/_headers', '/404.html', '/og.png'])
+for (const need of ['/sitemap.xml', '/robots.txt', '/favicon.svg', '/_headers', '/404.html', '/og/home.jpg', '/site.webmanifest', '/apple-touch-icon.png'])
   if (!preview || need !== '/sitemap.xml') if (!existsSync(join(dir, need))) problems.push(`missing ${need}`);
 
 console.log(`${pages.length} pages checked in ${dir}`);

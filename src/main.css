@@ -2521,3 +2521,59 @@ html[data-motion="paused"] .bg-video.no-video::before { animation-play-state: pa
   .breadcrumb a, .crumbs a, nav[aria-label="Breadcrumb"] a { display: inline-block; padding-block: .5rem; }
 }
 .nav-sub-toggle, [aria-label="Show Solutions menu"] { min-width: 2.25rem; min-height: 2.25rem; }
+
+/* ===== v40: finishing polish ===== */
+/* Footer carries the full logo */
+.footer-logo { display: inline-block; margin-bottom: .9rem; color: #fff; }
+.footer-logo .logo-svg { height: 4.2rem; width: auto; }
+.footer-logo .logo-svg .wordmark { fill: #fff; color: #fff; }
+.footer-logo:focus-visible { outline: 2px solid #6ff0d3; outline-offset: 4px; border-radius: 6px; }
+
+/* Stats band: balanced spacing */
+.stats { padding-bottom: clamp(2.5rem, 4.5vw, 3.75rem); }
+
+/* About summary: mission and vision read comfortably */
+.ac-grid .mv article { padding: 1.4rem 1.5rem; }
+.ac-grid .mv h3 { font-size: 1.25rem; margin-bottom: .5rem; }
+.ac-grid .mv p { font-size: 1.02rem; line-height: 1.6; }
+
+/* Maps: an intentional placeholder until the embed paints */
+.contact-map { position: relative; background: linear-gradient(135deg, #e7ece9, #dfe6e2); }
+.contact-map::before { content: "Loading map…"; position: absolute; inset: 0; display: grid; place-items: center; font: 500 .9rem var(--font-ui); color: #4a5f5c; z-index: 0; }
+.contact-map iframe { position: relative; z-index: 1; }
+
+/* Smooth page-to-page transitions in browsers that support them */
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) { animation: vt-out .22s ease both; }
+  ::view-transition-new(root) { animation: vt-in .32s cubic-bezier(.2,.75,.2,1) both; }
+  .site-header { view-transition-name: site-header; }
+}
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(8px); } }
+
+/* Consistent, visible text selection in brand colours */
+::selection { background: rgba(111,240,211,.35); color: inherit; }
+.footer-logo .rg-b[stroke="#1013f0"] { stroke: #4ccbfe; }
+.footer-logo .logo-svg .rg { animation: none; }
+
+/* Print: product and contact pages print cleanly for procurement files */
+@media print {
+  @page { margin: 16mm 14mm; }
+  html, body { background: #fff !important; color: #111 !important; font-size: 11pt; }
+  .site-header nav, .nav-toggle, .mbar, .bg-video, .bg-photo, .cta, .related, .site-footer .footer-grid > div:nth-child(2), .site-footer .footer-grid > div:nth-child(3), .footer-base ul, .skip-link, .hero .actions, .actions, [data-enq-add], .enq-pill, video, iframe { display: none !important; }
+  .site-header, .site-footer, .hero, .page-head, .photo-head, .path-section, .photo-band, section { background: #fff !important; color: #111 !important; box-shadow: none !important; position: static !important; }
+  .site-header .logo-svg .wordmark, .footer-logo .logo-svg .wordmark { fill: #111 !important; color: #111 !important; }
+  h1, h2, h3, p, li, dt, dd, a, .lead, .kicker { color: #111 !important; text-shadow: none !important; }
+  a[href^="http"]:not([href*="synergymechanics.com"])::after { content: " (" attr(href) ")"; font-size: 9pt; }
+  .product-photo-stage { background: #fff !important; min-height: 0 !important; }
+  .product-photo { break-inside: avoid; max-width: 9cm; }
+  section, .rail, li { break-inside: avoid; }
+  * { animation: none !important; transition: none !important; }
+}
+@media (max-width: 600px) {
+  .footer-grid > div:nth-child(2) ul, .footer-grid > div:nth-child(3) ul { display: block; }
+  .footer-grid > div:nth-child(2) li, .footer-grid > div:nth-child(3) li { margin: 0 0 .15rem; }
+}
+@media (max-width: 600px) { .footer-base .motion-toggle { display: inline-block; padding-block: .42rem; line-height: 1.3; } }
