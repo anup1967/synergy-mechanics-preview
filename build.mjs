@@ -796,9 +796,10 @@ const notFoundHtml = layout({
 /* ---------- write ---------- */
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
-/* Trademark mark after every SynSil, SaniSure and Synergy Mechanics in visible text, alt text and labels.
+/* Trademark mark after every SynSil and Synergy Mechanics, and the registered mark after every SaniSure in visible text, alt text and labels.
    Tags, URLs, scripts and styles are left alone. Already-marked names are skipped. */
-const TM = /\b(SynSil|SaniSure|Synergy Mechanics)(?!™)/g;
+const TM = /\b(SynSil|Synergy Mechanics)(?!™)/g;
+const REG = /\bSaniSure(?![®™])/g;
 const ATTR = /\b(alt|aria-label|title|content|placeholder|data-titles)="([^"]*)"/g;
 function withTm(html) {
   let skip = false;
@@ -809,9 +810,9 @@ function withTm(html) {
         const t = /^<\/?\s*([a-zA-Z0-9]+)/.exec(chunk);
         const name = t ? t[1].toLowerCase() : '';
         if (name === 'script' || name === 'style') skip = !chunk.startsWith('</');
-        return chunk.replace(ATTR, (m, k, v) => `${k}="${v.replace(TM, '$1™')}"`);
+        return chunk.replace(ATTR, (m, k, v) => `${k}="${v.replace(TM, '$1™').replace(REG, 'SaniSure®')}"`);
       }
-      return skip ? chunk : chunk.replace(TM, '$1™');
+      return skip ? chunk : chunk.replace(TM, '$1™').replace(REG, 'SaniSure®');
     })
     .join('');
 }
