@@ -34,36 +34,145 @@
   }
 
 
-  /* Solutions drop-down: hover on pointer devices (CSS), tap or keyboard toggle everywhere */
-  var subs = document.querySelectorAll('[data-has-sub]');
-  function setSub(li, open) {
-    li.classList.toggle('is-open', open);
-    var b = li.querySelector('.sub-toggle');
-    if (b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
+  /* Solutions mega-menu.
+     Desktop: opens after a short hover intent (120 ms) and closes after a grace period, so a
+     diagonal move from the menu bar to the panel does not close it. Hovering a section switches
+     the panel after the same delay, cancelled as soon as the pointer reaches the panel. Hovering
+     or focusing a product shows its preview. Keyboard: Enter/Space or ArrowDown opens, arrows
+     move within and between columns, Esc closes and returns focus.
+     Small screens: the chevron opens the menu and each section opens as an accordion. */
+  var mmLi = document.querySelector('[data-has-sub]');
+  var mm = document.querySelector('[data-mm]');
+  if (mmLi && mm) {
+    var INTENT = 120, GRACE = 260;
+    var wide = window.matchMedia('(min-width: 1001px)');
+    var subBtn = mmLi.querySelector('.sub-toggle');
+    var topLink = mmLi.querySelector(':scope > a');
+    var secLinks = [].slice.call(mm.querySelectorAll('.mm-sec'));
+    var panels = [].slice.call(mm.querySelectorAll('.mm-panel'));
+    var pv = mm.querySelector('.mm-preview');
+    var pvImg = pv && pv.querySelector('img');
+    var pvTitle = pv && pv.querySelector('.mm-pv-title');
+    var pvLine = pv && pv.querySelector('.mm-pv-line');
+    var openT = 0, closeT = 0, secT = 0, preloaded = false;
+    var isOpen = function () { return mmLi.classList.contains('is-open'); };
+    var preload = function () {
+      if (preloaded) return; preloaded = true;
+      mm.querySelectorAll('[data-pv-img]').forEach(function (a) { var im = new Image(); im.decoding = 'async'; im.src = a.getAttribute('data-pv-img'); });
+    };
+    var setOpen = function (open) {
+      clearTimeout(openT); clearTimeout(closeT);
+      if (open === isOpen()) return;
+      if (open) preload();
+      mmLi.classList.toggle('is-open', open);
+      if (subBtn) subBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    var showPreview = function (a) {
+      if (!pv) return;
+      if (!a) { pv.classList.add('is-empty'); return; }
+      pv.classList.remove('is-empty');
+      mm.querySelectorAll('.mm-item.is-hl').forEach(function (x) { x.classList.remove('is-hl'); });
+      a.classList.add('is-hl');
+      var src = a.getAttribute('data-pv-img');
+      pvTitle.textContent = a.textContent;
+      pvLine.textContent = a.getAttribute('data-pv-line') || '';
+      if (pvImg.getAttribute('src') !== src) {
+        pv.classList.add('is-swapping');
+        var next = new Image();
+        next.onload = next.onerror = function () { pvImg.src = src; requestAnimationFrame(function () { pv.classList.remove('is-swapping'); }); };
+        next.src = src;
+      }
+    };
+    var activate = function (id) {
+      clearTimeout(secT);
+      secLinks.forEach(function (l) { var on = l.getAttribute('data-sec') === id; l.classList.toggle('is-active', on); if (on) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current'); });
+      panels.forEach(function (p) {
+        var on = p.getAttribute('data-panel') === id;
+        p.classList.toggle('is-active', on);
+        if (wide.matches) { if (on) p.removeAttribute('inert'); else p.setAttribute('inert', ''); }
+      });
+      var panel = panels.filter(function (p) { return p.getAttribute('data-panel') === id; })[0];
+      showPreview(panel && panel.querySelector('.mm-item'));
+    };
+    var layoutMode = function () {
+      panels.forEach(function (p) {
+        p.hidden = false;
+        if (wide.matches) { if (p.classList.contains('is-active')) p.removeAttribute('inert'); else p.setAttribute('inert', ''); }
+        else p.removeAttribute('inert');
+      });
+      if (!wide.matches) setOpen(false);
+    };
+    layoutMode();
+    wide.addEventListener('change', layoutMode);
+
+    // Hover intent on the menu-bar item
+    mmLi.addEventListener('pointerenter', function (e) {
+      if (e.pointerType !== 'mouse' || !wide.matches) return;
+      clearTimeout(closeT);
+      if (!isOpen()) openT = setTimeout(function () { setOpen(true); }, INTENT);
+    });
+    mmLi.addEventListener('pointerleave', function (e) {
+      if (e.pointerType !== 'mouse' || !wide.matches) return;
+      clearTimeout(openT);
+      closeT = setTimeout(function () { setOpen(false); }, GRACE);
+    });
+    // Section switching with the same intent delay; reaching the panel cancels a pending switch
+    secLinks.forEach(function (l) {
+      l.addEventListener('pointerenter', function (e) {
+        if (e.pointerType !== 'mouse' || !wide.matches) return;
+        clearTimeout(secT);
+        secT = setTimeout(function () { activate(l.getAttribute('data-sec')); }, INTENT);
+      });
+      l.addEventListener('focus', function () { if (wide.matches) activate(l.getAttribute('data-sec')); });
+    });
+    mm.querySelectorAll('.mm-panels, .mm-preview').forEach(function (z) { z.addEventListener('pointerenter', function () { clearTimeout(secT); }); });
+    mm.querySelectorAll('.mm-item').forEach(function (a) {
+      a.addEventListener('pointerenter', function () { if (wide.matches) showPreview(a); });
+      a.addEventListener('focus', function () { if (wide.matches) showPreview(a); });
+    });
+    // Warm the thumbnails once the page is idle
+    (window.requestIdleCallback || function (f) { setTimeout(f, 1500); })(preload);
+
+    // Chevron button: tap or keyboard
+    if (subBtn) subBtn.addEventListener('click', function () {
+      var open = !isOpen(); setOpen(open);
+      if (open && wide.matches) { var a = mm.querySelector('.mm-sec.is-active'); if (a) a.focus(); }
+    });
+    if (topLink) topLink.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown' && wide.matches) { e.preventDefault(); setOpen(true); var a = mm.querySelector('.mm-sec.is-active'); if (a) a.focus(); }
+    });
+    // Keyboard inside the menu
+    mm.addEventListener('keydown', function (e) {
+      if (!wide.matches) return;
+      var t = e.target, list, i;
+      if (t.classList.contains('mm-sec')) {
+        i = secLinks.indexOf(t);
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); secLinks[(i + (e.key === 'ArrowDown' ? 1 : secLinks.length - 1)) % secLinks.length].focus(); }
+        else if (e.key === 'ArrowRight') { var f = mm.querySelector('.mm-panel.is-active a'); if (f) { e.preventDefault(); f.focus(); } }
+      } else if (t.closest('.mm-panel')) {
+        list = [].slice.call(t.closest('.mm-panel').querySelectorAll('a'));
+        i = list.indexOf(t);
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); list[(i + (e.key === 'ArrowDown' ? 1 : list.length - 1)) % list.length].focus(); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); var s = mm.querySelector('.mm-sec.is-active'); if (s) s.focus(); }
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && isOpen()) { setOpen(false); (wide.matches && topLink ? topLink : subBtn).focus(); }
+    });
+    // Close when focus or a click leaves the menu
+    mmLi.addEventListener('focusout', function (e) { if (wide.matches && !mmLi.contains(e.relatedTarget)) setOpen(false); });
+    document.addEventListener('click', function (e) { if (!mmLi.contains(e.target)) setOpen(false); });
+
+    // Small screens: each section opens as an accordion
+    mm.querySelectorAll('.mm-acc').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var p = document.getElementById(b.getAttribute('aria-controls'));
+        var open = b.getAttribute('aria-expanded') !== 'true';
+        b.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (p) p.classList.toggle('is-exp', open);
+      });
+    });
   }
-  subs.forEach(function (li) {
-    var b = li.querySelector('.sub-toggle');
-    if (!b) return;
-    b.addEventListener('click', function () { setSub(li, !li.classList.contains('is-open')); });
-    li.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && li.classList.contains('is-open')) { setSub(li, false); b.focus(); }
-    });
-  });
-  document.addEventListener('click', function (e) {
-    subs.forEach(function (li) { if (!li.contains(e.target)) setSub(li, false); });
-  });
-
-
-
-  /* Solutions menu on small screens: each brand opens its own product list */
-  document.querySelectorAll('.sn-toggle').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var li = b.closest('.sn-item');
-      var open = !li.classList.contains('is-open');
-      li.classList.toggle('is-open', open);
-      b.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-  });
 
   /* Scroll reveal: elements fade up once as they enter view */
   var reveals = document.querySelectorAll('[data-reveal]');
