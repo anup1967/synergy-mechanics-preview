@@ -296,21 +296,44 @@
     var conn = navigator.connection || {};
     var portrait = window.matchMedia('(max-width: 760px) and (orientation: portrait)');
     var small = window.matchMedia('(max-width: 1100px)');
+    /* Network tiers: very slow or Data Saver = still frame only; weak = light 30 fps version.
+       Browsers without the Network Information API (Safari) are covered by the stall check below. */
+    function netTier() {
+      var et = conn.effectiveType || '';
+      if (conn.saveData || /^(slow-2g|2g)$/.test(et)) return 'none';
+      if (et === '3g' || (conn.downlink && conn.downlink < 2.5)) return 'lite';
+      return 'full';
+    }
+    function liteSrc(v) { return portrait.matches ? v.dataset.srcLite : (v.dataset.srcLiteL || v.dataset.srcLite); }
     function pick(v) {
       var d = v.dataset;
+      if (netTier() === 'lite' && liteSrc(v)) return liteSrc(v);
       if (portrait.matches && d.srcP) return d.srcP;
       var px = window.innerWidth * (window.devicePixelRatio || 1);
-      if ((small.matches || px <= 1100 || conn.saveData || /(^|-)(2g|3g)$/.test(conn.effectiveType || '')) && d.srcSm) return d.srcSm;
+      if ((small.matches || px <= 1100) && d.srcSm) return d.srcSm;
       return d.src;
     }
     function fail(v) { if (v.parentNode) v.parentNode.classList.add('no-video'); }
     function ready(v) { v.classList.add('is-ready'); if (v.parentNode) v.parentNode.classList.remove('no-video'); }
+    /* If the first frame has not arrived in a few seconds, drop to the light version; if that
+       also stalls, keep the still frame (it drifts slowly, so the section never looks broken). */
+    function watch(v) {
+      clearTimeout(v._t);
+      v._t = setTimeout(function () {
+        if (v.classList.contains('is-ready') || root.getAttribute('data-motion') === 'paused') return;
+        var lite = liteSrc(v);
+        if (lite && v.getAttribute('src') !== lite) {
+          v.setAttribute('src', lite); v.load(); play(v); watch(v);
+        } else { fail(v); }
+      }, v.getAttribute('src') === liteSrc(v) ? 12000 : 3000);
+    }
     function load(v) {
       if (v.getAttribute('src')) return;
+      if (netTier() === 'none') { fail(v); return; }
       v.setAttribute('src', pick(v));
       v.preload = 'auto';
       v.load();
-      setTimeout(function () { if (!v.classList.contains('is-ready') && root.getAttribute('data-motion') !== 'paused') fail(v); }, 7000);
+      watch(v);
     }
     function play(v) {
       var p = v.play();
@@ -326,7 +349,7 @@
     var visible = [];
     function sync(v) {
       var on = visible.indexOf(v) >= 0 && root.getAttribute('data-motion') !== 'paused';
-      if (on) { load(v); play(v); } else if (v.getAttribute('src')) { v.pause(); }
+      if (on) { load(v); if (v.getAttribute('src')) play(v); } else if (v.getAttribute('src')) { v.pause(); }
     }
     if (!('IntersectionObserver' in window)) { vids.forEach(function (v) { visible.push(v); sync(v); }); return; }
     var io = new IntersectionObserver(function (entries) {
@@ -865,20 +888,63 @@
   }
 })();
 
-/* Garba video: nothing loads until the visitor presses play; the video opens in a dialog with sound. */
+/* Garba video: nothing loads until the visitor presses play; the video opens in a dialog with sound.
+   Three versions (1080p, 720p, 480p): phones and weak connections start smaller, and if playback
+   stalls the player steps down to the next version and carries on from the same moment. */
 (function () {
   var btn = document.querySelector('[data-video-open]'), dlg = document.querySelector('[data-video-modal]');
   if (!btn || !dlg) return;
   var video = dlg.querySelector('video'), closeBtn = dlg.querySelector('[data-video-close]');
+  var status = dlg.querySelector('.vmodal-status'), msg = dlg.querySelector('.vmsg');
   var canDialog = typeof dlg.showModal === 'function';
+  var tiers = [btn.getAttribute('data-video-open'), btn.getAttribute('data-video-720'), btn.getAttribute('data-video-480')].filter(Boolean);
+  var tier = 0, stallT = 0, started = false;
+  function startTier() {
+    var c = navigator.connection || {}, et = c.effectiveType || '';
+    if (c.saveData || /^(slow-2g|2g|3g)$/.test(et) || (c.downlink && c.downlink < 2)) return tiers.length - 1;
+    var px = Math.max(window.innerWidth, window.innerHeight) * (window.devicePixelRatio || 1);
+    if (window.innerWidth <= 900 || px < 1700 || (c.downlink && c.downlink < 6)) return Math.min(1, tiers.length - 1);
+    return 0;
+  }
+  function setStatus(state, text) {
+    dlg.classList.toggle('is-buffering', state === 'buffering');
+    dlg.classList.toggle('is-error', state === 'error');
+    msg.textContent = text || '';
+  }
+  function use(k, at) {
+    tier = k; video.src = tiers[k];
+    if (at) video.addEventListener('loadedmetadata', function f() { video.removeEventListener('loadedmetadata', f); try { video.currentTime = at; } catch (e) {} });
+    var p = video.play(); if (p && p.catch) p.catch(function () {});
+  }
+  function stepDown() {
+    if (tier < tiers.length - 1) { use(tier + 1, video.currentTime || 0); armStall(); return true; }
+    return false;
+  }
+  var waitSince = 0;
+  function armStall() {
+    clearTimeout(stallT);
+    if (!waitSince) waitSince = Date.now();
+    stallT = setTimeout(function () {
+      if (!dlg.hasAttribute('open') || (!video.paused && video.readyState >= 3)) return;
+      if (stepDown()) return;
+      if (Date.now() - waitSince < 25000) { setStatus('buffering', 'Slow connection. The video is still loading…'); armStall(); }
+      else setStatus('error', 'The video is taking a long time to load. Check your connection, or try again.');
+    }, started ? 6000 : 4000);
+  }
+  video.addEventListener('waiting', function () { if (dlg.hasAttribute('open')) { setStatus('buffering'); armStall(); } });
+  video.addEventListener('playing', function () { started = true; waitSince = 0; clearTimeout(stallT); setStatus(''); });
+  video.addEventListener('canplay', function () { if (!video.paused) setStatus(''); });
+  video.addEventListener('error', function () { if (dlg.hasAttribute('open') && video.getAttribute('src') && !stepDown()) setStatus('error', 'The video could not load. Check your connection, or try again.'); });
+  status.addEventListener('click', function () { if (dlg.classList.contains('is-error')) { waitSince = 0; setStatus('buffering'); use(tiers.length - 1, video.currentTime || 0); armStall(); } });
   function open() {
-    video.src = btn.getAttribute('data-video-open');
+    started = false; waitSince = 0; setStatus('buffering');
     if (canDialog) dlg.showModal(); else { dlg.setAttribute('open', ''); dlg.classList.add('is-fallback'); }
     document.documentElement.classList.add('modal-open');
     closeBtn.focus();
-    var p = video.play(); if (p && p.catch) p.catch(function () {});
+    use(startTier()); armStall();
   }
   function close() {
+    clearTimeout(stallT); setStatus('');
     video.pause(); video.currentTime = 0; video.removeAttribute('src'); video.load();
     if (canDialog && dlg.open) dlg.close(); else { dlg.removeAttribute('open'); dlg.classList.remove('is-fallback'); }
     document.documentElement.classList.remove('modal-open');
