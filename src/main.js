@@ -190,7 +190,7 @@
       var d = v.dataset;
       if (portrait.matches && d.srcP) return d.srcP;
       var px = window.innerWidth * (window.devicePixelRatio || 1);
-      if ((small.matches || px <= 1600 || conn.saveData || /(^|-)(2g|3g)$/.test(conn.effectiveType || '')) && d.srcSm) return d.srcSm;
+      if ((small.matches || px <= 1100 || conn.saveData || /(^|-)(2g|3g)$/.test(conn.effectiveType || '')) && d.srcSm) return d.srcSm;
       return d.src;
     }
     function fail(v) { if (v.parentNode) v.parentNode.classList.add('no-video'); }

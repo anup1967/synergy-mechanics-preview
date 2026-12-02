@@ -2596,3 +2596,4 @@ html[data-motion="paused"] .bg-video.no-video::before { animation-play-state: pa
   .bg-cta::after { background: rgba(9,43,49,.76); }
   .video-head .bg-video::after { background: rgba(9,43,49,.76); }
 }
+@media (max-width: 760px) { .bg-hero::after { background: linear-gradient(180deg, rgba(9,43,49,.82), rgba(9,43,49,.6) 50%, rgba(9,43,49,.84)); } }
