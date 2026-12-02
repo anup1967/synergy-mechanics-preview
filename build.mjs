@@ -24,6 +24,11 @@ const products = readdirSync(join(ROOT, 'content/products'))
   .map((f) => read(`content/products/${f}`));
 
 const brandData = read('content/brands.json');
+const sections = brandData.sections;
+const sani = read('content/sanisure.json');
+const roshni = read('content/roshni.json');
+const roshniOn = roshni.items.filter((i) => i.enabled);
+const roshniItem = (id) => roshniOn.find((i) => i.id === id);
 import { createHash } from 'node:crypto';
 const assetVer = createHash('md5').update(readFileSync(join(ROOT, 'src/main.css'))).update(readFileSync(join(ROOT, 'src/main.js'))).update(readFileSync(join(ROOT, 'src/flag.js'))).digest('hex').slice(0, 8);
 const faq = read('content/faq.json');
@@ -62,6 +67,7 @@ function pendingBlock(list) {
     .join('')}</ul></section>`;
 }
 
+const clean = (arr) => (arr || []).filter((i) => !isPending(i)).map(textOf);
 const pendingIn = (sections) => sections.flatMap((s) => (s.items || []).filter(isPending));
 
 const url = (path) => `${site.domain}${path}`;
@@ -72,18 +78,20 @@ const fallbackText = `email ${site.contact.email} or call ${phonesText}.`;
 function layout({ path, title, description, body, noindex = false, ogTitle, extraHead = '', current = '' }) {
   const fullTitle = path === '/' ? `${site.name} | ${site.tagline}` : `${title} | ${site.name}`;
   const robots = PREVIEW || noindex ? '<meta name="robots" content="noindex,nofollow">' : '';
-  const snList = (p) => (['pharma-grade-tubing', 'hose-assemblies'].includes(p.slug) ? clean(p.materials) : clean(p.options)).filter((t) => t.length <= 36).slice(0, 6);
-  const snFam = (p) => `<li><a class="sn-fam" href="/solutions/${p.slug}/"><span class="sn-thumb"><img ${imgAttrs(productImage(p.slug), '96px')} alt="" width="96" height="72" loading="lazy" decoding="async"></span><span class="sn-ft"><b>${esc(p.title)}</b><em>${esc(p.lead)}</em></span></a><ul class="sn-mats">${snList(p).map((t) => `<li><a href="/solutions/${p.slug}/">${esc(t)}</a></li>`).join('')}</ul></li>`;
-  const snItem = (name, kicker, href, fams, allLabel, web) => `<li class="sn-item"><a class="sn-link" href="${href}"><b>${esc(name)}</b><small>${esc(kicker)}</small></a><button class="sn-toggle" type="button" aria-expanded="false" aria-label="Show ${esc(name)} products"><span aria-hidden="true"></span></button><div class="sn-panel"><p class="sn-title">${esc(name)} products</p><ul class="sn-fams">${fams.map(snFam).join('')}</ul><a class="sn-all" href="${href}">${esc(allLabel)} <span aria-hidden="true">→</span></a>${web ? extLink(web, 'sn-ext') : ''}</div></li>`;
+  const snProd = (c) => `<li${c.range === 'sanisure' && !c.concept ? ' class="is-opaque"' : ''}><a class="sn-fam" href="${c.url}"><span class="sn-thumb"><img ${imgAttrs(c.image, '96px')} alt="" width="96" height="72" loading="lazy" decoding="async"></span><span class="sn-ft"><b>${esc(c.menu)}</b><em>${esc(c.lead)}</em></span></a></li>`;
+  const snItem = (sec) => {
+    const its = sectionItems(sec);
+    return `<li class="sn-item sn-${sec.slug}"><a class="sn-link" href="/solutions/#${sec.id}"><b>${esc(sec.name)}</b><small>Section ${sec.letter}${sec.kicker ? ` · ${esc(sec.kicker)}` : ''}</small></a><button class="sn-toggle" type="button" aria-expanded="false" aria-label="Show ${esc(sec.name)} products"><span aria-hidden="true"></span></button><div class="sn-panel"><p class="sn-title">Section ${sec.letter} · ${esc(sec.name)}${its.length ? ' products' : ''}</p>${its.length ? `<ul class="sn-fams${its.length > 4 ? ' sn-fams-2' : ''}">${its.map(snProd).join('')}</ul>` : `<p class="sn-only">${esc(sec.name)}</p>`}<a class="sn-all" href="/solutions/#${sec.id}">Open Section ${sec.letter} <span aria-hidden="true">→</span></a>${sec.website ? extLink(sec.website, 'sn-ext') : ''}</div></li>`;
+  };
   const menu = `<div class="subnav" id="subnav-solutions" data-subnav>
-        <div class="sn-col"><ul class="sn-list">${brandData.brands.map((b) => snItem(b.name, b.kicker, `/solutions/${b.slug}/`, b.families.map((x) => bySlug[x]), `See all ${b.name}`, b.website)).join('')}</ul><a class="sn-allsol" href="/solutions/">All solutions <span aria-hidden="true">→</span></a></div>
+        <div class="sn-col"><p class="sn-company"><b>${esc(brandData.company.short)}</b><span>${esc(brandData.company.name)}</span></p><ul class="sn-list">${sections.map(snItem).join('')}</ul><a class="sn-allsol" href="/solutions/">All solutions <span aria-hidden="true">→</span></a></div>
       </div>`;
   const nav = site.nav
     .map((n) => n.href === '/solutions/'
       ? `<li class="has-sub" data-has-sub><a href="${n.href}"${current === n.href ? ' aria-current="page"' : ''}>${esc(n.label)}</a><button class="sub-toggle" type="button" aria-expanded="false" aria-controls="subnav-solutions" aria-label="Show ${esc(n.label)} menu"><span aria-hidden="true"></span></button>${menu}</li>`
       : `<li><a href="${n.href}"${current === n.href ? ' aria-current="page"' : ''}>${esc(n.label)}</a></li>`)
     .join('');
-  const solLinks = brandData.brands.map((b) => `<li><a href="/solutions/${b.slug}/">${esc(b.name)}</a></li>`).join('') + products.map((p) => `<li><a href="/solutions/${p.slug}/">${esc(p.title)}</a></li>`).join('');
+  const solLinks = products.map((p) => `<li><a href="/solutions/${p.slug}/">${esc(p.title)}</a></li>`).join('') + `<li><a href="/solutions/sanisure-usa/">SaniSure single-use technologies</a></li>`;
   const turnstile = site.turnstileSiteKey && path === '/contact/' ? '<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>' : '';
 
   return `<!doctype html>
@@ -128,6 +136,16 @@ ${PREVIEW ? '<div class="preview-bar">Preview build. Dashed items are waiting fo
 <header class="site-header">
   <div class="wrap header-row">
     <a class="brand" href="/" aria-label="Synergy Mechanics home">${logoSvg()}</a>
+    <div class="hsearch" data-search>
+      <a class="hsearch-toggle" href="/search/" aria-label="Search the site" aria-expanded="false" aria-controls="hsearch-panel" data-search-toggle><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>
+      <form class="hsearch-panel" id="hsearch-panel" role="search" action="/search/" method="get" hidden>
+        <label class="sr-only" for="hsearch-q">Search products and pages</label>
+        <input id="hsearch-q" name="q" type="search" placeholder="Search products and pages" autocomplete="off" data-search-q>
+        <button class="btn btn-small" type="submit">Search</button>
+        <p class="sr-only" aria-live="polite" data-search-status></p>
+        <ul class="hsearch-results" data-search-results></ul>
+      </form>
+    </div>
     <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="nav" id="site-nav" aria-label="Main">
       <ul class="nav-list">${nav}</ul>
@@ -155,10 +173,11 @@ ${body}
         <ul>
           <li><a href="/about/">About</a></li>
           <li><a href="/quality-support/">Quality and support</a></li>
-          <li><a href="/downloads/">Downloads</a></li>
-          <li><a href="/inclusion/">Inclusion and community</a></li>
+          <li><a href="/custom-orders/">Custom orders</a></li>
+          <li><a href="/resources/">Resources</a></li>
+          <li><a href="/roshni-foundation/">Roshni Foundation</a></li>
           <li><a href="/contact/">Contact</a></li>
-          <li>${extLink({ url: brandData.brands.find((x) => x.website).website.url, label: 'SaniSure website' })}</li>
+          <li>${extLink({ url: sani.website.url, label: 'SaniSure website' })}</li>
         </ul>
       </div>
       <div>
@@ -224,13 +243,23 @@ const ogFor = (path) => {
   return existsSync(join(ROOT, 'public/og', `${key}.jpg`)) ? `/og/${key}.jpg` : '/og/home.jpg';
 };
 // Responsive images: when a smaller variant (-480 or -800) exists next to an image, offer both
+const diskPath = (src) => (src.startsWith('/images/roshni/') ? join(ROOT, 'media-private/roshni', src.slice('/images/roshni/'.length)) : join(ROOT, 'public', src));
+const webpWidth = (src) => {
+  try {
+    const b = readFileSync(diskPath(src)); const t = b.toString('ascii', 12, 16);
+    if (t === 'VP8X') return 1 + b.readUIntLE(24, 3);
+    if (t === 'VP8 ') return b.readUInt16LE(26) & 0x3fff;
+    if (t === 'VP8L') return 1 + (b.readUInt32LE(21) & 0x3fff);
+  } catch (e) { /* not a webp on disk */ }
+  return 1200;
+};
 const imgAttrs = (src, sizes) => {
   const m = /^(.*)\.webp$/.exec(src || '');
   if (m) {
     for (const w of [480, 800]) {
       const small = `${m[1]}-${w}.webp`;
-      if (existsSync(join(ROOT, 'public', small))) {
-        const full = src.includes('/factory/') ? 1600 : (src.includes('/solutions/') ? 1536 : 1200);
+      if (existsSync(diskPath(small))) {
+        const full = webpWidth(src);
         return `src="${esc(src)}" srcset="${esc(small)} ${w}w, ${esc(src)} ${full}w" sizes="${sizes}"`;
       }
     }
@@ -247,15 +276,23 @@ const photoGallery = (slug) => { const g = media.gallery[slug]; return g && g.le
 const bgPhoto = (key, cls = '') => `<div class="bg-photo ${cls}" aria-hidden="true"><img ${imgAttrs(media.backgrounds[key], '100vw')} alt="" loading="lazy" decoding="async"></div>`;
 const photoBand = (key, kicker, text) => `<section class="photo-band" aria-label="${esc(kicker)}">${bgPhoto(key)}<div class="wrap"><p class="kicker">${esc(kicker)}</p><p class="pb-text">${esc(text)}</p></div></section>`;
 
-/* ---------- fluid path (order: prepare, move, carry, join, connect) ---------- */
-const pathOrder = ['mixing', 'pumps-pump-tubing', 'pharma-grade-tubing', 'synsil-silicone-tubing', 'gaskets-fittings', 'hose-assemblies'];
+/* ---------- catalogue: SynSil product pages (Section A) and SaniSure items (Section B) ---------- */
 const bySlug = Object.fromEntries(products.map((p) => [p.slug, p]));
-const iconFor = (p) => icons[p.art] || '';
+const synsilSec = sections.find((x) => x.slug === 'synsil');
+const synsilItems = synsilSec.products.map((slug) => bySlug[slug]).map((p) => ({
+  enq: p.slug, url: `/solutions/${p.slug}/`, title: p.title, menu: p.menuLabel, lead: p.lead, image: productImage(p.slug), concept: !isPhoto(p.slug),
+  brand: 'SynSil', range: 'synsil', kw: [p.title, p.lead, ...clean(p.materials), ...clean(p.options), ...clean(p.applications)].join(' ')
+}));
+const saniItems = sani.items.map((i) => ({
+  enq: i.enq, id: i.id, url: `/solutions/sanisure-usa/#${i.id}`, title: i.full || i.name, menu: i.name, lead: i.tagline, image: i.image, concept: !!i.concept,
+  brand: 'SaniSure', range: 'sanisure', kw: [i.name, i.full || '', i.tagline, i.text, ...(i.spec ? i.spec.list : [])].join(' ')
+}));
+const catalog = [...synsilItems, ...saniItems];
+const sectionItems = (sec) => (sec.slug === 'synsil' ? synsilItems : sec.slug === 'sanisure-usa' ? saniItems : []);
 
 function pathDiagram() {
-  const nodes = pathOrder
-    .map((slug) => bySlug[slug])
-    .map((p) => `<li><a href="/solutions/${p.slug}/"><span class="node">${iconFor(p)}</span><span class="label">${esc(p.short)}</span></a></li>`)
+  const nodes = home.path.steps
+    .map((st) => `<li><a href="${st.href}"><span class="node">${icons[st.art] || ''}</span><span class="label">${esc(st.label)}</span></a></li>`)
     .join('');
   return `<ol class="path" aria-label="Solution families, shown in the order they appear along a typical fluid path">
     <svg class="path-ribbon path-ribbon-wide" viewBox="0 0 1200 92" preserveAspectRatio="none" aria-hidden="true" focusable="false">
@@ -308,47 +345,33 @@ const customSection = (compact = false) => { const c = home.custom; return `<sec
       <h2 id="custom-h${compact ? '2' : ''}">${esc(c.heading)}</h2>
       <p class="lead">${esc(c.text)}</p>
       <ul class="chips">${c.chips.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
-      <div class="actions"><a class="btn" href="/contact/?product=custom">${esc(c.button)}</a></div>
+      <div class="actions"><a class="btn" href="/custom-orders/">${esc(c.button)}</a></div>
       ${compact ? `<p class="custom-note">${esc(c.note)}</p>` : ''}
     </div>
     <ol class="steps" data-reveal>${c.steps.map((x, i) => `<li><span>${i + 1}</span>${esc(x)}</li>`).join('')}</ol>
   </div>
 </section>`; };
 
-const catOf = { 'pharma-grade-tubing': 'tubing', 'synsil-silicone-tubing': 'tubing', 'mixing': 'mixing', 'pumps-pump-tubing': 'pumps', 'gaskets-fittings': 'fittings', 'hose-assemblies': 'fittings' };
-const brandOf = (slug) => (brandData.brands.find((b) => b.families.includes(slug)) || { name: 'Synergy Mechanics' }).name;
-const clean = (arr) => (arr || []).filter((i) => !isPending(i)).map(textOf);
-const productTile = (p, i) => {
-  const tags = clean(p.materials).filter((t) => t.length <= 26).slice(0, 3);
-  const kw = [p.title, p.lead, brandOf(p.slug), ...clean(p.materials), ...clean(p.options), ...clean(p.applications)].join(' ').toLowerCase();
-  return `<li class="ptile" data-cat="${catOf[p.slug] || 'other'}" data-kw="${esc(kw)}" style="--i:${i}">
-    <a class="ptile-media" href="/solutions/${p.slug}/" tabindex="-1" aria-hidden="true"><img ${imgAttrs(productImage(p.slug), '(max-width: 600px) 36vw, (max-width: 1000px) 45vw, 380px')} alt="" loading="lazy" decoding="async"></a>
+const productTile = (c, i) => `<li class="ptile${c.range === 'sanisure' && !c.concept ? ' is-opaque' : ''}" data-cat="${c.range}" data-kw="${esc(c.kw.toLowerCase())}" style="--i:${i}">
+    <a class="ptile-media" href="${c.url}" tabindex="-1" aria-hidden="true"><img ${imgAttrs(c.image, '(max-width: 600px) 36vw, (max-width: 1000px) 45vw, 300px')} alt="" loading="lazy" decoding="async"></a>
     <div class="ptile-body">
-      <p class="ptile-brand">${esc(brandOf(p.slug))}</p>
-      <h3><a href="/solutions/${p.slug}/">${esc(p.title)}</a></h3>
-      <p>${esc(p.lead)}</p>
-      ${tags.length ? `<ul class="ptile-tags">${tags.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
-      <div class="ptile-actions"><a class="ptile-link" href="/solutions/${p.slug}/">View details <span aria-hidden="true">→</span></a><a class="ptile-enq nojs-only" href="/contact/?product=${esc(p.slug)}">Enquire</a>${enqBtn(p.slug, 'ptile-enq')}</div>
+      <p class="ptile-brand">${esc(c.brand)}</p>
+      <h3><a href="${c.url}">${esc(c.title)}</a></h3>
+      <p>${esc(c.lead)}</p>
+      <div class="ptile-actions"><a class="ptile-link" href="${c.url}">View details<span class="sr-only"> of ${esc(c.title)}</span> <span aria-hidden="true">→</span></a><a class="ptile-enq nojs-only" href="/contact/?product=${esc(c.enq)}">Enquire</a>${enqBtn(c.enq, 'ptile-enq')}</div>
     </div></li>`;
-};
-
-const brochureCard = () => `<div class="brochure-card" data-reveal>
-  <svg class="bc-doc" viewBox="0 0 120 150" aria-hidden="true" focusable="false"><defs><linearGradient id="bc-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6f8f8a"/><stop offset="1" stop-color="#d1ddd7"/></linearGradient></defs><g class="bc-back"><rect x="26" y="14" width="78" height="108" rx="8" fill="#e4eae7"/></g><g class="bc-front"><rect x="14" y="22" width="78" height="108" rx="8" fill="url(#bc-g)"/><circle cx="53" cy="62" r="17" fill="none" stroke="#fff" stroke-width="3" opacity=".9"/><ellipse cx="53" cy="62" rx="7" ry="17" fill="none" stroke="#d1ddd7" stroke-width="3"/><rect x="28" y="96" width="50" height="5" rx="2.5" fill="#fff" opacity=".9"/><rect x="28" y="108" width="34" height="5" rx="2.5" fill="#fff" opacity=".6"/></g></svg>
-  <div class="bc-copy"><p class="kicker">Brochure</p><h3>${esc(dl.brochure.title)}</h3><p>${esc(brochureReady ? dl.brochure.text : dl.brochure.soon)}</p></div>
-  <a class="btn" href="/downloads/#brochure">${brochureReady ? 'Get the brochure' : 'Request the brochure'}</a>
-</div>`;
-const guideCard = (p) => `<li class="gcard" data-slug="${esc(p.slug)}" hidden>
-    <a class="gcard-media" href="/solutions/${p.slug}/" tabindex="-1" aria-hidden="true"><img ${imgAttrs(productImage(p.slug), '(max-width: 600px) 40vw, 300px')} alt="" loading="lazy" decoding="async"></a>
-    <div class="gcard-body"><p class="gcard-brand">${esc(brandOf(p.slug))}</p><h5><a href="/solutions/${p.slug}/">${esc(p.title)}</a></h5><p class="gcard-why" data-why></p><ul class="gcard-extra" data-extra></ul>
-    <div class="gcard-actions"><a class="ptile-link" href="/solutions/${p.slug}/">View details <span aria-hidden="true">→</span></a>${enqBtn(p.slug, 'ptile-enq')}</div></div></li>`;
+const guideCard = (c) => `<li class="gcard${c.range === 'sanisure' && !c.concept ? ' is-opaque' : ''}" data-slug="${esc(c.enq)}" hidden>
+    <a class="gcard-media" href="${c.url}" tabindex="-1" aria-hidden="true"><img ${imgAttrs(c.image, '(max-width: 600px) 40vw, 300px')} alt="" loading="lazy" decoding="async"></a>
+    <div class="gcard-body"><p class="gcard-brand">${esc(c.brand)}</p><h5><a href="${c.url}">${esc(c.title)}</a></h5><p class="gcard-why" data-why></p><ul class="gcard-extra" data-extra></ul>
+    <div class="gcard-actions"><a class="ptile-link" href="${c.url}">View details<span class="sr-only"> of ${esc(c.title)}</span> <span aria-hidden="true">→</span></a>${enqBtn(c.enq, 'ptile-enq')}</div></div></li>`;
 const guideBlock = () => `<div class="guide" data-guide hidden aria-labelledby="guide-h">
     <div class="guide-head"><p class="kicker">${esc(guide.kicker)}</p><h3 id="guide-h">${esc(guide.heading)}</h3><p>${esc(guide.text)}</p></div>
     <ol class="guide-dots" aria-hidden="true">${guide.questions.map((q, i) => `<li${i === 0 ? ' class="is-on"' : ''}></li>`).join('')}</ol>
     <form class="guide-form" novalidate>${guide.questions.map((q, i) => `<fieldset class="guide-step" data-step="${i}"${i ? ' hidden' : ''}><legend tabindex="-1">${esc(q.q)}</legend><div class="guide-options">${q.options.map((o) => `<label class="guide-opt"><input type="radio" name="${esc(q.id)}" value="${esc(o.v)}"><span class="guide-opt-l">${esc(o.l)}</span>${o.hint ? `<small>${esc(o.hint)}</small>` : ''}</label>`).join('')}</div></fieldset>`).join('')}</form>
     <div class="guide-nav"><button type="button" class="guide-link" data-guide-back hidden>← Back</button><span class="guide-count" data-guide-count>Question 1 of ${guide.questions.length}</span></div>
-    <div class="guide-result" data-guide-result hidden tabindex="-1" aria-live="polite"><h4>Our suggestion</h4><ul class="gcards">${products.map(guideCard).join('')}</ul>
+    <div class="guide-result" data-guide-result hidden tabindex="-1" aria-live="polite"><h4>Our suggestion</h4><ul class="gcards">${catalog.map(guideCard).join('')}</ul>
       <p class="guide-foot"><button type="button" class="guide-link" data-guide-restart>Start again</button><a class="guide-link" href="/contact/">Talk to our team</a></p></div>
-    <script type="application/json" data-guide-data>${JSON.stringify({ questions: guide.questions.map((q) => q.id), weights: guide.weights, why: guide.why, extra: guide.extra }).replace(/</g, '\\u003c')}</script>
+    <script type="application/json" data-guide-data>${JSON.stringify({ questions: guide.questions.map((q) => q.id), weights: guide.weights, why: guide.why, extra: guide.extra || {} }).replace(/</g, '\\u003c')}</script>
   </div>`;
 const productFinder = () => { const f = home.finder; return `<section class="finder section" id="products" aria-labelledby="finder-h">
   <div class="wrap">
@@ -356,12 +379,14 @@ const productFinder = () => { const f = home.finder; return `<section class="fin
     ${guideBlock()}
     <div class="finder-tools" data-finder-tools hidden>
       <label class="sr-only" for="finder-q">Search products</label>
-      <input id="finder-q" type="search" placeholder="Search: silicone, PFA, peristaltic, hose, clamp…" autocomplete="off" data-finder-q>
-      <div class="finder-chips" role="group" aria-label="Product categories">${f.cats.map(([v, l], i) => `<button type="button" class="chip${i === 0 ? ' is-on' : ''}" data-cat="${v}" aria-pressed="${i === 0}">${esc(l)}</button>`).join('')}<a class="chip chip-custom" href="#custom-orders">Custom order</a></div>
+      <input id="finder-q" type="search" placeholder="Search: silicone, PFA, hose, gasket, filling…" autocomplete="off" data-finder-q>
+      <div class="finder-chips" role="group" aria-label="Product categories">${f.cats.map(([v, l], i) => `<button type="button" class="chip${i === 0 ? ' is-on' : ''}" data-cat="${v}" aria-pressed="${i === 0}">${esc(l)}</button>`).join('')}<a class="chip chip-custom" href="/custom-orders/">Custom orders</a></div>
     </div>
-    <ul class="ptiles" data-ptiles>${products.map(productTile).join('')}</ul>
-    <p class="finder-empty" data-finder-empty hidden>No match yet. <a href="/contact/?product=custom">Tell us what you need</a>, we also take custom orders.</p>
-    ${brochureCard()}
+    <div class="ranges" data-ptiles>
+      <div class="range" data-range="synsil"><div class="range-head"><h3>SynSil™ range</h3><p>Made in our own cleanroom plant. <a href="/solutions/#section-a">Section A</a></p></div><ul class="ptiles">${synsilItems.map(productTile).join('')}</ul></div>
+      <div class="range" data-range="sanisure"><div class="range-head"><h3>SaniSure® range</h3><p>Single-use technologies from SaniSure USA. <a href="/solutions/#section-b">Section B</a></p></div><ul class="ptiles">${saniItems.map(productTile).join('')}</ul></div>
+    </div>
+    <p class="finder-empty" data-finder-empty hidden>No match yet. <a href="/contact/?product=custom">Tell us what you need</a>. We also take custom orders.</p>
   </div>
 </section>`; };
 const statsBand = () => `<section class="stats" aria-label="Synergy Mechanics at a glance"><div class="wrap"><ul class="stats-grid">${home.stats.map((s) => `<li><span class="stat-num"><b data-count="${s.value}">${s.value}</b>${esc(s.suffix)}</span><span class="stat-label">${esc(s.label)}</span></li>`).join('')}</ul></div></section>`;
@@ -372,7 +397,7 @@ const trustedSection = () => { const t = home.trusted; const list = t.names.map(
   <div class="marquee" aria-label="${esc(list.map((c) => c.name).join(', '))}"><ul class="marquee-track">${list.map((c) => item(c, false)).join('')}${list.map((c) => item(c, true)).join('')}</ul></div></section>`; };
 const missionVision = () => `<div class="mv"><article><h3>${esc(home.mission.title)}</h3><p>${esc(home.mission.text)}</p></article><article><h3>${esc(home.vision.title)}</h3><p>${esc(home.vision.text)}</p></article></div>`;
 
-const enqTitles = Object.fromEntries(products.map((p) => [p.slug, p.title.replace('™', '')]));
+const enqTitles = Object.fromEntries(catalog.map((c) => [c.enq, c.title.replace(/[™®]/g, '')]));
 const enqBtn = (slug, cls = '') => `<button type="button" class="enq-btn js-only ${cls}" data-enq-add="${esc(slug)}" aria-pressed="false"><span class="enq-plus" aria-hidden="true">+</span><span class="enq-label">Add to enquiry</span></button>`;
 const faqSection = () => `<section class="faq section" id="faq" aria-labelledby="faq-h"><div class="wrap faq-grid">
   <div class="why-head" data-reveal><p class="kicker">FAQ</p><h2 id="faq-h">Questions, answered</h2><p class="lead">${esc(faq.intro)}</p></div>
@@ -410,50 +435,34 @@ const faqLd = () => `<script type="application/ld+json">${JSON.stringify({ '@con
 const out = [];
 const add = (path, html) => out.push({ path, html });
 
-const famList = (b) => b.families.map((slug) => bySlug[slug]);
-const brandColumn = (b) => {
-  const fams = famList(b);
-  return `<li class="brand-col brand-${b.slug}">
-    <a class="brand-col-media" href="/solutions/${b.slug}/" tabindex="-1" aria-hidden="true"><span class="brand-imgs">${fams.map((p) => `<img ${imgAttrs(productImage(p.slug), '(max-width: 760px) 45vw, 200px')} alt="" loading="eager" decoding="async">`).join('')}</span></a>
-    <div class="brand-col-body">
-      <p class="brand-kicker">${esc(b.kicker)}</p>
-      <h2><a href="/solutions/${b.slug}/">${esc(b.name)}</a></h2>
-      <p>${esc(b.short)}</p>
-      <ul class="brand-fams">${fams.map((p) => `<li><a href="/solutions/${p.slug}/">${esc(p.title)}</a></li>`).join('')}</ul>
-      <a class="btn brand-more" href="/solutions/${b.slug}/">See ${esc(b.name)} <span aria-hidden="true">→</span></a>${b.website ? extLink(b.website, 'brand-ext') : ''}
-    </div>
-  </li>`;
-};
-const alsoBlock = () => {
-  const a = brandData.also;
-  return `<section class="brand-also" aria-labelledby="also-h"><div><h2 id="also-h">${esc(a.heading)}</h2><p>${esc(a.text)}</p></div><ul>${a.families.map((slug) => `<li><a href="/solutions/${slug}/">${esc(bySlug[slug].title)} <span aria-hidden="true">→</span></a></li>`).join('')}</ul></section>`;
-};
-
-const brandStrip = () => `<section class="brandstrip section" aria-labelledby="brands-h"><div class="wrap">
-  <div class="why-head" data-reveal><p class="kicker">Solutions</p><h2 id="brands-h">Three brands, one fluid path</h2></div>
-  <ul class="bs-grid">${brandData.brands.map((b, i) => `<li class="bs-card" data-reveal style="--i:${i}"><p class="brand-kicker">${esc(b.kicker)}</p><h3><a href="/solutions/${b.slug}/">${esc(b.name)}</a></h3><p>${esc(b.short)}</p><ul class="bs-fams">${famList(b).map((p) => `<li><a href="/solutions/${p.slug}/">${esc(p.title)}</a></li>`).join('')}</ul><a class="bs-go" href="/solutions/${b.slug}/">See ${esc(b.name)} <span aria-hidden="true">→</span></a></li>`).join('')}</ul>
-</div></section>`;
-
 const incIcons = {
   heart: '<path d="M12 21s-7-4.6-9.3-9A5.3 5.3 0 0 1 12 6a5.3 5.3 0 0 1 9.3 6c-2.3 4.4-9.3 9-9.3 9z"/>',
   people: '<circle cx="9" cy="8" r="3.2"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.2c2.6.2 4.5 2 4.5 5.3"/>',
   spark: '<path d="M12 2l2.2 6.3L21 10l-6.8 1.7L12 18l-2.2-6.3L3 10l6.8-1.7z"/>'
 };
-const lightEmblem = (id = 'lt') => `<svg class="light" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><defs><radialGradient id="${id}-glow"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" stop-color="#e2e1da" stop-opacity=".55"/><stop offset="1" stop-color="#9db3ac" stop-opacity="0"/></radialGradient><radialGradient id="${id}-core" cx=".4" cy=".35"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#9db3ac"/></radialGradient></defs>
-<circle class="light-glow" cx="100" cy="100" r="96" fill="url(#${id}-glow)"/><circle class="light-wave lw1" cx="100" cy="100" r="40"/><circle class="light-wave lw2" cx="100" cy="100" r="40"/>
-<g class="light-rays">${Array.from({ length: 16 }, (_, i) => `<line x1="100" y1="${i % 2 ? 40 : 34}" x2="100" y2="${i % 2 ? 26 : 12}" transform="rotate(${i * 22.5} 100 100)"/>`).join('')}</g><circle cx="100" cy="100" r="26" fill="url(#${id}-core)"/></svg>`;
-const roshiniGlimpse = () => { const c = home.inclusion; const r = c.roshini; return `<section class="glimpse on-dark" id="inclusion" aria-labelledby="inc-h">
-  <div class="wrap glimpse-grid">
-    <div class="glimpse-light" aria-hidden="true">${lightEmblem('lg1')}</div>
+/* A captioned photograph. Use for content photos (each photo appears once on the site). */
+const photoFig = (ph, cls = '', sizes = '(max-width: 760px) 92vw, 560px', eager = false) => ph ? `<figure class="pfig ${cls}"><img ${imgAttrs(ph.src, sizes)} alt="${esc(ph.alt)}" loading="${eager ? 'eager' : 'lazy'}" decoding="async">${ph.caption ? `<figcaption>${esc(ph.caption)}</figcaption>` : ''}</figure>` : '';
+/* A dimmed background photograph (machines may appear only like this). */
+const bgImg = (src, cls = '') => `<div class="bg-photo ${cls}" aria-hidden="true"><img ${imgAttrs(src, '100vw')} alt="" loading="lazy" decoding="async"></div>`;
+/* Specification card in the style of the original site. */
+const specCard = (sp) => sp ? `<article class="spec-card"><h3>${esc(sp.title)}</h3><p>${esc(sp.intro)}</p><p class="spec-h">Specifications:</p><ul>${sp.list.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>${sp.applications ? `<p class="spec-h">Applications:</p><p>${esc(sp.applications)}</p>` : ''}</article>` : '';
+const roshniSrc = (it, key = 'file') => `/images/roshni/${it[key]}`;
+
+const homeInclusion = () => {
+  const c = home.inclusion.home;
+  const ph = roshniItem('roshni-01') || roshniItem('roshni-03');
+  return `<section class="glimpse on-dark" id="inclusion" aria-labelledby="inc-h">
+  <div class="wrap glimpse-grid${ph ? ' has-photo' : ''}">
+    ${ph ? `<figure class="glimpse-photo" data-reveal><img ${imgAttrs(roshniSrc(ph), '(max-width: 900px) 92vw, 600px')} alt="${esc(ph.alt)}" loading="lazy" decoding="async"></figure>` : ''}
     <div class="glimpse-copy" data-reveal>
       <p class="kicker">${esc(c.kicker)}</p>
-      <h2 id="inc-h">${esc(c.heading)} <em>${esc(c.headingEm)}</em></h2>
-      <p class="glimpse-text">Our team volunteers with <b>${esc(r.name)}</b> in ${esc(r.place)}. Roshini means “light”, and its work is rooted in patience, dignity and belief in every individual's potential.</p>
-      <div class="glimpse-meta"><span class="roshini-badge">${esc(r.founded)}</span><span class="glimpse-note">${esc(c.engage.closing)}</span></div>
-      <div class="actions"><a class="btn" href="/inclusion/">Meet Roshini Foundation <span aria-hidden="true">→</span></a></div>
+      <h2 id="inc-h">${esc(c.heading)}</h2>
+      <p class="glimpse-text">${esc(c.text)}</p>
+      <div class="actions"><a class="btn" href="/roshni-foundation/">${esc(c.link)} <span aria-hidden="true">→</span></a></div>
     </div>
   </div>
-</section>`; };
+</section>`;
+};
 const aboutCompact = () => `<section class="about-compact section" aria-labelledby="about-h"><div class="wrap ac-grid">
   <div data-reveal><p class="kicker">About us</p><h2 id="about-h">${esc(home.about.heading)}</h2><div class="actions"><a class="btn btn-ghost" href="/about/">${esc(home.about.link)}</a></div></div>
   ${missionVision()}
@@ -479,7 +488,7 @@ add('/', layout({
         <a class="btn" href="/contact/">${esc(home.hero.primary)}</a>
         <a class="btn btn-ghost" href="#products">Find your product</a>
       </div>
-      <ul class="quick" aria-label="Quick links"><li><a href="#products" data-quick="tubing">Tubing</a></li><li><a href="#products" data-quick="mixing">Mixing</a></li><li><a href="#products" data-quick="pumps">Pumps</a></li><li><a href="#products" data-quick="fittings">Fittings and hose</a></li><li><a class="quick-custom" href="#custom-orders">✦ Custom orders</a></li></ul>
+      <ul class="quick" aria-label="Quick links"><li><a href="#products" data-quick="synsil">SynSil™ range</a></li><li><a href="#products" data-quick="sanisure">SaniSure® range</a></li><li><a class="quick-custom" href="/custom-orders/">✦ Custom orders</a></li></ul>
     </div>
     <figure class="panel hero-photo">
       <div class="hero-photo-stage">${heroPumpArt()}</div>
@@ -489,7 +498,7 @@ add('/', layout({
 </section>
 ${statsBand()}
 </div>
-<div class="fade-to-light" aria-hidden="true"></div>
+${trustedSection()}
 ${productFinder()}
 <section class="on-dark path-section section">
   ${bgVideo('material', 'bg-path')}
@@ -501,19 +510,19 @@ ${productFinder()}
     ${pathDiagram()}
   </div>
 </section>
-${brandStrip()}
-${photoBand('puller-cutter', 'Made in India', 'Our products are made in our own plant in Dombivli, Maharashtra.')}
 ${customSection()}
 ${whySection()}
-${trustedSection()}
-${roshiniGlimpse()}
+${homeInclusion()}
 ${aboutCompact()}
 ${faqSection()}
 <section class="cta section">${bgVideo('coil', 'bg-cta')}<div class="wrap cta-row"><div><h2>${esc(home.cta.heading)}</h2><p>${esc(home.cta.text)}</p></div><div class="actions"><a class="btn" href="/contact/">${esc(home.cta.button)}</a></div></div></section>`
 }));
 
-// Solutions overview: three brand columns
+// Solutions: SMPL with Sections A, B and C
 const sol = pages.solutions;
+const secCard = (c) => `<li class="sec-item"><a class="sec-item-media" href="${c.url}" tabindex="-1" aria-hidden="true"><img ${imgAttrs(c.image, '(max-width: 760px) 40vw, 220px')} alt="" loading="lazy" decoding="async"></a><div><h4><a href="${c.url}">${esc(c.menu)}</a></h4><p>${esc(c.lead)}</p></div></li>`;
+const synsilSpecs = synsilSec.products.map((slug) => bySlug[slug].spec).filter(Boolean);
+const saniTubing = sani.items.find((i) => i.spec);
 add('/solutions/', layout({
   path: '/solutions/',
   title: sol.title,
@@ -523,73 +532,82 @@ add('/solutions/', layout({
 <section class="page-head">
   <div class="wrap">
     <h1>${esc(sol.title)}</h1>
-    <p class="lead">${esc(brandData.intro)}</p>
+    <p class="lead">${esc(sol.lead)}</p>
   </div>
 </section>
-<section class="wrap solutions-overview" style="padding-bottom:var(--section)">
-  <ul class="brand-cols">${brandData.brands.map(brandColumn).join('')}</ul>
-  ${alsoBlock()}
-  <p class="brand-note">${esc(sol.note)} <a href="/contact/">Contact us</a>.</p>
-  <p class="brand-note"><small>Images captioned as photographs show Synergy Mechanics products. The others are illustrative concept images.</small></p>
+<section class="wrap smpl" aria-labelledby="smpl-h" style="padding-bottom:var(--section)">
+  <header class="smpl-head"><p class="smpl-abbr" id="smpl-h"><b>${esc(brandData.company.short)}</b> ${esc(brandData.company.name)}</p>
+    <nav class="smpl-jump" aria-label="Sections">${sections.map((x) => `<a href="#${x.id}"><span>Section ${x.letter}</span>${esc(x.name)}</a>`).join('')}</nav></header>
+
+  <section class="smpl-sec" id="${synsilSec.id}" aria-labelledby="${synsilSec.id}-h">
+    <div class="smpl-sec-head"><p class="smpl-letter">Section ${synsilSec.letter}</p><h2 id="${synsilSec.id}-h">${esc(synsilSec.name)}</h2><p class="lead">${esc(synsilSec.short)}</p></div>
+    <div class="smpl-about"><div>${paras(synsilSec.about)}</div>${photoFig(synsilSec.photo, 'smpl-photo', '(max-width: 900px) 92vw, 520px')}</div>
+    <ul class="sec-items">${synsilItems.map(secCard).join('')}</ul>
+    <div class="spec-cards">${synsilSpecs.map(specCard).join('')}</div>
+  </section>
+
+  <section class="smpl-sec" id="section-b" aria-labelledby="section-b-h">
+    <div class="smpl-sec-head"><p class="smpl-letter">Section B</p><h2 id="section-b-h">${esc(sani.name)}</h2><p class="lead">${esc(sections[1].short)}</p></div>
+    <div class="smpl-about"><div>${paras(sani.about)}<div class="actions"><a class="btn" href="/solutions/sanisure-usa/">See the SaniSure range</a>${extLink(sani.website, 'btn btn-ghost')}</div></div></div>
+    <ul class="sec-items sec-items-3">${saniItems.map(secCard).join('')}</ul>
+    <div class="spec-cards">${specCard(saniTubing.spec)}</div>
+  </section>
+
+  <section class="smpl-sec smpl-sec-c" id="section-c" aria-labelledby="section-c-h">
+    <div class="smpl-sec-head"><p class="smpl-letter">Section C</p><h2 id="section-c-h">${esc(sections[2].name)}</h2></div>
+  </section>
+  <p class="brand-note">Looking for something that is not listed? <a href="/contact/">Contact us</a>. Images captioned as photographs show our own products; the others are illustrations or supplier images.</p>
 </section>
+${pendingBlock(brandData.pending)}
 ${customSection(true)}
 ${cta(home.cta)}`
 }));
 
-// Brand pages
-for (const b of brandData.brands) {
-  const fams = famList(b);
-  const famSection = (p) => `<article class="brand-family" id="${esc(p.slug)}">
-    <figure class="brand-family-img"><img ${imgAttrs(productImage(p.slug), '(max-width: 760px) 90vw, 360px')} alt="${isPhoto(p.slug) ? esc(media.main[p.slug].alt) : ''}" loading="lazy" decoding="async"><figcaption>${isPhoto(p.slug) ? 'Photograph' : 'Illustrative concept image'}</figcaption></figure>
-    <div>
-      <h3>${esc(p.title)}</h3>
-      <p>${esc(p.lead)}</p>
-      ${p.materials ? `<h4>Materials</h4>${items(p.materials)}` : ''}
-      ${p.options ? `<h4>Options and sizes</h4>${items(p.options)}` : ''}
-      <div class="actions"><a class="btn btn-ghost" href="/solutions/${p.slug}/">Full details</a> <a class="btn nojs-only" href="/contact/?product=${esc(p.slug)}">Enquire about this</a>${enqBtn(p.slug, 'enq-solid')}</div>
-    </div></article>`;
-  const specs = items(b.specs);
-  const sizes = items(b.sizes, 'one');
-  add(`/solutions/${b.slug}/`, layout({
-    path: `/solutions/${b.slug}/`,
-    title: b.title,
-    description: b.metaDescription,
-    current: '/solutions/',
-    body: `
+// SaniSure: one page, one section per product
+add('/solutions/sanisure-usa/', layout({
+  path: '/solutions/sanisure-usa/',
+  title: sani.title,
+  description: sani.metaDescription,
+  current: '/solutions/',
+  body: `
 <section class="page-head brand-head">
-  <div class="wrap brand-head-grid">
-    <div>
-      <p class="brand-kicker"><a href="/solutions/">Solutions</a> / ${esc(b.kicker)}</p>
-      <h1>${esc(b.name)}</h1>
-      <p class="lead">${esc(b.lead)}</p>
-      <div class="actions"><a class="btn" href="/contact/?product=${esc(fams[0].slug)}">${esc(site.ctaLabel)}</a>${b.website ? extLink(b.website, 'btn btn-ghost') : ''}</div>
-    </div>
-    <div class="brand-head-imgs">${fams.map((p) => `<img ${imgAttrs(productImage(p.slug), '(max-width: 760px) 45vw, 280px')} alt="" decoding="async">`).join('')}</div>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/solutions/">Solutions</a> / <a href="/solutions/#section-b">Section B</a> / <span aria-current="page">${esc(sani.name)}</span></nav>
+    <h1>${esc(sani.name)}</h1>
+    <p class="lead">${esc(sani.lead)}</p>
+    <div class="actions"><a class="btn" href="/contact/?product=sanisure-systems">${esc(site.ctaLabel)}</a>${extLink(sani.website, 'btn btn-ghost')}</div>
+    <nav class="sani-jump" aria-label="SaniSure products">${sani.items.map((i) => `<a href="#${i.id}">${esc(i.name)}</a>`).join('')}</nav>
   </div>
 </section>
-<section class="wrap section">
-  ${paras(b.about)}
-  <h2>Products</h2>
-  <div class="brand-families">${fams.map(famSection).join('')}</div>
-</section>
-${specs ? `<section class="wrap"><div class="rail"><h2>Key specifications</h2><div class="rail-body">${specs}</div></div></section>` : ''}
-${sizes ? `<section class="wrap"><div class="rail"><h2>Sizes</h2><div class="rail-body">${sizes}</div></div></section>` : ''}
-<section class="wrap" style="padding-block:var(--section)"><p><small>Images captioned as photographs show Synergy Mechanics products. The others are illustrative concept images. Other brands: ${brandData.brands.filter((o) => o.slug !== b.slug).map((o) => `<a href="/solutions/${o.slug}/">${esc(o.name)}</a>`).join(' · ')}.</small></p></section>
-${customSection(true)}
+<section class="wrap sani-about">${paras(sani.about)}</section>
+<div class="wrap sani-list">
+${sani.items.map((i, k) => `<article class="sani-item${k % 2 ? ' is-flip' : ''}" id="${i.id}" aria-labelledby="${i.id}-h">
+  <figure class="sani-img"><img ${imgAttrs(i.image, '(max-width: 900px) 92vw, 520px')} alt="${esc(i.alt || '')}" loading="${k < 2 ? 'eager' : 'lazy'}" decoding="async"><figcaption>${i.concept ? 'Illustration' : 'Image: SaniSure'}</figcaption></figure>
+  <div class="sani-copy">
+    <p class="kicker">SaniSure®</p>
+    <h2 id="${i.id}-h">${esc(i.name)}</h2>
+    <p class="sani-tag">${esc(i.tagline)}</p>
+    <p>${esc(i.text)}</p>
+    ${specCard(i.spec)}
+    <div class="actions"><a class="btn nojs-only" href="/contact/?product=${esc(i.enq)}">Enquire</a>${enqBtn(i.enq, 'enq-solid')}${extLink({ url: i.url, label: `${i.name} on sanisure.com` }, 'sani-ext')}</div>
+  </div>
+</article>`).join('\n')}
+</div>
+${pendingBlock(sani.pending)}
 ${cta(home.cta)}`
-  }));
-}
+}));
 
-// Product pages
+// SynSil product pages
 for (const p of products) {
-  const others = products.filter((o) => o.slug !== p.slug);
+  const others = synsilItems.filter((o) => o.enq !== p.slug);
   const sections = [
-    ['What it is', paras(p.what)],
+    ['What it is', paras(p.what) + (p.cleanroomPhoto ? photoFig(p.cleanroomPhoto, 'rail-photo') : '')],
+    ['Specifications', specCard(p.spec)],
     ['Applications', items(p.applications)],
     ['Materials', items(p.materials)],
-    ['Options', items(p.options)],
+    ['Options and sizes', items(p.options)],
     ['Documentation and compliance', items(p.documentation, 'one')],
-    ['What to include in your inquiry', items(p.inquire, 'check')]
+    ['What to include in your enquiry', items(p.inquire, 'check')]
   ]
     .filter(([, content]) => content)
     .map(([h, content]) => `<section><div class="rail"><h2>${h}</h2><div class="rail-body">${content}</div></div></section>`)
@@ -608,16 +626,16 @@ for (const p of products) {
     body: `
 <section class="page-head">
   <div class="wrap">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/solutions/">Solutions</a> / <span aria-current="page">${esc(p.title)}</span></nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/solutions/">Solutions</a> / <a href="/solutions/#section-a">SynSil</a> / <span aria-current="page">${esc(p.title)}</span></nav>
     <div class="product-head">
       <div>
         <h1>${esc(p.title).replace(/(\S+-\S+)/g, '<span class="nb">$1</span>')}</h1>
         <p class="lead">${esc(p.lead)}</p>
-        <div class="actions"><a class="btn" href="/contact/?product=${p.slug === 'mixing' ? 'mixing' : p.slug}">Ask about this solution</a>${enqBtn(p.slug, 'enq-ghost')}<a class="btn btn-ghost" href="/contact/?product=${p.slug}&topic=datasheet">Request datasheet</a></div>
+        <div class="actions"><a class="btn" href="/contact/?product=${p.slug}">Ask about this product</a>${enqBtn(p.slug, 'enq-ghost')}<a class="btn btn-ghost" href="/contact/?product=${p.slug}&amp;topic=documents">Request documents</a></div>
+        ${p.slug === 'hose-assemblies' ? '<p class="product-note">See our crimping station and how assemblies are built on the <a href="/custom-orders/#hose-assemblies">Custom orders</a> page.</p>' : ''}
       </div>
       ${productPhoto(p.slug)}
     </div>
-    ${applicationRibbon(p)}
   </div>
 </section>
 <div class="wrap spec">
@@ -625,13 +643,47 @@ ${sections}
 </div>
 ${photoGallery(p.slug)}
 <div class="wrap related">
-  <h2>Other solutions</h2>
-  <ul>${others.map((o) => `<li><a href="/solutions/${o.slug}/">${esc(o.title)}</a></li>`).join('')}</ul>
+  <h2>More from the SynSil™ range</h2>
+  <ul>${others.map((o) => `<li><a href="${o.url}">${esc(o.title)}</a></li>`).join('')}<li><a href="/solutions/sanisure-usa/">SaniSure single-use technologies</a></li></ul>
 </div>
 <div style="height:var(--section)"></div>
 ${cta(home.cta, '/contact/', ({ 'gaskets-fittings': 'material', 'hose-assemblies': 'facility' })[p.slug] || '')}`
   }));
 }
+
+// Custom orders
+const co = pages.custom;
+add('/custom-orders/', layout({
+  path: '/custom-orders/',
+  title: co.title,
+  description: co.metaDescription,
+  current: '/custom-orders/',
+  body: `
+<section class="page-head photo-head">${bgImg('/images/team/team-02-control-panel.webp')}<div class="wrap"><h1>${esc(co.title)}</h1><p class="lead">${esc(co.lead)}</p><div class="actions"><a class="btn" href="/contact/?product=custom">Request a custom order</a></div></div></section>
+<section class="wrap co-intro section">
+  <div><h2>${esc(co.intro.heading)}</h2><p class="lead">${esc(co.intro.text)}</p>
+    <h3>${esc(co.tubing.heading)}</h3><ul class="plain-list one check">${co.tubing.list.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
+  ${photoFig(co.intro.photo, 'co-photo')}
+</section>
+<section class="co-hose section" id="hose-assemblies" aria-labelledby="co-hose-h">
+  <div class="wrap">
+    <p class="kicker">${esc(co.hose.kicker)}</p>
+    <h2 id="co-hose-h">${esc(co.hose.heading)}</h2>
+    <p class="lead">${esc(co.hose.text)}</p>
+    <div class="co-hose-grid">
+      ${photoFig(co.hose.main, 'co-main', '(max-width: 900px) 92vw, 720px')}
+      <div class="co-crimp">
+        ${photoFig(co.hose.detail, 'co-detail', '(max-width: 900px) 92vw, 420px')}
+        <p class="co-crimp-text">${esc(co.hose.crimp)}</p>
+        <ul class="plain-list one check">${co.hose.list.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+        <div class="actions"><a class="btn" href="/contact/?product=hose-assemblies">Ask about a hose assembly</a><a class="btn btn-ghost" href="/solutions/hose-assemblies/">Hose assemblies</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="wrap section co-steps" aria-labelledby="co-steps-h"><h2 id="co-steps-h">How a custom order works</h2><ol class="steps">${home.custom.steps.map((x, i) => `<li><span>${i + 1}</span>${esc(x)}</li>`).join('')}</ol></section>
+${cta(home.cta)}`
+}));
 
 // About
 const ab = pages.about;
@@ -644,7 +696,8 @@ add('/about/', layout({
 <section class="page-head photo-head video-head">${bgVideo('facility', 'bg-head')}<div class="wrap"><h1>${esc(ab.title)}</h1><p class="lead">${esc(ab.lead)}</p></div></section>
 <section class="wrap" style="padding-bottom:var(--section)">
   <div class="spec">
-    ${ab.sections.map((s) => `<section><div class="rail"><h2>${esc(s.heading)}</h2><div class="rail-body prose">${paras(s.paragraphs)}</div></div></section>`).join('')}
+    ${ab.sections.map((s) => `<section><div class="rail"><h2>${esc(s.heading)}</h2><div class="rail-body prose">${paras(s.paragraphs)}${s.photo ? photoFig(s.photo, 'rail-photo') : ''}</div></div></section>`).join('')}
+    <section><div class="rail"><h2>${esc(ab.team.heading)}</h2><div class="rail-body about-team"><p>${esc(ab.team.text)}</p>${photoFig(ab.team.photo, 'portrait', '(max-width: 760px) 70vw, 340px')}</div></div></section>
     <section><div class="rail"><h2>Where we work</h2><div class="rail-body prose">
       <p><strong>${esc(site.contact.head.name)}.</strong> ${site.contact.head.lines.map(esc).join(', ')}.</p>
       <p><strong>${esc(site.contact.factory.name)}.</strong> ${site.contact.factory.lines.map(esc).join(', ')}.</p>
@@ -652,6 +705,7 @@ add('/about/', layout({
     </div></div></section>
   </div>
 </section>
+<section class="photo-band" aria-label="${esc(ab.band.kicker)}">${bgImg('/images/team/team-04-extrusion-line.webp')}<div class="wrap"><p class="kicker">${esc(ab.band.kicker)}</p><p class="pb-text">${esc(ab.band.text)}</p></div></section>
 ${pendingBlock(pendingIn(ab.sections).concat([site.legalName]))}
 ${cta(home.cta)}`
 }));
@@ -666,7 +720,13 @@ add('/quality-support/', layout({
   body: `
 <section class="page-head photo-head video-head">${bgVideo('material', 'bg-head')}<div class="wrap"><h1>${esc(q.title)}</h1><p class="lead">${esc(q.lead)}</p></div></section>
 <section class="wrap" style="padding-bottom:var(--section)">
+  <h2 class="sr-only">How we support you</h2>
   <div class="pairs">${q.services.map((s) => `<div><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div>`).join('')}</div>
+  <div class="q-trace" id="traceability">
+    <div><h2>${esc(q.traceability.heading)}</h2><p class="lead">${esc(q.traceability.text)}</p><ul class="plain-list one check">${q.traceability.list.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><div class="actions"><a class="btn" href="/contact/?topic=documents">Request documents</a></div></div>
+    ${photoFig(q.traceability.photo, 'portrait', '(max-width: 760px) 70vw, 340px')}
+  </div>
+  <div class="q-handling">${photoFig(q.handling.photo, '', '(max-width: 900px) 92vw, 620px')}<div><h2>${esc(q.handling.heading)}</h2><p>${esc(q.handling.text)}</p></div></div>
   <div class="spec" style="margin-top:clamp(2rem,5vw,4rem)">
     <section><div class="rail"><h2>${esc(q.needHeading)}</h2><div class="rail-body"><ul class="plain-list one check">${q.need.map((n) => `<li>${esc(n)}</li>`).join('')}</ul></div></div></section>
   </div>
@@ -675,58 +735,66 @@ ${pendingBlock(q.items)}
 ${cta(home.cta)}`
 }));
 
-// Inclusion and Roshini Foundation (full page)
-const inc = pages.inclusion;
-const incHome = home.inclusion;
-add('/inclusion/', layout({
-  path: '/inclusion/',
-  title: inc.title,
-  description: inc.metaDescription,
-  current: '/inclusion/',
+// Roshni Foundation (photos and video come from content/roshni.json; each has its own on/off switch)
+const rp = pages.roshni;
+const rLead = roshniItem('roshni-03');
+const rSecond = roshniItem('roshni-02');
+const rVideo = roshniItem('garba');
+add('/roshni-foundation/', layout({
+  path: '/roshni-foundation/',
+  title: rp.title,
+  description: rp.metaDescription,
+  current: '/roshni-foundation/',
   body: `
 <section class="rp-hero on-dark">
-  <div class="wrap rp-hero-grid">
+  <div class="wrap rp-hero-grid${rLead ? '' : ' no-photo'}">
     <div class="rp-hero-copy">
-      <p class="kicker">${esc(incHome.kicker)}</p>
-      <h1>${esc(incHome.heading)} <em>${esc(incHome.headingEm)}</em></h1>
-      <p class="lead">${esc(incHome.lead)}</p>
-      <div class="actions"><a class="btn" href="#roshini">About Roshini Foundation</a><a class="btn btn-ghost" href="#engage">How we engage</a></div>
+      <p class="kicker">Community</p>
+      <h1>${esc(rp.title)}</h1>
+      <p class="lead">${esc(rp.lead)}</p>
+      <div class="actions"><a class="btn" href="#about-roshni">About the foundation</a>${rVideo ? '<a class="btn btn-ghost" href="#garba">Watch the Garba celebration</a>' : ''}</div>
     </div>
-    <div class="rp-hero-light" aria-hidden="true">${lightEmblem('lg2')}</div>
+    ${rLead ? `<figure class="rp-lead"><img ${imgAttrs(roshniSrc(rLead), '(max-width: 900px) 92vw, 640px')} alt="${esc(rLead.alt)}" loading="eager" decoding="async">${rLead.caption ? `<figcaption>${esc(rLead.caption)}</figcaption>` : ''}</figure>` : ''}
   </div>
 </section>
-<section class="rp-why section">
-  <div class="wrap rp-two">
-    <article data-reveal><h2>${esc(incHome.why.title)}</h2><p>${esc(incHome.why.text)}</p></article>
-    <article data-reveal style="--i:1"><h2>${esc(incHome.commitment.title)}</h2><p>${esc(incHome.commitment.text)}</p></article>
+<section class="rp-about on-dark section" id="about-roshni" aria-labelledby="roshni-h">
+  <div class="wrap rp-about-grid${rSecond ? ' has-photo' : ''}">
+    <div class="rp-about-copy">
+      <p class="roshini-badge">${esc(roshni.founded)}</p>
+      <h2 id="roshni-h">${esc(roshni.name)}</h2>
+      <p class="roshini-sub">${esc(roshni.place)} · ${esc(roshni.meaning)}</p>
+      <p>${esc(rp.about)}</p>
+      <h3>${esc(rp.partnership.heading)}</h3>
+      <p>${esc(rp.partnership.text)}</p>
+    </div>
+    ${rSecond ? `<figure class="rp-second"><img ${imgAttrs(roshniSrc(rSecond), '(max-width: 900px) 92vw, 460px')} alt="${esc(rSecond.alt)}" loading="lazy" decoding="async">${rSecond.caption ? `<figcaption>${esc(rSecond.caption)}</figcaption>` : ''}</figure>` : ''}
   </div>
 </section>
+${rVideo ? `<section class="rp-video section on-dark" id="garba" aria-labelledby="garba-h">
+  <div class="wrap">
+    <h2 id="garba-h">${esc(rVideo.heading)}</h2>
+    <div class="vposter">
+      <img ${imgAttrs(roshniSrc(rVideo, 'poster'), '(max-width: 900px) 92vw, 960px')} alt="${esc(rVideo.alt)}" loading="lazy" decoding="async">
+      <button type="button" class="vplay" aria-label="Play Garba celebration video" data-video-open="/images/roshni/${esc(rVideo.file)}" aria-haspopup="dialog"><span aria-hidden="true"></span></button>
+    </div>
+    <p class="vcaption">${esc(rVideo.caption)}</p>
+  </div>
+  <dialog class="vmodal" aria-label="${esc(rVideo.heading)}" data-video-modal>
+    <div class="vmodal-box">
+      <button type="button" class="vmodal-close" aria-label="Close video" data-video-close><span aria-hidden="true">×</span></button>
+      <div class="vmodal-frame"><video preload="none" playsinline controls></video></div>
+      <p class="vcaption">${esc(rVideo.caption)}</p>
+    </div>
+  </dialog>
+</section>` : ''}
 <section class="rp-engage section" id="engage">
   <div class="wrap">
-    <div class="why-head" data-reveal><p class="kicker">In practice</p><h2>${esc(incHome.engage.title)}</h2></div>
-    <ul class="rp-cards">${incHome.engage.items.map((x, i) => `<li data-reveal style="--i:${i}"><span class="inc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${incIcons[x.icon]}</svg></span><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p></li>`).join('')}</ul>
-    <p class="rp-close" data-reveal>${esc(incHome.engage.closing)}</p>
+    <div class="why-head"><p class="kicker">In practice</p><h2>How we spend time together</h2></div>
+    <ul class="rp-cards">${rp.engage.map((x) => `<li><span class="inc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${incIcons[x.icon]}</svg></span><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p></li>`).join('')}</ul>
+    <p class="rp-close">${esc(rp.closing)}</p>
   </div>
 </section>
-<section class="rp-about on-dark section" id="roshini" aria-labelledby="roshini-h">
-  <div class="wrap rp-about-grid">
-    <div class="rp-about-copy" data-reveal>
-      <p class="roshini-badge">${esc(incHome.roshini.founded)}</p>
-      <h2 id="roshini-h">${esc(incHome.roshini.name)}</h2>
-      <p class="roshini-sub">${esc(incHome.roshini.place)} · ${esc(incHome.roshini.meaning)}</p>
-      <p>${esc(incHome.roshini.text)}</p>
-      <ul class="roshini-tags">${incHome.roshini.tags.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
-    </div>
-    <blockquote class="rp-quote" data-reveal style="--i:1"><span aria-hidden="true">“</span>${esc(incHome.roshini.stands)}</blockquote>
-  </div>
-</section>
-<section class="rp-learn section">
-  <div class="wrap rp-learn-grid">
-    <div data-reveal><p class="kicker">Learn more</p><h2>Contact and learn more</h2><p>To learn more about disability, inclusion, or how to support Roshini's work, we encourage exploring credible global and community-led resources.</p></div>
-    <div data-reveal style="--i:1">${items(inc.sections.flatMap((s) => s.items || []).filter(isPending), 'one')}<p class="rp-final">${esc(inc.closing)}</p></div>
-  </div>
-</section>
-${pendingBlock([inc.pendingImages])}
+${pendingBlock(rp.contactPending)}
 ${cta(home.cta)}`
 }));
 
@@ -746,11 +814,11 @@ add('/contact/', layout({
   <div class="contact-grid">
     <div>
       <div id="form-ok" class="status status-ok" role="status" tabindex="-1" hidden>
-        <h2>Inquiry sent</h2>
+        <h2>Enquiry sent</h2>
         <p>Thank you. Your message has been delivered to our team, and we will reply to the email address you gave.</p>
       </div>
       <div id="form-error" class="status status-error" role="alert" tabindex="-1" hidden>
-        <h2>Inquiry not sent</h2>
+        <h2>Enquiry not sent</h2>
         <p></p>
       </div>
       <form id="inquiry-form" class="form" method="post" action="${site.formEndpoint}" novalidate data-fallback="${esc(fallbackText)}">
@@ -771,7 +839,7 @@ add('/contact/', layout({
         <div class="field"><label for="f-message">Your message <span class="hint">(required). Include the application, fluid and quantities if you can.</span></label><textarea id="f-message" name="message" required maxlength="5000"></textarea><p class="error" id="f-message-error" hidden></p></div>
         <div class="hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="hp_field" tabindex="-1" autocomplete="off"></label></div>
         ${site.turnstileSiteKey ? `<div class="cf-turnstile" data-sitekey="${esc(site.turnstileSiteKey)}"></div>` : ''}
-        <div><button class="btn" type="submit">Send inquiry</button></div>
+        <div><button class="btn" type="submit">Send enquiry</button></div>
       </form>
     </div>
     <aside class="details" aria-label="Contact details">
@@ -793,7 +861,7 @@ add('/contact/', layout({
 }));
 
 
-// Downloads
+// Resources (brochures and documents)
 const dlDir = join(ROOT, 'public/downloads');
 const prettyName = (f) => f.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim().replace(/^./, (c) => c.toUpperCase());
 const guessType = (f) => (/data[- _]?sheet/i.test(f) ? 'Datasheets' : /cata?logue?/i.test(f) ? 'Catalogues' : /(quality|certificate|iso|gmp|validation)/i.test(f) ? 'Quality' : /form/i.test(f) ? 'Forms' : 'Documents');
@@ -805,21 +873,21 @@ const dropped = existsSync(dlDir)
   : [];
 const docs = [...listed, ...dropped].map((d) => ({ ...d, size: fmtSize(statSync(join(ROOT, 'public', d.file.replace(/^\//, ''))).size), ext: d.file.split('.').pop().toUpperCase() }));
 const docTypes = [...new Set(docs.map((d) => d.type))];
-const requestLinks = products.map((p) => `<li><a href="/contact/?product=${esc(p.slug)}&amp;topic=datasheet">${esc(enqTitles[p.slug])}</a></li>`).join('');
-add('/downloads/', layout({
-  path: '/downloads/',
+const requestLinks = catalog.map((c) => `<li><a href="/contact/?product=${esc(c.enq)}&amp;topic=documents">${esc(c.title)}</a></li>`).join('');
+add('/resources/', layout({
+  path: '/resources/',
   title: dl.title,
   description: dl.metaDescription,
-  current: '/downloads/',
+  current: '/resources/',
   body: `
-<section class="page-head"><div class="wrap"><h1>${esc(dl.title)}</h1><p class="lead">${esc(dl.lead)}</p></div></section>
+<section class="page-head photo-head">${bgImg('/images/team/team-07-team-at-line.webp')}<div class="wrap"><h1>${esc(dl.title)}</h1><p class="lead">${esc(dl.lead)}</p></div></section>
 <section class="wrap dl-section" id="brochure" aria-labelledby="brochure-h">
   <div class="dl-brochure">
     <div class="dl-brochure-copy">
       <p class="kicker">Brochure</p>
       <h2 id="brochure-h">${esc(dl.brochure.title)}</h2>
       <p>${esc(brochureReady ? dl.brochure.text : dl.brochure.soon)}</p>
-      ${brochureReady ? '' : '<p class="dl-note">The brochure is not published yet. Your details are still sent to our team so nobody has to chase you.</p>'}
+      ${brochureReady ? '' : '<p class="dl-note">Your details go to our team, and we will email the brochure as soon as it is published.</p>'}
     </div>
     <div class="dl-brochure-form">
       <div id="brochure-ok" class="status status-ok" role="status" tabindex="-1" hidden>
@@ -829,7 +897,7 @@ add('/downloads/', layout({
       </div>
       <div id="brochure-error" class="status status-error" role="alert" tabindex="-1" hidden><h2>Request not sent</h2><p></p></div>
       <form id="brochure-form" class="form" method="post" action="${site.formEndpoint}" novalidate data-fallback="${esc(fallbackText)}">
-        <input type="hidden" name="interest" value="brochure"><input type="hidden" name="brochure" value="true"><input type="hidden" name="message" value="Brochure request from the Downloads page.">
+        <input type="hidden" name="interest" value="brochure"><input type="hidden" name="brochure" value="true"><input type="hidden" name="message" value="Brochure request from the Resources page.">
         <div class="form-row">
           <div class="field"><label for="b-name">Full name <span class="hint">(required)</span></label><input id="b-name" name="name" type="text" autocomplete="name" required maxlength="120"><p class="error" id="b-name-error" hidden></p></div>
           <div class="field"><label for="b-email">Email <span class="hint">(required)</span></label><input id="b-email" name="email" type="email" autocomplete="email" required maxlength="200"><p class="error" id="b-email-error" hidden></p></div>
@@ -851,10 +919,24 @@ add('/downloads/', layout({
   <div class="dl-tools js-only">${['All', ...docTypes].map((t, i) => `<button type="button" class="chip${i === 0 ? ' is-on' : ''}" data-doc-cat="${esc(t)}" aria-pressed="${i === 0}">${esc(t)}</button>`).join('')}</div>
   <ul class="dl-grid">${docs.map((d) => `<li class="dl-card" data-doc-type="${esc(d.type)}"><span class="dl-ext">${esc(d.ext)}</span><div><h3>${esc(d.title)}</h3><p>${esc(d.type)} · ${esc(d.size)}</p></div><a class="btn btn-ghost" href="${esc(d.file)}" download>Download</a></li>`).join('')}</ul>`
   : `<div class="dl-empty"><p><strong>No documents are published here yet.</strong> Datasheets and quality documents are issued per product, so ask for the ones you need and we will send them.</p></div>`}
-  <h3 class="dl-req-h">Request a datasheet or document</h3>
+  <h3 class="dl-req-h">Request a product document</h3>
   <p class="dl-req-t">${esc(dl.requestText)}</p>
   <ul class="dl-req">${requestLinks}</ul>
 </section>`
+}));
+
+// Search (results are filled in by the script from /search-index.json)
+const sp = pages.search;
+add('/search/', layout({
+  path: '/search/',
+  title: sp.title,
+  description: sp.metaDescription,
+  noindex: true,
+  body: `
+<section class="page-head"><div class="wrap"><h1>${esc(sp.title)}</h1><p class="lead">${esc(sp.lead)}</p>
+<form class="search-page-form" role="search" action="/search/" method="get" data-search-page><label class="sr-only" for="sp-q">Search products and pages</label><input id="sp-q" name="q" type="search" placeholder="For example: silicone, hose, gasket, filling" autocomplete="off"><button class="btn" type="submit">Search</button></form></div></section>
+<section class="wrap" style="padding-bottom:var(--section)"><p class="search-count" aria-live="polite" data-search-count></p><ul class="search-list" data-search-list></ul>
+<noscript><p>Search needs JavaScript. Browse <a href="/solutions/">all solutions</a> instead.</p></noscript></section>`
 }));
 
 // Legal placeholders
@@ -928,8 +1010,39 @@ writeFileSync(join(OUT, 'css/main.css'), minifyCss(readFileSync(join(ROOT, 'src/
 cpSync(join(ROOT, 'src/main.js'), join(OUT, 'js/main.js'));
 cpSync(join(ROOT, 'src/flag.js'), join(OUT, 'js/flag.js'));
 if (existsSync(join(ROOT, 'public'))) cpSync(join(ROOT, 'public'), OUT, { recursive: true });
+// Roshni media: only items switched on in content/roshni.json are published, so a switched-off photo cannot be reached by URL either
+mkdirSync(join(OUT, 'images/roshni'), { recursive: true });
+for (const it of roshniOn) {
+  for (const f of [it.file, it.poster].filter(Boolean)) {
+    const variants = [f, f.replace(/\.webp$/, '-800.webp')];
+    for (const v of variants) if (existsSync(join(ROOT, 'media-private/roshni', v))) cpSync(join(ROOT, 'media-private/roshni', v), join(OUT, 'images/roshni', v));
+  }
+}
+// Site search index
+const tmText = (t) => String(t).replace(TM, '$1™').replace(REG, 'SaniSure®');
+const stripTags = (h) => h.replace(/<(script|style|svg|nav|header|footer)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ').replace(/\s+/g, ' ').trim();
+const index = [
+  ...catalog.map((c) => ({ t: tmText(c.title), u: c.url, d: tmText(c.lead), k: c.kw.toLowerCase(), g: 'Product' })),
+  ...out.filter((pg) => !['/search/', '/privacy/', '/terms/'].includes(pg.path) && !catalog.some((c) => c.url === pg.path)).map((pg) => {
+    const title = (pg.html.match(/<title>([^<|]*)/) || [, pg.path])[1].trim();
+    const desc = (pg.html.match(/<meta name="description" content="([^"]*)"/) || [, ''])[1];
+    const main = (pg.html.match(/<main[^>]*>([\s\S]*?)<\/main>/) || [, ''])[1];
+    return { t: tmText(title), u: pg.path, d: tmText(desc), k: stripTags(main).toLowerCase().slice(0, 2500), g: 'Page' };
+  })
+];
+writeFileSync(join(OUT, 'search-index.json'), JSON.stringify(index));
+// Old addresses keep working
+writeFileSync(join(OUT, '_redirects'), [
+  '/downloads /resources/ 301', '/downloads/ /resources/ 301',
+  '/inclusion /roshni-foundation/ 301', '/inclusion/ /roshni-foundation/ 301',
+  '/solutions/synsil /solutions/#section-a 301', '/solutions/synsil/ /solutions/#section-a 301',
+  '/solutions/arai-pumps /solutions/#section-c 301', '/solutions/arai-pumps/ /solutions/#section-c 301',
+  '/solutions/pumps-pump-tubing /solutions/#section-c 301', '/solutions/pumps-pump-tubing/ /solutions/#section-c 301',
+  '/solutions/pharma-grade-tubing /solutions/sanisure-usa/#tubing 301', '/solutions/pharma-grade-tubing/ /solutions/sanisure-usa/#tubing 301',
+  '/solutions/mixing /solutions/sanisure-usa/#mixed4sure 301', '/solutions/mixing/ /solutions/sanisure-usa/#mixed4sure 301'
+].join('\n') + '\n');
 
-const indexable = out.filter((p) => !['/privacy/', '/terms/'].includes(p.path));
+const indexable = out.filter((p) => !['/privacy/', '/terms/', '/search/'].includes(p.path));
 if (PREVIEW) {
   writeFileSync(join(OUT, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
 } else {

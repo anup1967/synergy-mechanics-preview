@@ -13,11 +13,11 @@ port = httpd.server_address[1]
 threading.Thread(target=httpd.serve_forever, daemon=True).start()
 
 PAGES = {
-  'home': '/', 'solutions': '/solutions/', 'pumps': '/solutions/pumps-pump-tubing/',
+  'home': '/', 'solutions': '/solutions/', 'sanisure': '/solutions/sanisure-usa/', 'custom': '/custom-orders/',
   'tubing': '/solutions/pharma-grade-tubing/', 'fittings': '/solutions/gaskets-fittings/',
-  'synsil': '/solutions/synsil-silicone-tubing/', 'mixing': '/solutions/mixing/',
+  'synsil': '/solutions/synsil-silicone-tubing/', 'hoses': '/solutions/synsil-hoses/',
   'hose': '/solutions/hose-assemblies/', 'about': '/about/', 'quality': '/quality-support/',
-  'inclusion': '/inclusion/', 'contact': '/contact/', 'privacy': '/privacy/', 'nf': '/nope-404/',
+  'roshni': '/roshni-foundation/', 'resources': '/resources/', 'search': '/search/?q=silicone', 'contact': '/contact/', 'privacy': '/privacy/', 'nf': '/nope-404/',
 }
 SIZES = {'d': (1440, 900), 't': (820, 1100), 'm': (390, 844)}
 problems = []

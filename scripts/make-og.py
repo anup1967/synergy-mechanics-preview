@@ -22,15 +22,15 @@ def img_for(slug):
 cards = [('home', 'Driven by Passion, Powered by Innovation', 'Fluid handling for BioPharma, built around your process.', '', '/images/products/pumps-pump-tubing-complete.webp')]
 for f in sorted(glob.glob(os.path.join(ROOT, 'content/products/*.json'))):
     d = json.load(open(f, encoding='utf-8'))
-    cards.append((d['slug'], 'Solutions', d['title'], d.get('lead', ''), img_for(d['slug'])))
-brands = json.load(open(os.path.join(ROOT, 'content/brands.json'), encoding='utf-8'))
-brand_img = {'synsil': 'synsil-silicone-tubing', 'sanisure-usa': 'pharma-grade-tubing', 'arai-pumps': 'pumps-pump-tubing'}
-for b in brands['brands']:
-    cards.append((b['slug'], 'Brand', b['name'], b.get('tagline') or '', img_for(brand_img.get(b['slug'], 'mixing'))))
+    cards.append((d['slug'], 'SynSil range', d['title'], d.get('lead', ''), img_for(d['slug'])))
+sani = json.load(open(os.path.join(ROOT, 'content/sanisure.json'), encoding='utf-8'))
+cards.append(('sanisure-usa', 'Section B', 'SaniSure single-use technologies', sani['lead'], '/images/sanisure/one2fill.webp'))
 for slug, kicker, title in [('about', 'About us', 'A process partner for BioPharma manufacturers'),
                             ('quality-support', 'Quality and support', 'Advice, trials, documentation and service'),
                             ('contact', 'Contact', 'Tell us about your fluid path'),
-                            ('inclusion', 'Community and inclusion', 'Inclusion is a practice, not a statement.')]:
+                            ('custom-orders', 'Custom orders', 'Tubing to your size, hose assemblies to your specification'),
+                            ('resources', 'Resources', 'Brochures and product documents'),
+                            ('solutions', 'Solutions', 'SynSil, SaniSure and ARAI Pumps')]:
     cards.append((slug, kicker, title, '', None))
 
 TPL = """<!doctype html><html><head><style>

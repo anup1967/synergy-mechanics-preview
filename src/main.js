@@ -101,6 +101,7 @@
         t.hidden = !ok; if (ok) shown++;
       });
       if (empty) empty.hidden = shown > 0;
+      document.querySelectorAll('[data-range]').forEach(function (g) { g.hidden = !g.querySelector('.ptile:not([hidden])'); });
     };
     var setCat = function (c) {
       cat = c;
@@ -471,7 +472,7 @@
       })
       .catch(function (err) {
         var msg = err && err.message && err.message !== 'failed' && err.name !== 'AbortError' && err.name !== 'TypeError' ? err.message + ' ' : '';
-        statusErr.querySelector('p').textContent = msg + 'Your inquiry was not sent. Please try again, or contact us directly: ' + fallback;
+        statusErr.querySelector('p').textContent = msg + 'Your enquiry was not sent. Please try again, or contact us directly: ' + fallback;
         statusErr.hidden = false;
         statusErr.focus();
       })
@@ -502,8 +503,15 @@
   /* Header condenses once the page is scrolled */
   var hdr = document.querySelector('.site-header');
   if (!hdr) return;
-  var ticking = false;
-  function on() { hdr.classList.toggle('is-scrolled', window.scrollY > 24); ticking = false; }
+  /* Two thresholds (hysteresis). The header shrinks by about 30px; with one threshold that shrink pulled
+     scrollY back under it and the class flipped on every frame, which made the header flicker. */
+  var ticking = false, scrolled = false;
+  function on() {
+    var y = window.scrollY || window.pageYOffset;
+    if (!scrolled && y > 96) { scrolled = true; hdr.classList.add('is-scrolled'); }
+    else if (scrolled && y < 12) { scrolled = false; hdr.classList.remove('is-scrolled'); }
+    ticking = false;
+  }
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(on); } }, { passive: true });
   on();
 })();
@@ -677,4 +685,99 @@
       });
     });
   });
+})();
+
+/* Site search: header panel with live results, and the /search/ page. Uses /search-index.json, loaded on first use. */
+(function () {
+  var idx = null, loading = null;
+  function load() {
+    if (idx) return Promise.resolve(idx);
+    if (!loading) loading = fetch('/search-index.json').then(function (r) { return r.json(); }).then(function (d) { idx = d; return d; });
+    return loading;
+  }
+  function norm(t) { return String(t || '').toLowerCase().replace(/[™®]/g, ''); }
+  function find(q) {
+    var words = norm(q).split(/\s+/).filter(Boolean);
+    if (!words.length) return [];
+    return idx.map(function (e) {
+      var t = norm(e.t), d = norm(e.d), k = e.k || '';
+      var score = 0;
+      for (var i = 0; i < words.length; i++) {
+        var w = words[i], hit = 0;
+        if (t.indexOf(w) > -1) hit += 6;
+        if (d.indexOf(w) > -1) hit += 3;
+        if (k.indexOf(w) > -1) hit += 1;
+        if (!hit) return null;
+        score += hit;
+      }
+      if (e.g === 'Product') score += 1;
+      return { e: e, s: score };
+    }).filter(Boolean).sort(function (a, b) { return b.s - a.s; }).map(function (x) { return x.e; });
+  }
+  function item(e) {
+    var li = document.createElement('li'), a = document.createElement('a'), b = document.createElement('b'), sm = document.createElement('small');
+    a.href = e.u; b.textContent = e.t; sm.textContent = e.g + (e.d ? ' · ' + e.d : '');
+    a.appendChild(b); a.appendChild(sm); li.appendChild(a); return li;
+  }
+  // header
+  var box = document.querySelector('[data-search]');
+  if (box) {
+    var toggle = box.querySelector('[data-search-toggle]'), panel = box.querySelector('.hsearch-panel');
+    var input = box.querySelector('[data-search-q]'), list = box.querySelector('[data-search-results]'), status = box.querySelector('[data-search-status]');
+    function open(on) {
+      panel.hidden = !on; toggle.setAttribute('aria-expanded', on ? 'true' : 'false'); box.classList.toggle('is-open', on);
+      if (on) { load(); input.focus(); } else { list.innerHTML = ''; }
+    }
+    toggle.addEventListener('click', function (e) { e.preventDefault(); open(panel.hidden); });
+    input.addEventListener('input', function () {
+      var q = input.value.trim();
+      if (q.length < 2) { list.innerHTML = ''; status.textContent = ''; return; }
+      load().then(function () {
+        var r = find(q).slice(0, 7); list.innerHTML = '';
+        r.forEach(function (e) { list.appendChild(item(e)); });
+        status.textContent = r.length ? r.length + ' results' : 'No results';
+        if (!r.length) { var li = document.createElement('li'); li.className = 'hsearch-none'; li.textContent = 'No matches. Press Enter to search all pages.'; list.appendChild(li); }
+      });
+    });
+    box.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) { open(false); toggle.focus(); } });
+    document.addEventListener('click', function (e) { if (!panel.hidden && !box.contains(e.target)) open(false); });
+  }
+  // search page
+  var pg = document.querySelector('[data-search-page]');
+  if (pg) {
+    var q = new URLSearchParams(location.search).get('q') || '';
+    var inp = pg.querySelector('input'); inp.value = q;
+    var out = document.querySelector('[data-search-list]'), count = document.querySelector('[data-search-count]');
+    if (q) load().then(function () {
+      var r = find(q);
+      count.textContent = r.length ? r.length + ' result' + (r.length === 1 ? '' : 's') + ' for “' + q + '”' : 'No results for “' + q + '”. Try a product name or a material, such as silicone or PFA.';
+      r.forEach(function (e) { out.appendChild(item(e)); });
+    }).catch(function () { count.textContent = 'Search is not available right now.'; });
+  }
+})();
+
+/* Garba video: nothing loads until the visitor presses play; the video opens in a dialog with sound. */
+(function () {
+  var btn = document.querySelector('[data-video-open]'), dlg = document.querySelector('[data-video-modal]');
+  if (!btn || !dlg) return;
+  var video = dlg.querySelector('video'), closeBtn = dlg.querySelector('[data-video-close]');
+  var canDialog = typeof dlg.showModal === 'function';
+  function open() {
+    video.src = btn.getAttribute('data-video-open');
+    if (canDialog) dlg.showModal(); else { dlg.setAttribute('open', ''); dlg.classList.add('is-fallback'); }
+    document.documentElement.classList.add('modal-open');
+    closeBtn.focus();
+    var p = video.play(); if (p && p.catch) p.catch(function () {});
+  }
+  function close() {
+    video.pause(); video.currentTime = 0; video.removeAttribute('src'); video.load();
+    if (canDialog && dlg.open) dlg.close(); else { dlg.removeAttribute('open'); dlg.classList.remove('is-fallback'); }
+    document.documentElement.classList.remove('modal-open');
+    btn.focus();
+  }
+  btn.addEventListener('click', open);
+  closeBtn.addEventListener('click', close);
+  dlg.addEventListener('cancel', function (e) { e.preventDefault(); close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && dlg.hasAttribute('open')) close(); });
 })();

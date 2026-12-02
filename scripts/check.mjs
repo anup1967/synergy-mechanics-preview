@@ -42,11 +42,12 @@ for (const f of pages) {
   for (const m of html.matchAll(/(?:aria-controls|aria-describedby|for)="([^"]+)"/g)) if (!ids.has(m[1]) && !html.includes(`id="${m[1]}"`)) problems.push(`${rel}: references missing id ${m[1]}`);
   if (!preview) {
     if (/Pending confirmation|class="pending/.test(html)) problems.push(`${rel}: pending marker leaked into production`);
-    for (const bad of ['USP Class VI', 'ISO 10993', '21 CFR', '3A Sanitary', 'Founded in', 'sylvia@', '9869429115', 'cleanroom manufactured', 'proprietary'])
+    // USP Class VI, ISO 10993, 21 CFR, 'cleanroom manufactured' and 'proprietary' are published on purpose: they are the original site's specification wording, restored at the client's request (Dec 2026).
+    for (const bad of ['3A Sanitary', 'Founded in', 'sylvia@', '9869429115'])
       if (html.toLowerCase().includes(bad.toLowerCase())) problems.push(`${rel}: unverified claim in production: "${bad}"`);
   }
 }
-for (const need of ['/sitemap.xml', '/robots.txt', '/favicon.svg', '/_headers', '/404.html', '/og/home.jpg', '/site.webmanifest', '/apple-touch-icon.png'])
+for (const need of ['/sitemap.xml', '/robots.txt', '/favicon.svg', '/_headers', '/404.html', '/og/home.jpg', '/site.webmanifest', '/apple-touch-icon.png', '/search-index.json', '/_redirects'])
   if (!preview || need !== '/sitemap.xml') if (!existsSync(join(dir, need))) problems.push(`missing ${need}`);
 
 console.log(`${pages.length} pages checked in ${dir}`);

@@ -83,36 +83,36 @@ export function heroPumpArt() {
   const handle = (w, c, o = 1) => `<path d="M228,104 V74 Q228,58 244,58 H284 Q300,58 300,74 V104" fill="none" style="stroke:${c};stroke-width:${w};stroke-linecap:round;stroke-linejoin:round;opacity:${o}"/>`;
   return `<svg class="art art-pump hero-pump" viewBox="20 36 500 450" role="img" aria-label="Animated illustration of a peristaltic pump. Rollers on a rotating head squeeze a clear silicone tube and push fluid from the inlet on the left to the outlet on the right." focusable="false">
 <defs>
-  <linearGradient id="hp-front" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#aab6b4"/><stop offset=".06" stop-color="#e4eae8"/><stop offset=".2" stop-color="#b3bfbd"/><stop offset=".46" stop-color="#dde4e2"/><stop offset=".7" stop-color="#9eacaa"/><stop offset=".92" stop-color="#c9d2d0"/><stop offset="1" stop-color="#8e9c9a"/></linearGradient>
+  <linearGradient id="hp-front" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1a454b"/><stop offset=".06" stop-color="#3c8287"/><stop offset=".2" stop-color="#21535a"/><stop offset=".46" stop-color="#2f6c72"/><stop offset=".7" stop-color="#1a474d"/><stop offset=".92" stop-color="#28626a"/><stop offset="1" stop-color="#143a40"/></linearGradient>
   <linearGradient id="hp-front-v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#0b1c20" stop-opacity=".28"/></linearGradient>
-  <linearGradient id="hp-top" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f4f7f6"/><stop offset="1" stop-color="#cdd6d4"/></linearGradient>
-  <linearGradient id="hp-side" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#94a3a0"/><stop offset=".6" stop-color="#76878a"/><stop offset="1" stop-color="#5f7173"/></linearGradient>
-  <linearGradient id="hp-steel-h" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8e9c9a"/><stop offset=".3" stop-color="#f6f9f8"/><stop offset=".55" stop-color="#c0cbc9"/><stop offset="1" stop-color="#7d8c89"/></linearGradient>
-  <linearGradient id="hp-clamp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8eeed"/><stop offset=".5" stop-color="#a9b6b3"/><stop offset="1" stop-color="#6e7d7a"/></linearGradient>
-  <radialGradient id="hp-steel-r" cx="38%" cy="32%" r="80%"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#c3cdcb"/><stop offset="1" stop-color="#7b8a87"/></radialGradient>
-  <radialGradient id="hp-roller" cx="36%" cy="30%" r="85%"><stop offset="0" stop-color="#fffefa"/><stop offset=".55" stop-color="#ece8dc"/><stop offset="1" stop-color="#bcb7a6"/></radialGradient>
-  <radialGradient id="hp-cavity" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#8f9d9b"/><stop offset=".65" stop-color="#6b7b79"/><stop offset="1" stop-color="#46585a"/></radialGradient>
+  <linearGradient id="hp-top" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#4a9198"/><stop offset="1" stop-color="#2a636a"/></linearGradient>
+  <linearGradient id="hp-side" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#164046"/><stop offset=".6" stop-color="#0f2f34"/><stop offset="1" stop-color="#0b2226"/></linearGradient>
+  <linearGradient id="hp-steel-h" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5f9690"/><stop offset=".3" stop-color="#e9fbf6"/><stop offset=".55" stop-color="#a7d4cc"/><stop offset="1" stop-color="#4f8680"/></linearGradient>
+  <linearGradient id="hp-clamp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2f7f2"/><stop offset=".5" stop-color="#93c6bd"/><stop offset="1" stop-color="#4c827c"/></linearGradient>
+  <radialGradient id="hp-steel-r" cx="38%" cy="32%" r="80%"><stop offset="0" stop-color="#f4fffc"/><stop offset=".55" stop-color="#a3d6ce"/><stop offset="1" stop-color="#4f8a84"/></radialGradient>
+  <radialGradient id="hp-roller" cx="36%" cy="30%" r="85%"><stop offset="0" stop-color="#f6fffc"/><stop offset=".55" stop-color="#cdf3ea"/><stop offset="1" stop-color="#7fc2b5"/></radialGradient>
+  <radialGradient id="hp-cavity" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#1d4c52"/><stop offset=".65" stop-color="#143b41"/><stop offset="1" stop-color="#0a2328"/></radialGradient>
   <radialGradient id="hp-shadow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
   <linearGradient id="hp-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".42" stop-color="#dff7f2" stop-opacity=".06"/><stop offset=".7" stop-color="#fff" stop-opacity=".02"/><stop offset="1" stop-color="#fff" stop-opacity=".22"/></linearGradient>
-  <pattern id="hp-brush" width="4" height="3" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#fff" fill-opacity=".22"/><rect y="1.5" width="4" height=".7" fill="#0b1c20" fill-opacity=".07"/></pattern>
+  <pattern id="hp-brush" width="4" height="3" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#bff5e8" fill-opacity=".06"/><rect y="1.5" width="4" height=".7" fill="#0b1c20" fill-opacity=".07"/></pattern>
 </defs>
 <ellipse cx="270" cy="458" rx="232" ry="13" style="fill:url(#hp-shadow)"/>
 <rect x="128" y="436" width="46" height="18" rx="7" style="fill:#0b1417"/><rect x="346" y="436" width="46" height="18" rx="7" style="fill:#0b1417"/>
-<path d="M420,130 L460,96 V406 L420,440 Z" style="fill:url(#hp-side);stroke:#4f605d;stroke-width:1.4;stroke-linejoin:round"/>
-<path d="M100,130 L140,96 H460 L420,130 Z" style="fill:url(#hp-top);stroke:#7f8f8c;stroke-width:1.4;stroke-linejoin:round"/>
+<path d="M420,130 L460,96 V406 L420,440 Z" style="fill:url(#hp-side);stroke:#081b1f;stroke-width:1.4;stroke-linejoin:round"/>
+<path d="M100,130 L140,96 H460 L420,130 Z" style="fill:url(#hp-top);stroke:#174248;stroke-width:1.4;stroke-linejoin:round"/>
 <path d="M100,130 L140,96 H460 L420,130 Z" style="fill:url(#hp-brush);opacity:.6"/>
-${handle(17, '#3f4d4b')}${handle(13, '#9aa8a5')}${handle(9, '#e6ecea')}${handle(2.4, '#fff', .9)}
-<rect x="100" y="130" width="320" height="310" rx="20" style="fill:url(#hp-front);stroke:#76867f;stroke-width:1.6"/>
+${handle(17, '#0a2125')}${handle(13, '#2b666b')}${handle(9, '#5fa9a1')}${handle(2.4, '#c9f7ec', .85)}
+<rect x="100" y="130" width="320" height="310" rx="20" style="fill:url(#hp-front);stroke:#0a2529;stroke-width:1.6"/>
 <rect x="100" y="130" width="320" height="310" rx="20" style="fill:url(#hp-brush)"/>
 <rect x="100" y="130" width="320" height="310" rx="20" style="fill:url(#hp-front-v)"/>
-<rect x="104" y="134" width="312" height="302" rx="17" style="fill:none;stroke:#fff;stroke-opacity:.7;stroke-width:1.2"/>
+<rect x="104" y="134" width="312" height="302" rx="17" style="fill:none;stroke:#9af5e0;stroke-opacity:.32;stroke-width:1.2"/>
 <circle cx="${CX}" cy="${CY}" r="96" style="fill:#33403f;opacity:.35"/>
-<rect x="162" y="190" width="208" height="208" rx="38" style="fill:#0b1c20;opacity:.28"/><rect x="156" y="181" width="208" height="208" rx="38" style="fill:#6f7e7b;stroke:#3d4c4a;stroke-width:1.6"/><rect x="158" y="183" width="204" height="204" rx="36" style="fill:none;stroke:#fff;stroke-opacity:.35;stroke-width:1"/>
-<circle cx="${CX}" cy="${CY}" r="84" style="fill:url(#hp-cavity);stroke:#2f3f3e;stroke-width:2.4"/>
-<path d="${PATH}" fill="none" style="stroke:#9fb2af;stroke-width:20;stroke-linecap:butt"/>
-<path d="${PATH}" fill="none" style="stroke:#f4f8f7;stroke-width:17;stroke-linecap:butt"/>
-<path d="${PATH}" fill="none" style="stroke:#b6e6dc;stroke-width:9.5;stroke-linecap:butt;opacity:.7"/>
-<path class="flow" d="${PATH}" fill="none" style="stroke:#4fc7ad;stroke-opacity:.55;stroke-width:4;stroke-linecap:round;stroke-dasharray:12 34"><animate attributeName="stroke-dashoffset" from="0" to="-46" dur="0.85s" repeatCount="indefinite"/></path>
+<rect x="162" y="190" width="208" height="208" rx="38" style="fill:#0b1c20;opacity:.28"/><rect x="156" y="181" width="208" height="208" rx="38" style="fill:#0f3338;stroke:#06181b;stroke-width:1.6"/><rect x="158" y="183" width="204" height="204" rx="36" style="fill:none;stroke:#fff;stroke-opacity:.35;stroke-width:1"/>
+<circle cx="${CX}" cy="${CY}" r="84" style="fill:url(#hp-cavity);stroke:#071c20;stroke-width:2.4"/>
+<path d="${PATH}" fill="none" style="stroke:#3f8a83;stroke-width:20;stroke-linecap:butt"/>
+<path d="${PATH}" fill="none" style="stroke:#d9f6ef;stroke-width:17;stroke-linecap:butt"/>
+<path d="${PATH}" fill="none" style="stroke:#7fe9d2;stroke-width:9.5;stroke-linecap:butt;opacity:.8"/>
+<path class="flow" d="${PATH}" fill="none" style="stroke:#1f9e86;stroke-opacity:.7;stroke-width:4;stroke-linecap:round;stroke-dasharray:12 34"><animate attributeName="stroke-dashoffset" from="0" to="-46" dur="0.85s" repeatCount="indefinite"/></path>
 <path d="M62,352 V420 M478,352 V420" fill="none" style="stroke:#fff;stroke-opacity:.7;stroke-width:2.2;stroke-linecap:round" transform="translate(-3,0)"/>
 <g class="rotor">
   <animateTransform attributeName="transform" type="rotate" from="0 ${CX} ${CY}" to="-360 ${CX} ${CY}" dur="6s" repeatCount="indefinite"/>
