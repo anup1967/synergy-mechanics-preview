@@ -2577,3 +2577,22 @@ html[data-motion="paused"] .bg-video.no-video::before { animation-play-state: pa
   .footer-grid > div:nth-child(2) li, .footer-grid > div:nth-child(3) li { margin: 0 0 .15rem; }
 }
 @media (max-width: 600px) { .footer-base .motion-toggle { display: inline-block; padding-block: .42rem; line-height: 1.3; } }
+
+/* ===== v41: Dolby footage, lighter veils so the video reads ===== */
+.bg-hero::after { background:
+  linear-gradient(0deg, rgba(9,43,49,.75) 0%, rgba(9,43,49,0) 22%),
+  linear-gradient(90deg, rgba(9,43,49,.9) 0%, rgba(9,43,49,.8) 34%, rgba(9,43,49,.42) 62%, rgba(9,43,49,.2) 100%); }
+.bg-path::after { background: linear-gradient(180deg, rgba(9,43,49,.86) 0%, rgba(9,43,49,.58) 32%, rgba(9,43,49,.5) 70%, rgba(9,43,49,.82) 100%); }
+.bg-cta::after { background: linear-gradient(90deg, rgba(9,43,49,.9) 0%, rgba(9,43,49,.72) 45%, rgba(9,43,49,.3) 100%); }
+.video-head .bg-video { z-index: -1; }
+.video-head .bg-video::after { background: linear-gradient(0deg, rgba(9,43,49,.6), rgba(9,43,49,0) 35%), linear-gradient(90deg, rgba(9,43,49,.92) 0%, rgba(9,43,49,.74) 45%, rgba(9,43,49,.3) 100%); }
+.hero h1, .hero .lead, .cta h2, .cta p, .video-head h1, .video-head .lead, .path-section h2, .path-section .lead { text-shadow: 0 1px 14px rgba(5,22,26,.55); }
+/* the pump sits on a soft dark pool so it reads against brighter footage */
+.hero-photo { position: relative; }
+.hero-photo::before { content: ""; position: absolute; inset: -8% -10% 6%; z-index: -1; background: radial-gradient(closest-side, rgba(9,43,49,.62), rgba(9,43,49,0)); pointer-events: none; }
+@media (max-width: 760px) {
+  .bg-hero::after { background: linear-gradient(180deg, rgba(9,43,49,.84), rgba(9,43,49,.68) 50%, rgba(9,43,49,.86)); }
+  .bg-path::after { background: linear-gradient(180deg, rgba(9,43,49,.86), rgba(9,43,49,.62) 30%, rgba(9,43,49,.62) 80%, rgba(9,43,49,.84)); }
+  .bg-cta::after { background: rgba(9,43,49,.76); }
+  .video-head .bg-video::after { background: rgba(9,43,49,.76); }
+}
