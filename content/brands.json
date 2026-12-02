@@ -11,22 +11,44 @@
       "slug": "synsil",
       "name": "SynSil",
       "kicker": "Our own range",
-      "short": "Platinum-cured silicone tubing, hoses, gaskets and fittings, and hose assemblies, made in our cleanroom plant.",
+      "short": "Platinum-cured silicone tubing, hoses, gaskets and O-rings, and custom assemblies and molded products, made in our cleanroom plant.",
       "about": [
         "SynSil is our own range of platinum-cured silicone tubing, hoses and gaskets, developed for purity, consistency and compliance. It is made in a facility that processes only platinum-cured silicone, so there is no cross-contamination, and each batch is traceable.",
         "Standard tubing sizes are usually available off the shelf or within a week."
       ],
-      "photo": {
-        "src": "/images/team/team-05-zone1-holding-tubing.webp",
-        "alt": "Team member in cleanroom clothing holding a length of silicone tubing in production zone 1",
-        "caption": "SynSil™ tubing in production zone 1 of our cleanroom."
-      },
       "products": [
         "synsil-silicone-tubing",
         "synsil-hoses",
         "gaskets-fittings",
-        "hose-assemblies"
-      ]
+        "custom-assemblies"
+      ],
+      "photos": [
+        {
+          "src": "/images/team/team-05-zone1-holding-tubing.webp",
+          "alt": "Team member in cleanroom clothing holding a length of silicone tubing in production zone 1",
+          "caption": "SynSil™ tubing in production zone 1."
+        },
+        {
+          "src": "/images/team/team-11-cleanroom-packing.webp",
+          "alt": "Team member laying out silicone tubing on a packing table in the cleanroom",
+          "caption": "Packing tubing in the cleanroom."
+        },
+        {
+          "src": "/images/team/team-08-tubing-flushing.webp",
+          "alt": "Team member flushing a length of silicone tubing at a stainless steel sink",
+          "caption": "Flushing tubing before it is packed."
+        },
+        {
+          "src": "/images/team/team-01-tubing-handling-table.webp",
+          "alt": "Two team members handling silicone tubing at a stainless steel table in the cleanroom",
+          "caption": "Handling tubing at the cleanroom table."
+        }
+      ],
+      "pump": {
+        "heading": "Pump application tubing",
+        "text": "SynSil™ tubing comes in sizes that match peristaltic pump tube sizes #15 to #88. The rollers of a peristaltic pump squeeze the tube to move fluid, so the tubing has to stay consistent and resilient over long runs.",
+        "link": "/solutions/synsil-silicone-tubing/"
+      }
     },
     {
       "id": "section-b",

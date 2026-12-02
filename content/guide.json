@@ -15,12 +15,12 @@
         {
           "v": "hose",
           "l": "Hose or a hose assembly",
-          "hint": "Reinforced hose, cut and crimped to order"
+          "hint": "Reinforced silicone hose, cut and crimped to order"
         },
         {
           "v": "connect",
-          "l": "Gaskets, fittings or connectors",
-          "hint": "Seal and join parts of the line"
+          "l": "Gaskets or O-rings",
+          "hint": "Seal the connections in the line"
         },
         {
           "v": "system",
@@ -84,11 +84,11 @@
       },
       "hose": {
         "synsil-hoses": 4,
-        "hose-assemblies": 4
+        "custom-assemblies": 4
       },
       "connect": {
         "gaskets-fittings": 5,
-        "hose-assemblies": 1
+        "custom-assemblies": 1
       },
       "system": {
         "sanisure-mixed4sure": 3,
@@ -102,7 +102,7 @@
       "reuse": {
         "synsil-silicone-tubing": 2,
         "synsil-hoses": 2,
-        "hose-assemblies": 2,
+        "custom-assemblies": 2,
         "gaskets-fittings": 2
       },
       "single": {
@@ -123,7 +123,7 @@
       },
       "pressure": {
         "synsil-hoses": 3,
-        "hose-assemblies": 3,
+        "custom-assemblies": 3,
         "gaskets-fittings": 1
       },
       "mix": {
@@ -145,13 +145,13 @@
       "default": "Platinum-cured silicone, 3 to 25 mm inside diameter, in 10 m or 30 m packs or cut to length. Reusable across batches."
     },
     "synsil-hoses": {
-      "default": "Braided, wire-reinforced, and fabric and wire reinforced silicone hose, 0.25 to 2.5 in, for pressure, steam and vacuum."
+      "default": "Platinum-cured silicone hose in three types, PRH, WRH and WFH, from 0.25 to 2.5 in, for pressure, steam and vacuum."
     },
     "gaskets-fittings": {
-      "default": "Sanitary gaskets in silicone, EPDM, Teflon-encapsulated EPDM and FKM, and PP, PC and PVDF connectors, with lot certification."
+      "default": "Collared TC gaskets, sanitary TC gaskets and O-rings in platinum-cured silicone. Other materials on enquiry."
     },
-    "hose-assemblies": {
-      "default": "Hose cut to length and crimped in our cleanroom with grease-free crimping, then pressure tested."
+    "custom-assemblies": {
+      "default": "Hose assemblies with medical-grade 316L stainless steel fittings, crimped grease-free in our cleanroom, and custom molded silicone products."
     },
     "sanisure-tubing": {
       "default": "SaniSure® tubing in platinum-cured silicone, TPE, FEP, Kynar and PFA, with custom sizes and lot traceability."

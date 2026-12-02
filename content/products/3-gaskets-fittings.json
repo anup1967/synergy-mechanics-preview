@@ -3,29 +3,26 @@
   "title": "Gaskets and fittings",
   "short": "Gaskets and fittings",
   "art": "fittings",
-  "metaDescription": "SynSil sanitary gaskets, fittings and clamps: silicone, EPDM, Teflon-encapsulated EPDM and FKM gaskets; PP, PC and PVDF connectors, with lot certification.",
-  "lead": "Sanitary gaskets, fittings and clamps that join and seal the parts of a fluid path, with lot certification.",
+  "metaDescription": "SynSil collared TC gaskets, sanitary TC gaskets and O-rings in platinum-cured silicone. Other materials available on enquiry.",
+  "lead": "Collared TC gaskets, sanitary TC gaskets and O-rings in platinum-cured silicone.",
   "what": [
-    "Gaskets seal each connection and fittings join tubing, hose and equipment. We offer sanitary gaskets, fittings and clamps for BioPharma fluid paths.",
-    "Our SynSil tri-clamp gaskets are moulded from high-purity platinum-cured silicone for leak-proof sealing of sterile pipelines. They work from -20 to 220 °C, suit SIP and CIP cleaning, are free from animal-derived content and are packed in a cleanroom."
+    "Our gaskets and O-rings seal the connections in a sanitary fluid path. They are molded from high-purity platinum-cured silicone for leak-proof sealing of sterile lines, work from -20 to 220 °C, and suit SIP and CIP cleaning.",
+    "Other materials are available on enquiry."
   ],
   "applications": [
-    "Sealing sanitary connections, including SIP and CIP lines",
-    "Chromatography skids, reactors and food and beverage processing lines",
-    "Joining tubing and hose",
-    "Changing tube size with reducing connectors",
-    "Splitting or combining flow with Y connectors"
+    "Sealing sanitary tri-clamp connections",
+    "SIP and CIP lines",
+    "Chromatography skids, reactors and processing lines"
   ],
   "materials": [
-    "Gaskets: silicone, EPDM, Teflon-encapsulated EPDM, FKM",
-    "Fittings: PP, PC, PVDF"
+    "Platinum-cured silicone",
+    "Other materials available on enquiry."
   ],
   "options": [
-    "Tri-clamp silicone gaskets, -20 to 220 °C",
-    "Straight connectors",
-    "Reducing connectors",
-    "Y connectors",
-    "Clamps"
+    "Collared TC gaskets",
+    "Sanitary TC gaskets",
+    "O-rings",
+    "Working range -20 to 220 °C"
   ],
   "documentation": [
     {
@@ -39,8 +36,8 @@
     }
   ],
   "inquire": [
-    "Connection size and type",
-    "Gasket or fitting material and why",
+    "Gasket type: collared TC, sanitary TC or O-ring",
+    "Connection size",
     "Fluid, temperature and pressure",
     "Cleaning or sterilisation method",
     "Quantity",
@@ -50,11 +47,24 @@
   "cat": "fittings",
   "spec": {
     "title": "Gaskets and fittings",
-    "intro": "Sanitary gaskets, fittings and clamps with lot certification to support compliance.",
+    "intro": "Sanitary gaskets and O-rings with lot certification to support compliance.",
     "list": [
-      "Gasket materials: silicone, EPDM, Teflon-encapsulated EPDM, FKM",
-      "Fitting materials: PP, PC, PVDF",
-      "Fittings: straight and reducing connectors, Y connectors"
+      "Collared TC gaskets",
+      "Sanitary TC gaskets",
+      "O-rings",
+      "Platinum-cured silicone",
+      "Other materials available on enquiry."
     ]
+  },
+  "card": "/images/cards/gaskets.webp",
+  "items": [
+    "Collared TC gaskets",
+    "Sanitary TC gaskets",
+    "O-rings"
+  ],
+  "extraCard": {
+    "src": "/images/cards/gaskets-set.webp",
+    "alt": "SynSil silicone gaskets and O-rings in assorted sizes",
+    "caption": "SynSil™ gaskets and O-rings in assorted sizes."
   }
 }

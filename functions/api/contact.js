@@ -18,6 +18,7 @@ const INTERESTS = {
   'synsil-silicone-tubing': 'SynSil silicone tubing',
   'synsil-hoses': 'SynSil silicone hoses',
   'gaskets-fittings': 'Gaskets and fittings',
+  'custom-assemblies': 'Custom assemblies and molded products',
   'hose-assemblies': 'Hose assemblies',
   'sanisure-tubing': 'SaniSure tubing',
   'sanisure-mixed4sure': 'SaniSure Mixed4Sure',
@@ -33,7 +34,7 @@ const INTERESTS = {
   brochure: 'Brochure request',
   other: 'Something else'
 };
-const PRODUCT_SLUGS = ['synsil-silicone-tubing', 'synsil-hoses', 'gaskets-fittings', 'hose-assemblies', 'sanisure-tubing', 'sanisure-mixed4sure', 'sanisure-one2fill', 'sanisure-one2sample', 'sanisure-fill4sure', 'sanisure-rc40', 'pharma-grade-tubing', 'mixing'];
+const PRODUCT_SLUGS = ['synsil-silicone-tubing', 'synsil-hoses', 'gaskets-fittings', 'custom-assemblies', 'hose-assemblies', 'sanisure-tubing', 'sanisure-mixed4sure', 'sanisure-one2fill', 'sanisure-one2sample', 'sanisure-fill4sure', 'sanisure-rc40', 'pharma-grade-tubing', 'mixing'];
 
 const clean = (v, max) => String(v ?? '').replace(/\r\n?/g, '\n').slice(0, max).trim();
 const oneLine = (v, max) => clean(v, max).replace(/[\r\n\t]+/g, ' ');

@@ -5,30 +5,27 @@
   "title": "SynSil™ silicone hoses",
   "short": "SynSil™ hoses",
   "art": "hose",
-  "metaDescription": "SynSil reinforced platinum-cured silicone hoses: PRH braided, WRH wire-reinforced and WFH fabric and wire reinforced, 0.25 to 2.5 in inside diameter.",
-  "lead": "Reinforced platinum-cured silicone hoses in three ranges: braided, wire-reinforced, and fabric and wire reinforced.",
+  "metaDescription": "SynSil reinforced platinum-cured silicone hoses in three types, PRH, WRH and WFH, from 0.25 to 2.5 in inside diameter.",
+  "lead": "Reinforced platinum-cured silicone hoses in three types: PRH, WRH and WFH.",
   "what": [
     "SynSil hoses are platinum-cured silicone with a reinforcement layer for strength and for pressure and vacuum resistance. They stand up to autoclave, gamma, CIP and SIP, so they can be reused across batches.",
-    "There are three ranges. PRH hose has a polyester braid, WRH hose has a stainless steel helical wire, and WFH hose combines fabric and wire. All come in 10 m packs, translucent or white, or cut to length."
+    "They come in three types, PRH, WRH and WFH, which differ in their reinforcement. All come in 10 m packs, translucent or white, or cut to length."
   ],
   "applications": [
     "Pharmaceutical liquid, buffer and media transfer",
     "WFI and purified water distribution",
     "Vacuum transfer and bioreactor suction",
-    "Powder and granule conveying",
     "CIP and SIP return lines",
     "Steam",
     "Food and beverage processing"
   ],
   "materials": [
-    "Platinum-cured silicone with polyester braid, stainless steel wire, or fabric and wire reinforcement"
+    "Platinum-cured silicone"
   ],
   "options": [
-    "PRH hose: polyester braid, 0.25 to 1 in inside diameter, 75 to 160 PSI working pressure, to 200 °C",
-    "WRH hose: stainless-steel helical wire, 1 to 2.5 in inside diameter, 30 to 60 PSI working pressure, vacuum resistant, to 175 °C",
-    "WFH hose: fabric and wire reinforced, 0.5 to 2.5 in inside diameter, 80 to 180 PSI working pressure, to 175 °C",
-    "Burst pressure 60 to 350 PSI across the three ranges",
-    "10 m packs, translucent or white"
+    "Three types: PRH, WRH and WFH",
+    "Burst pressure 60 to 350 PSI across the three types",
+    "10 m packs, translucent or white, or cut to length"
   ],
   "documentation": [
     {
@@ -51,10 +48,46 @@
   ],
   "inquire": [
     "Application and medium",
-    "Hose range and reinforcement",
+    "Hose type (PRH, WRH or WFH), if you know it",
     "Inside diameter and length",
     "Operating pressure, temperature and vacuum",
     "Steam or sterilisation requirements",
     "Documentation your quality team needs"
+  ],
+  "card": "/images/cards/synsil-hoses.webp",
+  "types": [
+    {
+      "code": "PRH",
+      "reinforcement": "Polyester braid",
+      "list": [
+        "0.25 to 1 in inside diameter",
+        "75 to 160 PSI working pressure",
+        "Up to 200 °C"
+      ],
+      "card": "/images/cards/hose-prh.webp",
+      "alt": "SynSil PRH hose: platinum-cured silicone hose with a polyester braid"
+    },
+    {
+      "code": "WRH",
+      "reinforcement": "Stainless steel helical wire",
+      "list": [
+        "1 to 2.5 in inside diameter",
+        "30 to 60 PSI working pressure",
+        "Vacuum resistant, up to 175 °C"
+      ],
+      "card": "/images/cards/hose-wrh.webp",
+      "alt": "SynSil WRH hose: platinum-cured silicone hose with a stainless steel helical wire"
+    },
+    {
+      "code": "WFH",
+      "reinforcement": "Fabric and stainless steel wire",
+      "list": [
+        "0.5 to 2.5 in inside diameter",
+        "80 to 180 PSI working pressure",
+        "Up to 175 °C"
+      ],
+      "card": "/images/cards/hose-wfh.webp",
+      "alt": "SynSil WFH hose: platinum-cured silicone hose reinforced with fabric and stainless steel wire"
+    }
   ]
 }

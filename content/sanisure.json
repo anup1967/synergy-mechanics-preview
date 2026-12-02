@@ -35,7 +35,8 @@
         ],
         "applications": "Fluid transfer, sampling, dispensing, pumping, metering and sterile filling."
       },
-      "url": "https://sanisure.com/products/tubing/"
+      "url": "https://sanisure.com/products/tubing/",
+      "card": "/images/cards/sanisure-tubing.webp"
     },
     {
       "id": "mixed4sure",
@@ -46,7 +47,8 @@
       "image": "/images/sanisure/mixed4sure.webp",
       "alt": "Mixed4Sure single-use mixing bottle with its tubing and connectors",
       "text": "A single-use mixing platform built into ready-to-use bottles and carboys, for small-volume mixing in commercial biopharmaceutical manufacturing.",
-      "url": "https://sanisure.com/solutions/mixed4sure/"
+      "url": "https://sanisure.com/solutions/mixed4sure/",
+      "card": "/images/cards/sanisure-mixed4sure.webp"
     },
     {
       "id": "one2fill",
@@ -57,7 +59,8 @@
       "image": "/images/sanisure/one2fill.webp",
       "alt": "One2Fill single-use assembly filling several bottles at once",
       "text": "Fills several bottles at the same time from one single-use assembly, for media and buffer preparation, sampling and drug substance filling.",
-      "url": "https://sanisure.com/solutions/one2fill/"
+      "url": "https://sanisure.com/solutions/one2fill/",
+      "card": "/images/cards/sanisure-one2fill.webp"
     },
     {
       "id": "one2sample",
@@ -68,7 +71,8 @@
       "image": "/images/sanisure/one2sample.webp",
       "alt": "One2Sample sampling assembly with several sample containers on a stand",
       "text": "Takes several samples through a single connection, with configurable assemblies and container types for simultaneous or sequential sampling.",
-      "url": "https://sanisure.com/solutions/one2sample/"
+      "url": "https://sanisure.com/solutions/one2sample/",
+      "card": "/images/cards/sanisure-one2sample.webp"
     },
     {
       "id": "fill4sure",
@@ -79,7 +83,8 @@
       "image": "/images/sanisure/fill4sure.webp",
       "alt": "Fill4Sure single-use filling assembly feeding a row of filling needles",
       "text": "A single-use filling assembly designed around your drug product, for aseptic filling and delivery.",
-      "url": "https://sanisure.com/solutions/fill4sure/"
+      "url": "https://sanisure.com/solutions/fill4sure/",
+      "card": "/images/cards/sanisure-fill4sure.webp"
     },
     {
       "id": "rc-40",
@@ -90,7 +95,8 @@
       "image": "/images/sanisure/rc40.webp",
       "alt": "RC-40 roller bottle system with two racks of roller bottles",
       "text": "Automates adherent cell culture in roller bottles as a closed system, from inoculation and media changes through to harvest.",
-      "url": "https://sanisure.com/solutions/rc-40/"
+      "url": "https://sanisure.com/solutions/rc-40/",
+      "card": "/images/cards/sanisure-rc40.webp"
     }
   ],
   "pending": [

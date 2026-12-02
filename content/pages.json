@@ -8,13 +8,15 @@
   "about": {
     "title": "About",
     "metaDescription": "About Synergy Mechanics: SynSil silicone products made in our own cleanroom plant, and India partner for SaniSure USA. Office in Thane, factory in Dombivli.",
-    "lead": "We help BioPharma manufacturers choose the right parts for their fluid paths, qualify them and keep them in supply.",
-    "sections": [
+    "lead": "We make SynSil™ silicone products in our own cleanroom plant and bring SaniSure® single-use technologies to BioPharma manufacturers in India.",
+    "story": [
       {
-        "heading": "Who we are",
+        "id": "who-we-are",
+        "kicker": "Who we are",
+        "heading": "A fluid-handling partner for BioPharma",
         "paragraphs": [
-          "Synergy Mechanics provides fluid handling and single-use technologies to the BioPharma industry. Our team works with yours on the specific challenges of your process.",
-          "We make our SynSil™ silicone tubing, hoses and gaskets, and build hose assemblies, in our own cleanroom plant in Dombivli. Through our partnership with SaniSure USA, we also bring SaniSure® single-use technologies to manufacturers in India."
+          "Synergy Mechanics provides fluid handling and single-use technologies to the BioPharma industry. We help manufacturers choose the right parts for their fluid paths, qualify them and keep them in supply.",
+          "Our team works with yours on the specific challenges of your process, from the first enquiry to after-sales service."
         ],
         "items": [
           {
@@ -27,43 +29,79 @@
           }
         ],
         "photo": {
-          "src": "/images/team/team-01-tubing-handling-table.webp",
-          "alt": "Two team members in cleanroom clothing handling silicone tubing at a stainless steel table in the cleanroom",
-          "caption": "Handling SynSil™ tubing in our cleanroom."
+          "src": "/images/team/team-12-team-discussion.webp",
+          "alt": "Two team members in cleanroom clothing talking in the cleanroom corridor",
+          "caption": "Our team in the cleanroom."
         }
       },
       {
-        "heading": "Mission",
+        "id": "what-we-make",
+        "kicker": "What we make",
+        "heading": "SynSil™ products and the SaniSure® partnership",
         "paragraphs": [
-          "To engineer and deliver reliable BioPharma solutions that simplify processes, reduce costs, and ensure regulatory confidence without compromise."
-        ]
+          "We make SynSil™ platinum-cured silicone tubing, hoses, gaskets and O-rings, and build custom assemblies and molded products, in our own cleanroom plant in Dombivli.",
+          "Through our partnership with SaniSure USA, we also bring SaniSure® single-use technologies for mixing, filling, sampling and cell culture to manufacturers in India."
+        ],
+        "links": [
+          {
+            "href": "/solutions/#section-a",
+            "label": "The SynSil™ range"
+          },
+          {
+            "href": "/solutions/sanisure-usa/",
+            "label": "SaniSure® single-use technologies"
+          }
+        ],
+        "photo": {
+          "src": "/images/cards/synsil-tubing-2.webp",
+          "alt": "Coil of translucent SynSil platinum-cured silicone tubing",
+          "caption": "SynSil™ platinum-cured silicone tubing.",
+          "frame": true
+        }
+      },
+      {
+        "id": "cleanroom",
+        "kicker": "Cleanroom and people",
+        "heading": "Made and packed in our own cleanroom",
+        "text": "Our production team works in cleanroom clothing and follows the same handling routine for every batch, from extrusion to packing.",
+        "bg": "/images/team/team-04-extrusion-line.webp"
+      },
+      {
+        "id": "quality",
+        "kicker": "Quality",
+        "heading": "Checked and documented for your quality team",
+        "text": "The people who make and pack your tubing also check it. Traceability documents, including certificates of analysis (CoAs) and lot traceability records, are available for our products.",
+        "link": {
+          "href": "/quality-support/",
+          "label": "Quality and support"
+        },
+        "bg": "/images/team/team-02-control-panel.webp"
+      },
+      {
+        "id": "inclusion",
+        "kicker": "Inclusion",
+        "heading": "Working with Roshni Foundation",
+        "text": "Our team volunteers with Roshni Daycare & Respite Home Foundation in Thane, and we celebrate festivals together at our facility.",
+        "link": {
+          "href": "/roshni-foundation/",
+          "label": "Roshni Foundation"
+        }
+      }
+    ],
+    "values": [
+      {
+        "heading": "Mission",
+        "text": "To engineer and deliver reliable BioPharma solutions that simplify processes, reduce costs, and ensure regulatory confidence without compromise."
       },
       {
         "heading": "Vision",
-        "paragraphs": [
-          "To be the most trusted partner in BioPharma process solutions, delivering reliability, adaptability and innovation for every stage of your journey."
-        ]
+        "text": "To be the most trusted partner in BioPharma process solutions, delivering reliability, adaptability and innovation for every stage of your journey."
       },
       {
         "heading": "Values",
-        "paragraphs": [
-          "Integrity, innovation, collaboration and excellence guide how we work with our customers and with each other."
-        ]
+        "text": "Integrity, innovation, collaboration and excellence guide how we work with our customers and with each other."
       }
-    ],
-    "team": {
-      "heading": "Our team",
-      "text": "Our production team works in cleanroom clothing and follows the same handling routine for every batch, from extrusion to packing. The people who make and pack your tubing are also the people who check it.",
-      "photo": {
-        "src": "/images/team/team-12-team-discussion.webp",
-        "alt": "Two team members in cleanroom clothing talking in the cleanroom corridor",
-        "caption": "Our team in the cleanroom."
-      }
-    },
-    "band": {
-      "kicker": "Made in India",
-      "text": "Our SynSil™ products are made and packed in our own cleanroom plant in Dombivli, Maharashtra."
-    }
+    ]
   },
   "quality": {
     "title": "Quality and support",
@@ -147,8 +185,8 @@
         "label": "Gaskets and fittings"
       },
       {
-        "value": "hose-assemblies",
-        "label": "Hose assemblies"
+        "value": "custom-assemblies",
+        "label": "Custom assemblies and molded products"
       },
       {
         "value": "sanisure-tubing",
@@ -177,51 +215,6 @@
   "notFound": {
     "title": "Page not found",
     "text": "We could not find that page. It may have moved, or the link may be mistyped."
-  },
-  "custom": {
-    "title": "Custom orders",
-    "metaDescription": "Custom SynSil silicone tubing sizes and hose assemblies, cut to length and crimped in our cleanroom with grease-free crimping using Teflon slides.",
-    "lead": "Standard sizes are only the start. We make tubing to your size and build hose assemblies to your specification.",
-    "intro": {
-      "heading": "Made to your specification",
-      "text": "Tell us the application, size, length and fittings you need. We confirm the specification with you before anything is made, and every custom item is made, flushed and packed in our cleanroom.",
-      "photo": {
-        "src": "/images/team/team-08-tubing-flushing.webp",
-        "alt": "Team member in cleanroom clothing flushing a length of silicone tubing at a stainless steel sink",
-        "caption": "Flushing tubing before it is packed."
-      }
-    },
-    "tubing": {
-      "heading": "SynSil™ tubing to your size",
-      "list": [
-        "Custom inside diameter and wall thickness",
-        "Custom cut lengths, or 10 m and 30 m packs",
-        "Sizes to match peristaltic pump tube sizes #15 to #88",
-        "Batch-level certificate of analysis"
-      ]
-    },
-    "hose": {
-      "kicker": "SynSil™",
-      "heading": "Hose assemblies",
-      "text": "We cut hose to length and fit stainless steel 316L end fittings in-house. Assemblies are pressure tested at 1.5 times their working pressure before they leave us.",
-      "crimp": "We offer cleanroom-compatible crimping. It is grease-free and done with Teflon slides, so nothing contaminates the assembly while it is built.",
-      "list": [
-        "Braided, wire-reinforced or anti-static hose",
-        "Custom lengths and end fittings",
-        "Cleanroom-compatible, grease-free crimping with Teflon slides",
-        "Pressure tested at 1.5 times working pressure"
-      ],
-      "main": {
-        "src": "/images/crimping/crimping-01-crimper-front.webp",
-        "alt": "Hose crimping machine in the Synergy Mechanics cleanroom",
-        "caption": "Our hose crimping station in the cleanroom."
-      },
-      "detail": {
-        "src": "/images/crimping/crimping-02-die-set.webp",
-        "alt": "Set of crimping dies stored on a stainless steel stand in the cleanroom",
-        "caption": "Crimping dies, stored in the cleanroom."
-      }
-    }
   },
   "roshni": {
     "title": "Roshni Foundation",

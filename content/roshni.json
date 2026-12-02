@@ -7,6 +7,15 @@
   "meaning": "Roshni means “light”.",
   "items": [
     {
+      "id": "home-garba",
+      "type": "photo",
+      "file": "roshni-home-garba.webp",
+      "role": "home",
+      "enabled": true,
+      "alt": "Roshni Foundation members and families dancing Garba at the Synergy Mechanics facility",
+      "caption": ""
+    },
+    {
       "id": "roshni-03",
       "type": "photo",
       "file": "roshni-03-festival-puja.webp",
@@ -20,7 +29,7 @@
       "type": "photo",
       "file": "roshni-02-trophies-group-alt.webp",
       "role": "secondary",
-      "enabled": false,
+      "enabled": true,
       "alt": "Roshni Foundation members and the Synergy Mechanics team holding up trophies at the Synergy Mechanics facility",
       "caption": "Celebrating together after the day's activities."
     },
@@ -28,17 +37,17 @@
       "id": "roshni-01",
       "type": "photo",
       "file": "roshni-01-trophies-group.webp",
-      "role": "home",
-      "enabled": false,
+      "role": "gallery",
+      "enabled": true,
       "alt": "Roshni Foundation members and the Synergy Mechanics team celebrating with trophies at the Synergy Mechanics facility",
-      "caption": ""
+      "caption": "Celebrating together at our facility."
     },
     {
       "id": "garba",
       "type": "video",
-      "file": "roshni-garba-celebration.mp4",
+      "file": "roshni-garba-celebration-full.mp4",
       "poster": "roshni-garba-poster.webp",
-      "enabled": false,
+      "enabled": true,
       "heading": "Garba celebration at Synergy",
       "alt": "Roshni Foundation members and families dancing Garba at the Synergy Mechanics facility",
       "caption": "Celebrating Navratri together: Garba with the children and families of Roshni Foundation at Synergy Mechanics™, October 2026."

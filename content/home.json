@@ -5,8 +5,7 @@
     "heading": "Fluid handling for BioPharma, built around your process.",
     "lead": "SynSil™ silicone tubing, hoses and hose assemblies from our own cleanroom plant, and SaniSure® single-use technologies, with application support from our team.",
     "primary": "Discuss a project",
-    "secondary": "Explore solutions",
-    "artCaption": "Animated illustration of a peristaltic pump."
+    "secondary": "Explore solutions"
   },
   "path": {
     "heading": "Where our solutions sit in a fluid path",
@@ -35,7 +34,7 @@
       {
         "label": "Hose Assemblies",
         "art": "hose",
-        "href": "/solutions/hose-assemblies/"
+        "href": "/solutions/custom-assemblies/#hose-assemblies"
       }
     ]
   },
@@ -96,19 +95,20 @@
   "custom": {
     "kicker": "Custom orders",
     "heading": "Built to your specification",
-    "text": "Standard sizes are only the start. If your process needs a different size, length or fitting, tell us and we will work out what is possible.",
+    "text": "Standard sizes are only the start. We make tubing to your size, build hose assemblies to your specification, and mold custom silicone products.",
     "chips": [
       "Custom inside diameter and wall thickness",
       "Custom cut lengths",
       "Hose assemblies crimped in the cleanroom",
-      "Braided, wire-reinforced or anti-static hose"
+      "Medical-grade 316L stainless steel fittings",
+      "Custom molded silicone products"
     ],
     "steps": [
       "Share your requirement or drawing",
       "We confirm the specification with you",
       "Order and delivery"
     ],
-    "button": "See custom orders",
+    "button": "See custom assemblies",
     "note": "Custom orders available across tubing and hose assemblies. Ask about other products."
   },
   "stats": [

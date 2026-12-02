@@ -1,0 +1,85 @@
+{
+  "slug": "custom-assemblies",
+  "menuLabel": "Custom Assemblies & Molded Products",
+  "cat": "custom",
+  "title": "Custom Assemblies & Molded Products",
+  "short": "Custom assemblies",
+  "art": "hose",
+  "card": "/images/cards/hose-assembly.webp",
+  "metaDescription": "SynSil custom hose assemblies with medical-grade 316L stainless steel fittings, crimped grease-free in our cleanroom, and custom molded silicone products.",
+  "lead": "Hose assemblies built to your specification and crimped in our cleanroom, and custom molded silicone products.",
+  "what": [
+    "We build hose assemblies to order from SynSil platinum-cured silicone hose, cut to length and fitted with medical-grade 316L stainless steel fittings in-house. Each assembly is pressure tested at 1.5 times its working pressure.",
+    "We also mold custom silicone products, such as stoppers, bulbs and flanges, to your drawing."
+  ],
+  "hose": {
+    "heading": "Hose assemblies",
+    "text": "We cut SynSil™ hose to length and fit medical-grade 316L stainless steel fittings in-house. Every assembly is pressure tested at 1.5 times its working pressure before it leaves us.",
+    "crimp": "We offer cleanroom-compatible crimping. It is grease-free and done with Teflon slides, so nothing contaminates the assembly while it is built.",
+    "list": [
+      "SynSil™ platinum-cured silicone hose: PRH, WRH or WFH",
+      "Medical-grade 316L stainless steel fittings",
+      "Custom lengths",
+      "Cleanroom-compatible, grease-free crimping with Teflon slides",
+      "Pressure tested at 1.5 times working pressure"
+    ],
+    "photos": [
+      {
+        "src": "/images/crimping/crimping-01-crimper-front.webp",
+        "alt": "Hose crimping machine in the Synergy Mechanics cleanroom",
+        "caption": "Our hose crimping station in the cleanroom."
+      },
+      {
+        "src": "/images/crimping/crimping-02-die-set.webp",
+        "alt": "Set of crimping dies stored on a stainless steel stand in the cleanroom",
+        "caption": "Crimping dies, stored in the cleanroom."
+      },
+      {
+        "src": "/images/crimping/crimping-03-crimper-side.webp",
+        "alt": "Side view of the hose crimping machine in the cleanroom",
+        "caption": "Crimping is grease-free, with Teflon slides."
+      }
+    ],
+    "fittings": {
+      "src": "/images/cards/fittings-316l.webp",
+      "alt": "Medical-grade 316L stainless steel hose fittings and tri-clamp ferrules marked with the Synergy Mechanics logo",
+      "caption": "Medical-grade 316L stainless steel fittings."
+    }
+  },
+  "molded": {
+    "heading": "Molded products",
+    "text": "We mold custom silicone products in platinum-cured silicone to your drawing, from stoppers and bulbs to flanges and seals. Tell us the part, the size and the quantity you need.",
+    "photo": {
+      "src": "/images/cards/molded-parts.webp",
+      "alt": "Custom molded silicone parts: stoppers, a bulb, a flange and a seal",
+      "caption": "Custom molded silicone parts."
+    }
+  },
+  "applications": [
+    "Pharmaceutical liquid, buffer and media transfer",
+    "High-pressure transfer in biotech production",
+    "Load cell applications",
+    "CIP and SIP lines",
+    "Steam"
+  ],
+  "materials": [
+    "SynSil™ platinum-cured silicone hose",
+    "Fittings: medical-grade 316L stainless steel",
+    "Molded products: platinum-cured silicone"
+  ],
+  "documentation": [
+    {
+      "text": "Ask us which documentation is available for the assembly or part you are considering.",
+      "always": true
+    },
+    "Pressure integrity records and full batch traceability"
+  ],
+  "inquire": [
+    "Application and medium",
+    "Hose type and inside diameter",
+    "Length and end fittings",
+    "Operating pressure, temperature and vacuum",
+    "For molded products: a drawing or sample, and the quantity",
+    "Documentation your quality team needs"
+  ]
+}

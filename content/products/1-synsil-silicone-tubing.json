@@ -67,9 +67,13 @@
       "Compliance test documentation"
     ]
   },
-  "cleanroomPhoto": {
-    "src": "/images/team/team-11-cleanroom-packing.webp",
-    "alt": "Team member in cleanroom clothing laying out silicone tubing on a packing table in the cleanroom",
-    "caption": "SynSil™ tubing is made and packed in our cleanroom."
+  "card": "/images/cards/synsil-tubing.webp",
+  "custom": {
+    "heading": "Custom sizes",
+    "list": [
+      "Custom inside diameter and wall thickness",
+      "Custom cut lengths, or 10 m and 30 m packs",
+      "Sizes to match peristaltic pump tube sizes #15 to #88"
+    ]
   }
 }

@@ -8,16 +8,19 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.makedirs(os.path.join(ROOT, 'public/og'), exist_ok=True)
 home = open(os.path.join(ROOT, 'dist/index.html'), encoding='utf-8').read()
 logo = re.search(r'<a class="brand"[^>]*>(<svg.*?</svg>)</a>', home, re.S).group(1)
-media = json.load(open(os.path.join(ROOT, 'content/media.json'), encoding='utf-8'))
 
 def tm(s):
     s = re.sub(r'\b(SynSil|Synergy Mechanics)(?!™)', r'\1™', s)
     return re.sub(r'\bSaniSure(?![®™])', 'SaniSure®', s)
 
+OG_CUTOUTS = {
+    'synsil-silicone-tubing': '/images/photos/synsil-tubing-coil.webp',
+    'synsil-hoses': '/images/photos/hose-braided-2.webp',
+    'gaskets-fittings': '/images/photos/gaskets-clear.webp',
+    'custom-assemblies': '/images/photos/hose-braided-triclamp.webp',
+}
 def img_for(slug):
-    if slug in media['main']:
-        return media['main'][slug]['src']
-    return f'/images/products/{slug}-complete.webp'
+    return OG_CUTOUTS.get(slug, f'/images/products/{slug}-complete.webp')
 
 cards = [('home', 'Driven by Passion, Powered by Innovation', 'Fluid handling for BioPharma, built around your process.', '', '/images/products/pumps-pump-tubing-complete.webp')]
 for f in sorted(glob.glob(os.path.join(ROOT, 'content/products/*.json'))):
@@ -25,10 +28,10 @@ for f in sorted(glob.glob(os.path.join(ROOT, 'content/products/*.json'))):
     cards.append((d['slug'], 'SynSil range', d['title'], d.get('lead', ''), img_for(d['slug'])))
 sani = json.load(open(os.path.join(ROOT, 'content/sanisure.json'), encoding='utf-8'))
 cards.append(('sanisure-usa', 'Section B', 'SaniSure single-use technologies', sani['lead'], '/images/sanisure/one2fill.webp'))
-for slug, kicker, title in [('about', 'About us', 'A process partner for BioPharma manufacturers'),
+for slug, kicker, title in [('about', 'About us', 'SynSil products and the SaniSure partnership'),
+                            ('roshni-foundation', 'Community', 'Roshni Foundation'),
                             ('quality-support', 'Quality and support', 'Advice, trials, documentation and service'),
                             ('contact', 'Contact', 'Tell us about your fluid path'),
-                            ('custom-orders', 'Custom orders', 'Tubing to your size, hose assemblies to your specification'),
                             ('resources', 'Resources', 'Brochures and product documents'),
                             ('solutions', 'Solutions', 'SynSil, SaniSure and ARAI Pumps')]:
     cards.append((slug, kicker, title, '', None))
