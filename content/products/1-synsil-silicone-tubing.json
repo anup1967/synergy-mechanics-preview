@@ -6,7 +6,7 @@
   "metaDescription": "SynSil platinum-cured silicone tubing: 3 to 25 mm inside diameter, gamma and autoclave sterilisable, made and packed in a cleanroom.",
   "lead": "Platinum-cured silicone tubing, made and packed in a cleanroom, for BioPharma fluid handling.",
   "what": [
-    "SynSil is the Synergy Mechanics silicone tubing line. It is platinum-cured silicone in inside diameters from 3 to 25 mm and walls from 1 to 6 mm, made and packed in an ISO Class 7 cleanroom with automated, PLC-controlled extrusion and infrared curing.",
+    "SynSil is our own platinum-cured silicone tubing, in inside diameters from 3 to 25 mm and walls from 1 to 6 mm. It is extruded and infrared-cured on an automated, PLC-controlled line, and made and packed in our cleanroom.",
     "The bore is ultra-smooth to reduce particle adhesion, and the tubing is transparent, odourless and tasteless. It is phthalate-free, nitrosamine-free and BSE/TSE-free, and can be sterilised by gamma or autoclave.",
     "The tubing is made in a facility that processes only platinum-cured silicone, so there is no cross-contamination from other materials. It can be reused across batches, which keeps the cost per batch down."
   ],
@@ -25,8 +25,7 @@
     "Sizes that match peristaltic pump tube sizes #15 to #88",
     "Standard sizes usually available off the shelf or within a week",
     "10 m standard packs and 30 m packs",
-    "Custom lengths and custom sizes",
-    "Batch-level certificate of analysis and validation documents"
+    "Custom lengths and custom sizes"
   ],
   "documentation": [
     {
@@ -54,5 +53,23 @@
     "Pump type, if it will be pumped",
     "Sterilisation method",
     "Documentation your quality team needs"
-  ]
+  ],
+  "menuLabel": "Tubings",
+  "cat": "tubing",
+  "spec": {
+    "title": "SynSil™ silicone tubing line",
+    "intro": "Our proprietary platinum-cured silicone tubing formulation for cost-sensitive applications.",
+    "list": [
+      "Ultra-smooth inner surface",
+      "Standard and custom sizes",
+      "Autoclave compatible",
+      "Cleanroom manufactured and packed",
+      "Compliance test documentation"
+    ]
+  },
+  "cleanroomPhoto": {
+    "src": "/images/team/team-11-cleanroom-packing.webp",
+    "alt": "Team member in cleanroom clothing laying out silicone tubing on a packing table in the cleanroom",
+    "caption": "SynSil™ tubing is made and packed in our cleanroom."
+  }
 }

@@ -1,33 +1,33 @@
 {
- "intro": "Quick answers before you enquire.",
- "items": [
-  {
-   "q": "How do I ask for a quote?",
-   "a": "Tick the products you need with Add to enquiry, then send one enquiry from the Contact page. You can also use the form directly or call us. Tell us the application, fluid, size, quantity and the date you need it by, and we will reply to the email address you give."
-  },
-  {
-   "q": "Can I order a custom size or length?",
-   "a": "Yes. We take custom orders for tubing (inside diameter, wall thickness and cut length), custom SynSil sizes, and hose assemblies with custom lengths and end fittings. Share your requirement or drawing and we will confirm what is possible."
-  },
-  {
-   "q": "Which brands and products do you supply?",
-   "a": "SynSil silicone tubing, SaniSure USA tubing and mixing (we are the India partner for SaniSure USA), ARAI pumps with pump tubing, plus gaskets, fittings and hose assemblies."
-  },
-  {
-   "q": "Which documents can I get?",
-   "a": "What is available depends on the product, so ask when you enquire. You can request a datasheet from any product page, and our company brochure is available from the Downloads page after you send your details."
-  },
-  {
-   "q": "Can I try a solution before scaling up?",
-   "a": "Yes. We offer technical trials so you can test a solution in your own setup before you commit to a larger order."
-  },
-  {
-   "q": "What should I include in my enquiry?",
-   "a": "The application and fluid, any material you have in mind, inside diameter, wall thickness and length, quantity and delivery date, the pump type if it will be pumped, the sterilisation method, and the documentation your quality team needs."
-  },
-  {
-   "q": "Where are you based?",
-   "a": "Our head office is in Thane (West) and our factory is in Dombivli (East), Maharashtra. Addresses and maps are on the Contact page."
-  }
- ]
+  "intro": "Quick answers before you enquire.",
+  "items": [
+    {
+      "q": "How do I ask for a quote?",
+      "a": "Tick the products you need with Add to enquiry, then send one enquiry from the Contact page. You can also use the form directly or call us. Tell us the application, fluid, size, quantity and the date you need it by, and we will reply to the email address you give."
+    },
+    {
+      "q": "Can I order a custom size or length?",
+      "a": "Yes. We make SynSil™ tubing to custom sizes (inside diameter, wall thickness and cut length) and build hose assemblies with custom lengths and end fittings. Share your requirement or drawing and we will confirm what is possible. See our Custom orders page for details."
+    },
+    {
+      "q": "Which brands and products do you supply?",
+      "a": "Our own SynSil™ range (silicone tubing, hoses, gaskets and fittings, and hose assemblies), and SaniSure® pharma-grade tubing and single-use systems: Mixed4Sure™, One2Fill™, One2Sample®, Fill4Sure™ and RC-40™. We are the India partner for SaniSure USA."
+    },
+    {
+      "q": "Which documents can I get?",
+      "a": "What is available depends on the product, so ask when you enquire. You can request documents from any product page, and our company brochure is available from the Resources page."
+    },
+    {
+      "q": "Can I try a solution before scaling up?",
+      "a": "Yes. We offer technical trials so you can test a solution in your own setup before you commit to a larger order."
+    },
+    {
+      "q": "What should I include in my enquiry?",
+      "a": "The application and fluid, any material you have in mind, inside diameter, wall thickness and length, quantity and delivery date, the pump type if it will be pumped, the sterilisation method, and the documentation your quality team needs."
+    },
+    {
+      "q": "Where are you based?",
+      "a": "Our head office is in Thane (West) and our factory is in Dombivli (East), Maharashtra. Addresses and maps are on the Contact page."
+    }
+  ]
 }

@@ -15,17 +15,25 @@ const BROCHURE_PATH = '/private-downloads/synergy-brochure.pdf';
 
 const LIMITS = { name: 120, company: 160, email: 200, phone: 40, message: 5000 };
 const INTERESTS = {
-  'pharma-grade-tubing': 'Pharma-grade tubing',
-  'gaskets-fittings': 'Gaskets and fittings',
   'synsil-silicone-tubing': 'SynSil silicone tubing',
-  mixing: 'Mixing solutions',
-  'pumps-pump-tubing': 'Pumps and pump tubing',
+  'synsil-hoses': 'SynSil silicone hoses',
+  'gaskets-fittings': 'Gaskets and fittings',
   'hose-assemblies': 'Hose assemblies',
+  'sanisure-tubing': 'SaniSure tubing',
+  'sanisure-mixed4sure': 'SaniSure Mixed4Sure',
+  'sanisure-one2fill': 'SaniSure One2Fill',
+  'sanisure-one2sample': 'SaniSure One2Sample',
+  'sanisure-fill4sure': 'SaniSure Fill4Sure',
+  'sanisure-rc40': 'SaniSure RC-40',
+  'sanisure-systems': 'SaniSure single-use systems',
+  // older names, so enquiry lists saved before the December 2026 restructure still arrive with a label
+  'pharma-grade-tubing': 'SaniSure tubing',
+  mixing: 'SaniSure Mixed4Sure',
   custom: 'Custom order',
   brochure: 'Brochure request',
   other: 'Something else'
 };
-const PRODUCT_SLUGS = ['pharma-grade-tubing', 'gaskets-fittings', 'synsil-silicone-tubing', 'mixing', 'pumps-pump-tubing', 'hose-assemblies'];
+const PRODUCT_SLUGS = ['synsil-silicone-tubing', 'synsil-hoses', 'gaskets-fittings', 'hose-assemblies', 'sanisure-tubing', 'sanisure-mixed4sure', 'sanisure-one2fill', 'sanisure-one2sample', 'sanisure-fill4sure', 'sanisure-rc40', 'pharma-grade-tubing', 'mixing'];
 
 const clean = (v, max) => String(v ?? '').replace(/\r\n?/g, '\n').slice(0, max).trim();
 const oneLine = (v, max) => clean(v, max).replace(/[\r\n\t]+/g, ' ');
@@ -51,7 +59,7 @@ export async function onRequestPost({ request, env }) {
   const reply = (status, ok, message, extra) =>
     wantsJson
       ? json(status, ok ? { ok: true, ...(extra || {}) } : { ok: false, error: message })
-      : page(status, ok ? 'Inquiry sent' : 'Inquiry not sent', ok ? 'Thank you. We received your message.' : message);
+      : page(status, ok ? 'Enquiry sent' : 'Enquiry not sent', ok ? 'Thank you. We received your message.' : message);
 
   // Only accept posts from this site
   const origin = request.headers.get('Origin');
@@ -103,7 +111,7 @@ export async function onRequestPost({ request, env }) {
 
   if (!env.RESEND_API_KEY || !env.CONTACT_TO || !env.CONTACT_FROM) {
     console.error('contact: missing RESEND_API_KEY, CONTACT_TO or CONTACT_FROM');
-    return reply(503, false, 'Inquiries cannot be sent from the website right now.');
+    return reply(503, false, 'Enquiries cannot be sent from the website right now.');
   }
 
   // The brochure link is only handed out when it is configured and the file really exists.
@@ -139,7 +147,7 @@ export async function onRequestPost({ request, env }) {
         from: env.CONTACT_FROM,
         to: env.CONTACT_TO.split(',').map((s) => s.trim()).filter(Boolean),
         reply_to: data.email,
-        subject: `${brochure ? 'Brochure request' : data.products.length > 1 ? `Website enquiry: ${data.products.length} products` : `Website inquiry: ${interestLabel}`} (${data.name})`.slice(0, 200),
+        subject: `${brochure ? 'Brochure request' : data.products.length > 1 ? `Website enquiry: ${data.products.length} products` : `Website enquiry: ${interestLabel}`} (${data.name})`.slice(0, 200),
         text: lines.join('\n')
       })
     });

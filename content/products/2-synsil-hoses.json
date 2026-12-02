@@ -1,14 +1,15 @@
 {
-  "slug": "hose-assemblies",
-  "title": "Hose assemblies",
-  "short": "Hose assemblies",
+  "slug": "synsil-hoses",
+  "menuLabel": "Hoses",
+  "cat": "hoses",
+  "title": "SynSil™ silicone hoses",
+  "short": "SynSil™ hoses",
   "art": "hose",
-  "metaDescription": "Custom sanitary hose assemblies in silicone, PVC, polyurethane and FEP or PTFE lined hose, built in a cleanroom, pressure tested and precision crimped.",
-  "lead": "Custom-built hose assemblies, and the SynSil PRH, WRH and WFH reinforced silicone hose ranges.",
+  "metaDescription": "SynSil reinforced platinum-cured silicone hoses: PRH braided, WRH wire-reinforced and WFH fabric and wire reinforced, 0.25 to 2.5 in inside diameter.",
+  "lead": "Reinforced platinum-cured silicone hoses in three ranges: braided, wire-reinforced, and fabric and wire reinforced.",
   "what": [
-    "We build hose assemblies to order in different materials, for sanitary hose applications in BioPharma and related processes. Bulk hose is cut to length and the end fittings (stainless steel 316L) are fitted in-house.",
-    "Assemblies are built in a cleanroom, pressure tested at 1.5 times working pressure and precision crimped, so the assembly is not contaminated during the build.",
-    "Our SynSil hoses are platinum-cured silicone with a reinforcement layer for strength, pressure and vacuum resistance. They stand up to autoclave, gamma, CIP and SIP, so they can be reused across batches."
+    "SynSil hoses are platinum-cured silicone with a reinforcement layer for strength and for pressure and vacuum resistance. They stand up to autoclave, gamma, CIP and SIP, so they can be reused across batches.",
+    "There are three ranges. PRH hose has a polyester braid, WRH hose has a stainless steel helical wire, and WFH hose combines fabric and wire. All come in 10 m packs, translucent or white, or cut to length."
   ],
   "applications": [
     "Pharmaceutical liquid, buffer and media transfer",
@@ -17,21 +18,12 @@
     "Powder and granule conveying",
     "CIP and SIP return lines",
     "Steam",
-    "High-pressure transfer in biotech production",
-    "Load cell applications",
     "Food and beverage processing"
   ],
   "materials": [
-    "Silicone",
-    "PVC",
-    "Polyurethane",
-    "FEP-lined",
-    "PTFE-lined",
-    "SynSil hose: platinum-cured silicone"
+    "Platinum-cured silicone with polyester braid, stainless steel wire, or fabric and wire reinforcement"
   ],
   "options": [
-    "Braided, wire-reinforced or anti-static",
-    "Custom lengths and end fittings",
     "PRH hose: polyester braid, 0.25 to 1 in inside diameter, 75 to 160 PSI working pressure, to 200 °C",
     "WRH hose: stainless-steel helical wire, 1 to 2.5 in inside diameter, 30 to 60 PSI working pressure, vacuum resistant, to 175 °C",
     "WFH hose: fabric and wire reinforced, 0.5 to 2.5 in inside diameter, 80 to 180 PSI working pressure, to 175 °C",
@@ -40,10 +32,10 @@
   ],
   "documentation": [
     {
-      "text": "Ask us which documentation is available for the hose assembly you are considering.",
+      "text": "Ask us which documentation is available for the hose you are considering.",
       "always": true
     },
-    "Pressure integrity records and full batch traceability",
+    "Batch traceability",
     {
       "text": "Compliance with USP Class VI, 3A Sanitary Standard 18-01 and RoHS",
       "pending": "Stated in the SynSil hose brochure and on the live site. Say which hoses and assemblies they apply to, and provide the supporting documents."
@@ -59,10 +51,9 @@
   ],
   "inquire": [
     "Application and medium",
-    "Hose material and reinforcement",
+    "Hose range and reinforcement",
     "Inside diameter and length",
     "Operating pressure, temperature and vacuum",
-    "End fittings",
     "Steam or sterilisation requirements",
     "Documentation your quality team needs"
   ]

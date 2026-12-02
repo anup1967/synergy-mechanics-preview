@@ -5,91 +5,172 @@
   "questions": [
     {
       "id": "need",
-      "q": "What do you need to do?",
+      "q": "What do you need?",
       "options": [
-        { "v": "transfer", "l": "Move fluid from one point to another", "hint": "Tubing and hose" },
-        { "v": "pump", "l": "Pump or dose a fluid", "hint": "Pumps and pump tubing" },
-        { "v": "mix", "l": "Mix or prepare a solution", "hint": "Single-use or reusable mixing" },
-        { "v": "connect", "l": "Connect or seal parts of the line", "hint": "Gaskets, fittings and hose assemblies" }
+        {
+          "v": "tubing",
+          "l": "Tubing for fluid transfer or pumping",
+          "hint": "SynSil™ or SaniSure® tubing"
+        },
+        {
+          "v": "hose",
+          "l": "Hose or a hose assembly",
+          "hint": "Reinforced hose, cut and crimped to order"
+        },
+        {
+          "v": "connect",
+          "l": "Gaskets, fittings or connectors",
+          "hint": "Seal and join parts of the line"
+        },
+        {
+          "v": "system",
+          "l": "A single-use system",
+          "hint": "Mixing, filling, sampling or cell culture"
+        }
       ]
     },
     {
-      "id": "clean",
-      "q": "How will it be cleaned or sterilised?",
+      "id": "use",
+      "q": "How will it be used?",
       "options": [
-        { "v": "gamma", "l": "Gamma or autoclave", "hint": "Sterilised before or after use" },
-        { "v": "inplace", "l": "Steam or cleaning in place (SIP, CIP)", "hint": "Cleaned without taking the line apart" },
-        { "v": "unsure", "l": "Not sure yet" }
+        {
+          "v": "reuse",
+          "l": "Reused across batches",
+          "hint": "Autoclaved, steamed or cleaned in place"
+        },
+        {
+          "v": "single",
+          "l": "Single use, then discarded",
+          "hint": "Closed, ready-to-use assemblies"
+        },
+        {
+          "v": "unsure",
+          "l": "Not sure yet"
+        }
       ]
     },
     {
-      "id": "duty",
-      "q": "What are the working conditions?",
+      "id": "task",
+      "q": "What is the main task?",
       "options": [
-        { "v": "gentle", "l": "Low pressure, standard use" },
-        { "v": "pressure", "l": "Higher pressure or vacuum", "hint": "Reinforced hose" },
-        { "v": "small", "l": "Small bore, up to about 25 mm inside diameter" }
+        {
+          "v": "transfer",
+          "l": "Transfer or pump a fluid"
+        },
+        {
+          "v": "pressure",
+          "l": "Higher pressure, steam or vacuum"
+        },
+        {
+          "v": "mix",
+          "l": "Mix or prepare a solution"
+        },
+        {
+          "v": "fill",
+          "l": "Fill or sample"
+        },
+        {
+          "v": "culture",
+          "l": "Grow cells in roller bottles"
+        }
       ]
     }
   ],
   "weights": {
     "need": {
-      "transfer": { "synsil-silicone-tubing": 3, "pharma-grade-tubing": 3, "hose-assemblies": 2, "gaskets-fittings": 1 },
-      "pump": { "pumps-pump-tubing": 4, "synsil-silicone-tubing": 2, "pharma-grade-tubing": 2 },
-      "mix": { "mixing": 5 },
-      "connect": { "gaskets-fittings": 4, "hose-assemblies": 2 }
+      "tubing": {
+        "synsil-silicone-tubing": 4,
+        "sanisure-tubing": 4
+      },
+      "hose": {
+        "synsil-hoses": 4,
+        "hose-assemblies": 4
+      },
+      "connect": {
+        "gaskets-fittings": 5,
+        "hose-assemblies": 1
+      },
+      "system": {
+        "sanisure-mixed4sure": 3,
+        "sanisure-one2fill": 3,
+        "sanisure-one2sample": 3,
+        "sanisure-fill4sure": 3,
+        "sanisure-rc40": 3
+      }
     },
-    "clean": {
-      "gamma": { "synsil-silicone-tubing": 2, "pharma-grade-tubing": 2, "hose-assemblies": 1, "mixing": 1 },
-      "inplace": { "gaskets-fittings": 2, "hose-assemblies": 2, "synsil-silicone-tubing": 1 },
+    "use": {
+      "reuse": {
+        "synsil-silicone-tubing": 2,
+        "synsil-hoses": 2,
+        "hose-assemblies": 2,
+        "gaskets-fittings": 2
+      },
+      "single": {
+        "sanisure-tubing": 2,
+        "sanisure-mixed4sure": 2,
+        "sanisure-one2fill": 2,
+        "sanisure-one2sample": 2,
+        "sanisure-fill4sure": 2,
+        "sanisure-rc40": 2
+      },
       "unsure": {}
     },
-    "duty": {
-      "gentle": { "synsil-silicone-tubing": 1, "pharma-grade-tubing": 1 },
-      "pressure": { "hose-assemblies": 3, "gaskets-fittings": 1 },
-      "small": { "synsil-silicone-tubing": 2, "pharma-grade-tubing": 1 }
+    "task": {
+      "transfer": {
+        "synsil-silicone-tubing": 2,
+        "sanisure-tubing": 2,
+        "synsil-hoses": 1
+      },
+      "pressure": {
+        "synsil-hoses": 3,
+        "hose-assemblies": 3,
+        "gaskets-fittings": 1
+      },
+      "mix": {
+        "sanisure-mixed4sure": 5
+      },
+      "fill": {
+        "sanisure-one2fill": 4,
+        "sanisure-fill4sure": 4,
+        "sanisure-one2sample": 4,
+        "sanisure-tubing": 1
+      },
+      "culture": {
+        "sanisure-rc40": 6
+      }
     }
   },
   "why": {
     "synsil-silicone-tubing": {
-      "transfer": "Platinum-cured silicone, 3 to 25 mm inside diameter, in 10 m or 30 m packs or cut to length.",
-      "pump": "Sizes that match peristaltic pump tube sizes #15 to #88.",
-      "default": "Platinum-cured silicone tubing for BioPharma fluid handling."
+      "default": "Platinum-cured silicone, 3 to 25 mm inside diameter, in 10 m or 30 m packs or cut to length. Reusable across batches."
     },
-    "pharma-grade-tubing": {
-      "transfer": "Tubing from SaniSure® in platinum-cured silicone, TPE, FEP, Kynar and PFA, with custom diameters and lengths.",
-      "pump": "Tubing for pumping and metering, in several materials, cut to the length you need.",
-      "default": "Tubing for aseptic fluid transfer and pumping, supplied from SaniSure® USA."
-    },
-    "hose-assemblies": {
-      "transfer": "Reinforced SynSil™ hoses from 0.25 to 2.5 in, or custom-built assemblies in silicone, PVC, polyurethane or lined hose.",
-      "connect": "Hose assemblies are built to order with the end fittings you need.",
-      "default": "Custom-built hose assemblies for sanitary applications."
+    "synsil-hoses": {
+      "default": "Braided, wire-reinforced, and fabric and wire reinforced silicone hose, 0.25 to 2.5 in, for pressure, steam and vacuum."
     },
     "gaskets-fittings": {
-      "connect": "Sanitary gaskets, fittings and clamps that join the parts of a fluid path.",
-      "default": "Sanitary gaskets, fittings and clamps."
+      "default": "Sanitary gaskets in silicone, EPDM, Teflon-encapsulated EPDM and FKM, and PP, PC and PVDF connectors, with lot certification."
     },
-    "pumps-pump-tubing": {
-      "pump": "Peristaltic and low-shear diaphragm pumps, with matching pump tubing.",
-      "default": "Peristaltic and low-shear diaphragm pumps."
+    "hose-assemblies": {
+      "default": "Hose cut to length and crimped in our cleanroom with grease-free crimping, then pressure tested."
     },
-    "mixing": {
-      "mix": "Single-use mixing from SaniSure®, or reusable SS316L stainless steel systems.",
-      "default": "Single-use and reusable mixing for BioPharma processes."
+    "sanisure-tubing": {
+      "default": "SaniSure® tubing in platinum-cured silicone, TPE, FEP, Kynar and PFA, with custom sizes and lot traceability."
+    },
+    "sanisure-mixed4sure": {
+      "default": "A single-use mixing platform in ready-to-use bottles and carboys for small volumes."
+    },
+    "sanisure-one2fill": {
+      "default": "Fills several bottles at once from one single-use assembly."
+    },
+    "sanisure-one2sample": {
+      "default": "Several samples through one connection, with configurable containers."
+    },
+    "sanisure-fill4sure": {
+      "default": "A single-use filling assembly designed around your drug product."
+    },
+    "sanisure-rc40": {
+      "default": "Automated, closed roller bottle processing for adherent cell culture."
     }
   },
-  "extra": {
-    "synsil-silicone-tubing": {
-      "clean": { "gamma": "Gamma and autoclave sterilisable." },
-      "duty": { "small": "Inside diameter from 3 to 25 mm." }
-    },
-    "hose-assemblies": {
-      "clean": { "inplace": "Stands up to CIP, SIP, autoclave and gamma." },
-      "duty": { "pressure": "Working pressure 30 to 180 PSI across the PRH, WRH and WFH ranges. WRH is vacuum resistant." }
-    },
-    "gaskets-fittings": {
-      "clean": { "inplace": "Silicone gaskets work from -20 to 220 °C and suit SIP and CIP." }
-    }
-  }
+  "extra": {}
 }

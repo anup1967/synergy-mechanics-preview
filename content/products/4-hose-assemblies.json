@@ -1,0 +1,55 @@
+{
+  "slug": "hose-assemblies",
+  "menuLabel": "Hose Assemblies (Crimping)",
+  "cat": "hoses",
+  "title": "Hose assemblies",
+  "short": "Hose assemblies",
+  "art": "hose",
+  "metaDescription": "SynSil custom hose assemblies, cut to length and crimped in a cleanroom with grease-free, cleanroom-compatible crimping, pressure tested before dispatch.",
+  "lead": "Custom hose assemblies, cut to length and crimped in our cleanroom with grease-free crimping.",
+  "what": [
+    "We build hose assemblies to order for sanitary hose applications in BioPharma and related processes. Bulk hose is cut to length and the stainless steel 316L end fittings are fitted in-house.",
+    "Crimping is done in the cleanroom on cleanroom-compatible equipment. It is grease-free and uses Teflon slides, so the assembly is not contaminated while it is built. Each assembly is pressure tested at 1.5 times its working pressure."
+  ],
+  "applications": [
+    "Pharmaceutical liquid, buffer and media transfer",
+    "High-pressure transfer in biotech production",
+    "Load cell applications",
+    "CIP and SIP lines",
+    "Steam"
+  ],
+  "materials": [
+    "SynSil platinum-cured silicone hose",
+    "PVC",
+    "Polyurethane",
+    "FEP-lined",
+    "PTFE-lined",
+    "End fittings: stainless steel 316L"
+  ],
+  "options": [
+    "Braided, wire-reinforced or anti-static hose",
+    "Custom lengths and end fittings",
+    "Cleanroom-compatible, grease-free crimping with Teflon slides",
+    "Pressure tested at 1.5 times working pressure"
+  ],
+  "documentation": [
+    {
+      "text": "Ask us which documentation is available for the hose assembly you are considering.",
+      "always": true
+    },
+    "Pressure integrity records and full batch traceability",
+    {
+      "text": "Compliance with USP Class VI, 3A Sanitary Standard 18-01 and RoHS",
+      "pending": "Stated in the SynSil hose brochure and on the live site. Say which hoses and assemblies they apply to, and provide the supporting documents."
+    }
+  ],
+  "inquire": [
+    "Application and medium",
+    "Hose material and reinforcement",
+    "Inside diameter and length",
+    "Operating pressure, temperature and vacuum",
+    "End fittings",
+    "Steam or sterilisation requirements",
+    "Documentation your quality team needs"
+  ]
+}

@@ -1,17 +1,43 @@
 {
   "title": "Fluid handling and single-use technologies for BioPharma",
-  "metaDescription": "Single-use and fluid handling solutions for BioPharma manufacturers in India: tubing, gaskets, mixing, pumps and hose assemblies. India partner for SaniSure USA.",
+  "metaDescription": "SynSil silicone tubing, hoses, gaskets and hose assemblies, and SaniSure single-use technologies, for BioPharma manufacturers in India.",
   "hero": {
     "heading": "Fluid handling for BioPharma, built around your process.",
-    "lead": "Single-use and fluid handling systems for BioPharma manufacturers, with application support from the Synergy Mechanics team. We are the India partner for SaniSure USA.",
+    "lead": "SynSil™ silicone tubing, hoses and hose assemblies from our own cleanroom plant, and SaniSure® single-use technologies, with application support from our team.",
     "primary": "Discuss a project",
     "secondary": "Explore solutions",
-    "artCaption": "Animated illustration of a peristaltic pump, not a photograph of an actual Synergy Mechanics product."
+    "artCaption": "Animated illustration of a peristaltic pump."
   },
   "path": {
     "heading": "Where our solutions sit in a fluid path",
-    "intro": "A BioPharma fluid path moves a product from one step to the next. Each part of it is something we supply or build. Choose any part below to open its page.",
-    "caption": "Simplified illustration. Real fluid paths vary by process."
+    "intro": "A BioPharma fluid path moves a product from one step to the next. Select a step to see what we supply for it.",
+    "steps": [
+      {
+        "label": "Mixing Solutions",
+        "art": "mixing",
+        "href": "/solutions/sanisure-usa/#mixed4sure"
+      },
+      {
+        "label": "Pump Application Tubing",
+        "art": "pump",
+        "href": "/solutions/synsil-silicone-tubing/"
+      },
+      {
+        "label": "Fluid Transfer Application",
+        "art": "tubing",
+        "href": "/solutions/sanisure-usa/#tubing"
+      },
+      {
+        "label": "Gaskets & Fittings",
+        "art": "fittings",
+        "href": "/solutions/gaskets-fittings/"
+      },
+      {
+        "label": "Hose Assemblies",
+        "art": "hose",
+        "href": "/solutions/hose-assemblies/"
+      }
+    ]
   },
   "approach": {
     "heading": "More than a supplier",
@@ -27,7 +53,7 @@
       },
       {
         "title": "Documentation and quality assurance",
-        "text": "Documentation that supports your quality and compliance processes. What is available depends on the product, so ask when you inquire."
+        "text": "Documentation that supports your quality and compliance processes. What is available depends on the product, so ask when you enquire."
       },
       {
         "title": "After-sales service",
@@ -41,10 +67,9 @@
     "link": "About Synergy Mechanics"
   },
   "cta": {
-    "heading": "Tell us about your fluid path",
-    "text": "Share your application, fluid and quantities. We will come back with the right product and the documentation available for it.",
-    "button": "Discuss a project",
-    "brochure": "Get the brochure"
+    "heading": "Tell us what you need to move",
+    "text": "Share your application, fluid and quantities. We will recommend the right product and send the documents your quality team needs.",
+    "button": "Discuss a project"
   },
   "why": {
     "heading": "Why choose Synergy Mechanics",
@@ -52,11 +77,11 @@
     "cards": [
       {
         "title": "99% on-time delivery",
-        "text": "Reliable delivery to keep your operations running smoothly."
+        "text": "Reliable delivery keeps your operations running smoothly."
       },
       {
         "title": "Globally sourced, validated products",
-        "text": "World-class products meeting international standards. Ask which documentation and lot records come with each product."
+        "text": "Products from leading global manufacturers, made to international standards. Ask which documentation and lot records come with each product."
       },
       {
         "title": "Application support and technical expertise",
@@ -75,8 +100,7 @@
     "chips": [
       "Custom inside diameter and wall thickness",
       "Custom cut lengths",
-      "Custom SynSil sizes",
-      "Hose assemblies with custom lengths and end fittings",
+      "Hose assemblies crimped in the cleanroom",
       "Braided, wire-reinforced or anti-static hose"
     ],
     "steps": [
@@ -84,7 +108,7 @@
       "We confirm the specification with you",
       "Order and delivery"
     ],
-    "button": "Request a custom order",
+    "button": "See custom orders",
     "note": "Custom orders available across tubing and hose assemblies. Ask about other products."
   },
   "stats": [
@@ -147,29 +171,21 @@
     ]
   },
   "finder": {
-    "kicker": "Find your product",
-    "heading": "Go straight to what you need",
-    "text": "Use the guide, search by product, material or use, or pick a category.",
+    "kicker": "Our products",
+    "heading": "The SynSil™ and SaniSure® ranges",
+    "text": "Use the guide, search by product, material or use, or filter by range.",
     "cats": [
       [
         "all",
         "All products"
       ],
       [
-        "tubing",
-        "Tubing"
+        "synsil",
+        "SynSil™ range"
       ],
       [
-        "mixing",
-        "Mixing"
-      ],
-      [
-        "pumps",
-        "Pumps"
-      ],
-      [
-        "fittings",
-        "Fittings and hose"
+        "sanisure",
+        "SaniSure® range"
       ]
     ]
   },
@@ -216,9 +232,9 @@
       "closing": "A long-term association built on respect, presence and continuity."
     },
     "roshini": {
-      "name": "Roshini Daycare & Respite Home Foundation",
+      "name": "Roshni Daycare & Respite Home Foundation",
       "place": "Thane",
-      "meaning": "Roshini means “light”",
+      "meaning": "Roshni means “light”",
       "founded": "Founded on 18 January 2025",
       "text": "A daycare and respite home for children and young adults with intellectual and developmental disabilities. Roshini provides holistic support through structured care, creative expression, vocational exposure, computer basics and life-skills development. Its work is rooted in patience, dignity and belief in every individual's potential.",
       "tags": [
@@ -230,6 +246,12 @@
       ],
       "stands": "The foundation stands for abilities over limitations, and for gentle, consistent guidance that helps each child build confidence, independence and belonging."
     },
-    "button": "Read our full commitment"
+    "button": "Read our full commitment",
+    "home": {
+      "kicker": "Community",
+      "heading": "Celebrating together with Roshni Foundation",
+      "text": "Our team spends time with the children and young people of Roshni Foundation in Thane, and we celebrate festivals together at our facility.",
+      "link": "Visit the Roshni Foundation page"
+    }
   }
 }

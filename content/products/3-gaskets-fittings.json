@@ -3,8 +3,8 @@
   "title": "Gaskets and fittings",
   "short": "Gaskets and fittings",
   "art": "fittings",
-  "metaDescription": "Sanitary gaskets, fittings and clamps for BioPharma fluid paths: silicone, EPDM, PTFE-encapsulated EPDM and FKM gaskets; PP, PC and PVDF fittings.",
-  "lead": "Sanitary gaskets, fittings and clamps that join the parts of a fluid path.",
+  "metaDescription": "SynSil sanitary gaskets, fittings and clamps: silicone, EPDM, Teflon-encapsulated EPDM and FKM gaskets; PP, PC and PVDF connectors, with lot certification.",
+  "lead": "Sanitary gaskets, fittings and clamps that join and seal the parts of a fluid path, with lot certification.",
   "what": [
     "Gaskets seal each connection and fittings join tubing, hose and equipment. We offer sanitary gaskets, fittings and clamps for BioPharma fluid paths.",
     "Our SynSil tri-clamp gaskets are moulded from high-purity platinum-cured silicone for leak-proof sealing of sterile pipelines. They work from -20 to 220 °C, suit SIP and CIP cleaning, are free from animal-derived content and are packed in a cleanroom."
@@ -17,7 +17,7 @@
     "Splitting or combining flow with Y connectors"
   ],
   "materials": [
-    "Gaskets: silicone, EPDM, PTFE-encapsulated EPDM, FKM",
+    "Gaskets: silicone, EPDM, Teflon-encapsulated EPDM, FKM",
     "Fittings: PP, PC, PVDF"
   ],
   "options": [
@@ -32,13 +32,10 @@
       "text": "Ask us which documentation is available for the gaskets and fittings you are considering.",
       "always": true
     },
+    "Lot certification to support compliance",
     {
       "text": "Compliance with FDA 21 CFR for the silicone gaskets",
       "pending": "Stated in the SynSil catalogue. Provide the supporting test report before it is published."
-    },
-    {
-      "text": "Lot number certification to support compliance",
-      "pending": "The live site says gaskets, fittings and clamps carry lot certification. Confirm which products, and what the certificate states."
     }
   ],
   "inquire": [
@@ -48,5 +45,16 @@
     "Cleaning or sterilisation method",
     "Quantity",
     "Documentation your quality team needs"
-  ]
+  ],
+  "menuLabel": "Gaskets & Fittings",
+  "cat": "fittings",
+  "spec": {
+    "title": "Gaskets and fittings",
+    "intro": "Sanitary gaskets, fittings and clamps with lot certification to support compliance.",
+    "list": [
+      "Gasket materials: silicone, EPDM, Teflon-encapsulated EPDM, FKM",
+      "Fitting materials: PP, PC, PVDF",
+      "Fittings: straight and reducing connectors, Y connectors"
+    ]
+  }
 }

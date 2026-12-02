@@ -1,0 +1,102 @@
+{
+  "slug": "sanisure-usa",
+  "name": "SaniSure",
+  "title": "SaniSure single-use technologies",
+  "metaDescription": "SaniSure single-use technologies from Synergy Mechanics: pharma-grade tubing, Mixed4Sure, One2Fill, One2Sample, Fill4Sure and RC-40.",
+  "lead": "We are the India partner for SaniSure, supplying its pharma-grade tubing and single-use systems for bioprocessing.",
+  "about": [
+    "SaniSure specialises in single-use technologies for complex flow paths and closed-system designs. Its range spans proprietary systems, custom assemblies and engineered components for bioprocessing and advanced therapies.",
+    "Through our partnership, we bring SaniSure products to manufacturers in India and support you with selection, documentation and supply."
+  ],
+  "website": {
+    "url": "https://sanisure.com",
+    "label": "Visit sanisure.com"
+  },
+  "items": [
+    {
+      "id": "tubing",
+      "enq": "sanisure-tubing",
+      "name": "Tubings",
+      "full": "SaniSure pharma-grade tubing",
+      "tagline": "Pharma-grade tubing for aseptic fluid transfer and pumping",
+      "cat": "tubing",
+      "image": "/images/products/pharma-grade-tubing-complete.webp",
+      "concept": true,
+      "text": "Tubing for aseptic fluid transfer and pumping, in five materials and in custom sizes and cut lengths.",
+      "spec": {
+        "title": "Premier pharma-grade tubing",
+        "intro": "A range of USP Class VI compliant tubing for aseptic fluid transfer and pumping, from SaniSure.",
+        "list": [
+          "USP Class VI, ISO 10993 and FDA 21 CFR-compliant materials",
+          "Materials: platinum-cured silicone, TPE, FEP, Kynar, PFA",
+          "Custom sizes: inside diameter, wall thickness, cut lengths",
+          "Documentation: CoAs, extractables and leachables, lot traceability",
+          "Sterilisation: gamma, autoclave, EO"
+        ],
+        "applications": "Fluid transfer, sampling, dispensing, pumping, metering and sterile filling."
+      },
+      "url": "https://sanisure.com/products/tubing/"
+    },
+    {
+      "id": "mixed4sure",
+      "enq": "sanisure-mixed4sure",
+      "name": "Mixed4Sure™",
+      "tagline": "Small-volume single-use mixing platform",
+      "cat": "single-use",
+      "image": "/images/sanisure/mixed4sure.webp",
+      "alt": "Mixed4Sure single-use mixing bottle with its tubing and connectors",
+      "text": "A single-use mixing platform built into ready-to-use bottles and carboys, for small-volume mixing in commercial biopharmaceutical manufacturing.",
+      "url": "https://sanisure.com/solutions/mixed4sure/"
+    },
+    {
+      "id": "one2fill",
+      "enq": "sanisure-one2fill",
+      "name": "One2Fill™",
+      "tagline": "Single-use, simultaneous filling",
+      "cat": "single-use",
+      "image": "/images/sanisure/one2fill.webp",
+      "alt": "One2Fill single-use assembly filling several bottles at once",
+      "text": "Fills several bottles at the same time from one single-use assembly, for media and buffer preparation, sampling and drug substance filling.",
+      "url": "https://sanisure.com/solutions/one2fill/"
+    },
+    {
+      "id": "one2sample",
+      "enq": "sanisure-one2sample",
+      "name": "One2Sample®",
+      "tagline": "Simple, secure, configurable sampling",
+      "cat": "single-use",
+      "image": "/images/sanisure/one2sample.webp",
+      "alt": "One2Sample sampling assembly with several sample containers on a stand",
+      "text": "Takes several samples through a single connection, with configurable assemblies and container types for simultaneous or sequential sampling.",
+      "url": "https://sanisure.com/solutions/one2sample/"
+    },
+    {
+      "id": "fill4sure",
+      "enq": "sanisure-fill4sure",
+      "name": "Fill4Sure™",
+      "tagline": "Custom single-use filling assemblies",
+      "cat": "single-use",
+      "image": "/images/sanisure/fill4sure.webp",
+      "alt": "Fill4Sure single-use filling assembly feeding a row of filling needles",
+      "text": "A single-use filling assembly designed around your drug product, for aseptic filling and delivery.",
+      "url": "https://sanisure.com/solutions/fill4sure/"
+    },
+    {
+      "id": "rc-40",
+      "enq": "sanisure-rc40",
+      "name": "RC-40™",
+      "tagline": "Automated roller bottle processing",
+      "cat": "single-use",
+      "image": "/images/sanisure/rc40.webp",
+      "alt": "RC-40 roller bottle system with two racks of roller bottles",
+      "text": "Automates adherent cell culture in roller bottles as a closed system, from inoculation and media changes through to harvest.",
+      "url": "https://sanisure.com/solutions/rc-40/"
+    }
+  ],
+  "pending": [
+    {
+      "text": "Permission to show SaniSure product images and names",
+      "pending": "Images are cropped from sanisure.com screenshots. Confirm SaniSure allows this, or ask SaniSure for official product images."
+    }
+  ]
+}

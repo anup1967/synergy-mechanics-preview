@@ -2,7 +2,7 @@
   "name": "Synergy Mechanics",
   "domain": "https://www.synergymechanics.com",
   "tagline": "Fluid handling and single-use technologies for BioPharma manufacturing",
-  "defaultDescription": "Synergy Mechanics supplies single-use and fluid handling solutions for BioPharma manufacturers in India: tubing, gaskets and fittings, mixing, pumps and hose assemblies. India partner for SaniSure USA.",
+  "defaultDescription": "Synergy Mechanics supplies SynSil silicone tubing, hoses, gaskets and hose assemblies, and SaniSure single-use technologies, to BioPharma manufacturers in India.",
   "legalName": {
     "text": "Synergy Mechanics Private Limited",
     "pending": "Business directories list the company as Synergy Mechanics Private Limited. Confirm the exact registered name before it appears in the footer and legal pages."
@@ -17,12 +17,16 @@
       "href": "/quality-support/"
     },
     {
+      "label": "Resources",
+      "href": "/resources/"
+    },
+    {
       "label": "About",
       "href": "/about/"
     },
     {
-      "label": "Inclusion",
-      "href": "/inclusion/"
+      "label": "Roshni Foundation",
+      "href": "/roshni-foundation/"
     }
   ],
   "ctaLabel": "Discuss a project",

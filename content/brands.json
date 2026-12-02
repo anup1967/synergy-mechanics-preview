@@ -1,127 +1,57 @@
 {
-  "intro": "Synergy Mechanics brings three names together under one roof. Pick a brand to see its products, materials and size options.",
-  "also": {
-    "heading": "Also from Synergy Mechanics",
-    "text": "Fittings and hose assemblies that connect the rest of the fluid path.",
-    "families": [
-      "gaskets-fittings",
-      "hose-assemblies"
-    ]
+  "company": {
+    "short": "SMPL",
+    "name": "Synergy Mechanics Private Limited"
   },
-  "brands": [
+  "intro": "Our products come in three sections: our own SynSil range, SaniSure single-use technologies, and ARAI pumps.",
+  "sections": [
     {
+      "id": "section-a",
+      "letter": "A",
       "slug": "synsil",
       "name": "SynSil",
-      "kicker": "Silicone tubing",
-      "short": "Platinum-cured silicone tubing for cost-sensitive BioPharma applications.",
-      "title": "SynSil platinum-cured silicone tubing",
-      "metaDescription": "SynSil platinum-cured silicone tubing: 3 to 25 mm inside diameter, 50 to 60 Shore A, gamma and autoclave sterilisable, cleanroom made and packed.",
-      "lead": "SynSil is our platinum-cured silicone tubing for BioPharma fluid transfer, made and packed in a cleanroom for applications where cost matters as much as cleanliness.",
+      "kicker": "Our own range",
+      "short": "Platinum-cured silicone tubing, hoses, gaskets and fittings, and hose assemblies, made in our cleanroom plant.",
       "about": [
-        "SynSil is our own line of platinum-cured silicone tubing, hoses and gaskets, developed for purity, consistency and compliance. The tubing is made and packed in an ISO Class 7 cleanroom with automated extrusion and infrared curing, and it can be reused across batches.",
-        "It is made in a facility that processes only platinum-cured silicone, so there is no cross-contamination. Raw materials come through global sourcing partners, and each batch is traceable and validated.",
-        "Standard sizes are usually available off the shelf or within a week. Tubing comes in 10 m standard packs, 30 m packs, or cut to the length you need."
+        "SynSil is our own range of platinum-cured silicone tubing, hoses and gaskets, developed for purity, consistency and compliance. It is made in a facility that processes only platinum-cured silicone, so there is no cross-contamination, and each batch is traceable.",
+        "Standard tubing sizes are usually available off the shelf or within a week."
       ],
-      "families": [
-        "synsil-silicone-tubing"
-      ],
-      "sizes": [
-        "Inside diameter: 3 to 25 mm",
-        "Outside diameter: 5 to 35 mm",
-        "Wall thickness: 1 to 6 mm",
-        "Hardness: 50 to 60 Shore A",
-        "Packs: 10 m standard, 30 m, or custom lengths",
-        "Need a size between or beyond these? Ask us for custom sizes."
-      ],
-      "specs": [
-        "Platinum-cured silicone only",
-        {
-          "text": "USP Class VI and FDA 21 CFR 177.2600",
-          "pending": "Stated in the SynSil catalogue. Publish after the USP Class VI and FDA test reports are on file."
-        },
-        "Phthalate-free, nitrosamine-free and BSE/TSE-free",
-        "Gamma and autoclave sterilisable",
-        "Batch-level certificate of analysis and validation documents",
-        "Ultra-smooth bore, transparent, odourless and tasteless",
-        "Automated PLC-controlled extrusion and infrared curing",
-        "Made in a facility that processes only platinum-cured silicone",
-        "Hose ranges: PRH, WRH and WFH, 0.25 to 2.5 in, up to 180 PSI working pressure",
-        "Tri-clamp gaskets, -20 to 220 °C, SIP and CIP compatible",
-        "Reusable across batches"
+      "photo": {
+        "src": "/images/team/team-05-zone1-holding-tubing.webp",
+        "alt": "Team member in cleanroom clothing holding a length of silicone tubing in production zone 1",
+        "caption": "SynSil™ tubing in production zone 1 of our cleanroom."
+      },
+      "products": [
+        "synsil-silicone-tubing",
+        "synsil-hoses",
+        "gaskets-fittings",
+        "hose-assemblies"
       ]
     },
     {
+      "id": "section-b",
+      "letter": "B",
       "slug": "sanisure-usa",
-      "name": "SaniSure USA",
-      "kicker": "Tubing and mixing",
-      "short": "Pharma-grade tubing in five materials, and a single-use mixing platform, supplied from SaniSure USA.",
-      "title": "SaniSure USA products",
-      "metaDescription": "SaniSure USA pharma-grade tubing and mixing solutions supplied by Synergy Mechanics, in silicone, TPE, FEP, Kynar and PFA, with custom sizes.",
-      "lead": "We supply SaniSure USA pharma-grade tubing and single-use mixing for BioPharma processes.",
-      "about": [
-        "Tubing comes in several materials and in custom sizes and cut lengths. The mixing platform is single-use, with stainless steel options for reusable systems."
-      ],
-      "families": [
-        "pharma-grade-tubing",
-        "mixing"
-      ],
-      "sizes": [
-        {
-          "text": "Size table for each tubing material, and mixing volumes",
-          "pending": "Add SaniSure's size charts and available mixing volumes."
-        }
-      ],
-      "specs": [
-        "Platinum-cured silicone, TPE, FEP, Kynar and PFA tubing",
-        "Custom inside diameter, wall thickness and cut length",
-        "Single-use mixing platform",
-        {
-          "text": "Brand name and logo permission from SaniSure",
-          "pending": "Confirm Synergy may show the SaniSure name and logo, and the agreed wording."
-        },
-        {
-          "text": "Sterilisation and compliance by material",
-          "pending": "Confirm per material, with supplier reports."
-        }
-      ],
+      "name": "SaniSure",
+      "kicker": "Single-use technologies",
+      "short": "Pharma-grade tubing and single-use systems for mixing, filling, sampling and cell culture.",
       "website": {
         "url": "https://sanisure.com",
         "label": "Visit sanisure.com"
       }
     },
     {
+      "id": "section-c",
+      "letter": "C",
       "slug": "arai-pumps",
       "name": "ARAI Pumps",
-      "kicker": "Pumps",
-      "short": "Peristaltic and low-shear diaphragm pumps, with pump tubing to match.",
-      "title": "ARAI Pumps",
-      "metaDescription": "ARAI pumps from Synergy Mechanics: peristaltic and low-shear diaphragm pumps with matching pump tubing for BioPharma processes.",
-      "lead": "ARAI pumps move product gently and reliably, with pump tubing from our range to match.",
-      "about": [
-        "The range covers peristaltic pumps and low-shear diaphragm pumps. Tell us the fluid, flow and pressure and we will help you choose."
-      ],
-      "families": [
-        "pumps-pump-tubing"
-      ],
-      "sizes": [
-        {
-          "text": "Models, flow ranges and head sizes",
-          "pending": "Add the ARAI model list with flow range, pressure and connection sizes."
-        }
-      ],
-      "specs": [
-        "Peristaltic pumps",
-        "Low-shear diaphragm pumps",
-        "Pump tubing, including silicone options",
-        {
-          "text": "Brand name and logo permission from ARAI",
-          "pending": "Confirm Synergy may show the ARAI name and logo, and the agreed wording."
-        },
-        {
-          "text": "Which pump models are stocked or built to order",
-          "pending": "Confirm with Synergy."
-        }
-      ]
+      "kicker": "Pumps"
+    }
+  ],
+  "pending": [
+    {
+      "text": "USP Class VI and FDA 21 CFR 177.2600",
+      "pending": "Stated in the SynSil catalogue. Publish after the USP Class VI and FDA test reports are on file."
     }
   ]
 }

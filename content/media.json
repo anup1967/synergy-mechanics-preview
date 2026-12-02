@@ -9,9 +9,13 @@
       "src": "/images/photos/gaskets-clear.webp",
       "alt": "Set of clear silicone tri-clamp gaskets in several sizes"
     },
-    "hose-assemblies": {
+    "synsil-hoses": {
       "src": "/images/photos/hose-braided.webp",
-      "alt": "Braided silicone hose, cut to length"
+      "alt": "SynSil braided silicone hose, cut to length"
+    },
+    "hose-assemblies": {
+      "src": "/images/photos/hose-braided-triclamp.webp",
+      "alt": "Braided silicone hose assembly with a stainless steel tri-clamp end fitting"
     }
   },
   "gallery": {
@@ -54,12 +58,7 @@
         "caption": "Custom moulded silicone parts"
       }
     ],
-    "hose-assemblies": [
-      {
-        "src": "/images/photos/hose-braided-triclamp.webp",
-        "alt": "Braided silicone hose with a stainless steel tri-clamp end fitting",
-        "caption": "Braided hose with a tri-clamp end fitting"
-      },
+    "synsil-hoses": [
       {
         "src": "/images/photos/hose-braided-2.webp",
         "alt": "Braided silicone hose seen from the open end",
@@ -75,7 +74,8 @@
         "alt": "White fabric-reinforced hose with a stainless steel end",
         "caption": "Fabric-reinforced hose"
       }
-    ]
+    ],
+    "hose-assemblies": []
   },
   "backgrounds": {
     "extruder": "/images/factory/extruder.webp",
