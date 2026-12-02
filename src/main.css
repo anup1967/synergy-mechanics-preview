@@ -2770,7 +2770,7 @@ main h2, .sec-head h2, .why-head h2, .path-head h2, .sani-copy h2, .split-copy h
 /* Customer logos: uniform height, greyscale until hover */
 .logos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
 .logos li { display: grid; place-items: center; height: 5.5rem; padding: 1rem 1.25rem; border: 1px solid var(--hairline); border-radius: 12px; background: #fff; max-width: none; }
-.logos img { height: 2.5rem; width: auto; max-width: 100%; object-fit: contain; filter: grayscale(1); opacity: .75; transition: filter var(--dur) var(--ease), opacity var(--dur) var(--ease); }
+.logos img { height: 2.5rem; width: auto; max-width: 100%; object-fit: contain; filter: grayscale(1); opacity: .85; transition: filter var(--dur) var(--ease), opacity var(--dur) var(--ease); }
 .logos li:hover img { filter: none; opacity: 1; }
 .logos .logo-text span { font: 700 1.02rem/1.2 var(--font-ui); letter-spacing: .01em; color: #5b6b6c; text-align: center; transition: color var(--dur) var(--ease); }
 .logos .logo-text:hover span { color: var(--deep-teal); }
@@ -2955,3 +2955,19 @@ main .rail h2 { font-size: clamp(1.35rem, 2vw, 1.8rem); }
   .hsearch { margin-left: .2rem; }
 }
 .type-body .text-link, .value-cards .text-link { align-self: flex-start; padding-block: .3rem; }
+/* Garba player: loading and retry states */
+.vmodal-frame { position: relative; }
+.vmodal-status { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; gap: .9rem; padding: 1.5rem; text-align: center; pointer-events: none; }
+.vmodal.is-buffering .vmodal-status, .vmodal.is-error .vmodal-status { display: flex; }
+.vmodal.is-error .vmodal-status { pointer-events: auto; cursor: pointer; background: rgba(3,12,14,.72); }
+.vspin { width: 2.6rem; height: 2.6rem; border-radius: 50%; border: 3px solid rgba(255,255,255,.25); border-top-color: #6ff0d3; animation: vspin .8s linear infinite; }
+.vmodal.is-error .vspin { display: none; }
+.vmsg { max-width: 26rem; font: 500 1rem/1.45 var(--font-ui); color: #fff; }
+.vmodal.is-error .vmsg::after { content: " Tap to retry."; color: #9af5e0; }
+@keyframes vspin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .vspin { animation-duration: 1.6s !important; animation-iteration-count: infinite !important; } }
+/* Customer logos: optically balanced sizes (set per logo from its proportions), greyscale until hover */
+.logos li.has-logo { padding: .9rem 1.1rem; }
+.logos li.has-logo img { height: var(--lh, 2.75rem); width: auto; max-width: 100%; object-fit: contain; }
+@media (max-width: 600px) { .logos li { height: 5rem; } .logos li.has-logo img { height: calc(var(--lh, 2.75rem) * .8); } }
+@media (hover: none) { .logos img { filter: none; opacity: 1; } }

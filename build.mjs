@@ -266,7 +266,7 @@ const imgAttrs = (src, sizes) => {
 };
 const productPhoto = (p) => `
 <figure class="pframe pframe-hero"><img ${imgAttrs(p.card, '(max-width: 1000px) 92vw, 560px')} alt="${esc(p.title)}" loading="eager" decoding="async" fetchpriority="high"><figcaption class="sr-only">Photograph of ${esc(p.title)}</figcaption></figure>`;
-const bgVideo = (name, cls = '') => `<div class="bg-video ${cls}" aria-hidden="true" style="--poster:url(/media/${name}-poster.jpg);--poster-p:url(/media/${name}-p-poster.jpg)"><video muted loop playsinline preload="none" tabindex="-1" disablepictureinpicture disableremoteplayback data-bg-video data-src="/media/${name}.mp4" data-src-sm="/media/${name}-sm.mp4" data-src-p="/media/${name}-p.mp4"></video></div>`;
+const bgVideo = (name, cls = '') => `<div class="bg-video ${cls}" aria-hidden="true" style="--poster:url(/media/${name}-poster.jpg);--poster-p:url(/media/${name}-p-poster.jpg)"><video muted loop playsinline preload="none" tabindex="-1" disablepictureinpicture disableremoteplayback data-bg-video data-src="/media/${name}.mp4" data-src-sm="/media/${name}-sm.mp4" data-src-p="/media/${name}-p.mp4" data-src-lite="/media/${name}-lite.mp4" data-src-lite-l="/media/${name}-lite-l.mp4"></video></div>`;
 const bgPhoto = (key, cls = '') => `<div class="bg-photo ${cls}" aria-hidden="true"><img ${imgAttrs(media.backgrounds[key], '100vw')} alt="" loading="lazy" decoding="async"></div>`;
 const photoBand = (key, kicker, text) => `<section class="photo-band" aria-label="${esc(kicker)}">${bgPhoto(key)}<div class="wrap"><p class="kicker">${esc(kicker)}</p><p class="pb-text">${esc(text)}</p></div></section>`;
 
@@ -387,7 +387,8 @@ const statsBand = () => `<section class="stats" aria-label="Synergy Mechanics at
 const clientLogo = (c) => { for (const ext of ['svg', 'png', 'webp', 'jpg']) if (existsSync(join(ROOT, `public/images/clients/${c.file}.${ext}`))) return `/images/clients/${c.file}.${ext}`; return ''; };
 const trustedSection = () => { const t = home.trusted; const list = t.names.map((c) => ({ name: c.name, src: clientLogo(c) }));
   return `<section class="trusted section" aria-labelledby="trusted-h"><div class="wrap"><div class="sec-head"><p class="kicker">Our customers</p><h2 id="trusted-h">${esc(t.heading)}</h2></div>
-  <ul class="logos">${list.map((c) => `<li class="${c.src ? 'has-logo' : 'logo-text'}">${c.src ? `<img src="${c.src}" alt="${esc(c.name)}" loading="lazy" decoding="async">` : `<span>${esc(c.name)}</span>`}</li>`).join('')}</ul></div></section>`; };
+  <ul class="logos">${list.map((c) => { const d = c.src && c.src.endsWith('.png') ? pngSize(join(ROOT, 'public', c.src)) : null; return `<li class="${c.src ? 'has-logo' : 'logo-text'}">${c.src ? `<img src="${c.src}" alt="${esc(c.name)}"${d ? ` width="${d[0]}" height="${d[1]}" style="--lh:${Math.round(Math.min(56, Math.max(30, 44 * Math.pow(2.2 / (d[0] / d[1]), 0.4))))}px"` : ''} loading="lazy" decoding="async">` : `<span>${esc(c.name)}</span>`}</li>`; }).join('')}</ul></div></section>`; };
+function pngSize(f) { const b = readFileSync(f); return [b.readUInt32BE(16), b.readUInt32BE(20)]; }
 const missionVision = () => `<div class="mv"><article><h3>${esc(home.mission.title)}</h3><p>${esc(home.mission.text)}</p></article><article><h3>${esc(home.vision.title)}</h3><p>${esc(home.vision.text)}</p></article></div>`;
 
 const enqTitles = Object.fromEntries(catalog.map((c) => [c.enq, c.title.replace(/[™®]/g, '')]));
@@ -778,14 +779,14 @@ ${rVideo ? `<section class="rp-video section on-dark" id="garba" aria-labelledby
     <h2 id="garba-h">${esc(rVideo.heading)}</h2>
     <div class="vposter">
       <img ${imgAttrs(roshniSrc(rVideo, 'poster'), '(max-width: 900px) 92vw, 960px')} alt="${esc(rVideo.alt)}" loading="lazy" decoding="async">
-      <button type="button" class="vplay" aria-label="Play Garba celebration video" data-video-open="/images/roshni/${esc(rVideo.file)}" aria-haspopup="dialog"><span aria-hidden="true"></span></button>
+      <button type="button" class="vplay" aria-label="Play Garba celebration video" data-video-open="/images/roshni/${esc(rVideo.file)}" data-video-720="/images/roshni/${esc(rVideo.file.replace(/\.mp4$/, '-720.mp4'))}" data-video-480="/images/roshni/${esc(rVideo.file.replace(/\.mp4$/, '-480.mp4'))}" aria-haspopup="dialog"><span aria-hidden="true"></span></button>
     </div>
     <p class="vcaption">${esc(rVideo.caption)}</p>
   </div>
   <dialog class="vmodal" aria-label="${esc(rVideo.heading)}" data-video-modal>
     <div class="vmodal-box">
       <button type="button" class="vmodal-close" aria-label="Close video" data-video-close><span aria-hidden="true">×</span></button>
-      <div class="vmodal-frame"><video preload="none" playsinline controls></video></div>
+      <div class="vmodal-frame"><video preload="none" playsinline controls></video><div class="vmodal-status" aria-live="polite"><span class="vspin" aria-hidden="true"></span><span class="vmsg"></span></div></div>
       <p class="vcaption">${esc(rVideo.caption)}</p>
     </div>
   </dialog>
@@ -1017,7 +1018,7 @@ if (existsSync(join(ROOT, 'public'))) cpSync(join(ROOT, 'public'), OUT, { recurs
 mkdirSync(join(OUT, 'images/roshni'), { recursive: true });
 for (const it of roshniOn) {
   for (const f of [it.file, it.poster].filter(Boolean)) {
-    const variants = [f, f.replace(/\.webp$/, '-800.webp')];
+    const variants = [f, f.replace(/\.webp$/, '-800.webp'), f.replace(/\.mp4$/, '-720.mp4'), f.replace(/\.mp4$/, '-480.mp4')];
     for (const v of variants) if (existsSync(join(ROOT, 'media-private/roshni', v))) cpSync(join(ROOT, 'media-private/roshni', v), join(OUT, 'images/roshni', v));
   }
 }
