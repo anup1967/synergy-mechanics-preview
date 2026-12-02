@@ -2597,3 +2597,17 @@ html[data-motion="paused"] .bg-video.no-video::before { animation-play-state: pa
   .video-head .bg-video::after { background: rgba(9,43,49,.76); }
 }
 @media (max-width: 760px) { .bg-hero::after { background: linear-gradient(180deg, rgba(9,43,49,.82), rgba(9,43,49,.6) 50%, rgba(9,43,49,.84)); } }
+
+/* ===== v42: video bands tall enough to show the middle of the frame ===== */
+.bg-video video { object-position: 50% 50%; }
+.bg-video::before { background-position: 50% 50%; }
+.cta { min-height: clamp(22rem, 32vw, 30rem); display: flex; align-items: center; }
+.cta > .wrap { width: 100%; }
+.video-head { min-height: clamp(19rem, 28vw, 27rem); display: flex; align-items: center; }
+.video-head > .wrap { width: 100%; }
+.bg-cta::after { background: linear-gradient(90deg, rgba(9,43,49,.9) 0%, rgba(9,43,49,.66) 38%, rgba(9,43,49,.34) 64%, rgba(9,43,49,.3) 100%), linear-gradient(0deg, rgba(9,43,49,.35), rgba(9,43,49,0) 30%); }
+.video-head .bg-video::after { background: linear-gradient(90deg, rgba(9,43,49,.9) 0%, rgba(9,43,49,.66) 40%, rgba(9,43,49,.32) 70%, rgba(9,43,49,.28) 100%), linear-gradient(0deg, rgba(9,43,49,.5), rgba(9,43,49,0) 35%); }
+@media (max-width: 760px) {
+  .cta { min-height: 30rem; }
+  .video-head { min-height: 22rem; }
+}

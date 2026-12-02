@@ -118,7 +118,7 @@ ${robots}
 <script src="/js/flag.js?v=${assetVer}"></script>
 <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/private-downloads/*","/api/*"]}},{"not":{"selector_matches":"[download], [target=_blank]"}}]},"eagerness":"moderate"}]}</script>
 <link rel="stylesheet" href="/css/main.css?v=${assetVer}">
-${path === '/' ? '<link rel="preload" href="/media/clean-p-poster.jpg" as="image" media="(max-width: 760px) and (orientation: portrait)" fetchpriority="high"><link rel="preload" href="/media/clean-poster.jpg" as="image" media="not all and (max-width: 760px) and (orientation: portrait)" fetchpriority="high">' : ''}
+${path === '/' ? '<link rel="preload" href="/media/facility-p-poster.jpg" as="image" media="(max-width: 760px) and (orientation: portrait)" fetchpriority="high"><link rel="preload" href="/media/facility-poster.jpg" as="image" media="not all and (max-width: 760px) and (orientation: portrait)" fetchpriority="high">' : ''}
 <meta name="sm-products" content="${esc(JSON.stringify(enqTitles))}">
 ${extraHead}
 </head>
@@ -469,7 +469,7 @@ add('/', layout({
   body: `
 <div class="dark-stage">
 <section class="hero">
-  ${bgVideo('clean', 'bg-hero')}
+  ${bgVideo('facility', 'bg-hero')}
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <p class="hero-slogan">${esc(site.slogan)}</p>
@@ -492,7 +492,7 @@ ${statsBand()}
 <div class="fade-to-light" aria-hidden="true"></div>
 ${productFinder()}
 <section class="on-dark path-section section">
-  ${bgVideo('feeder', 'bg-path')}
+  ${bgVideo('material', 'bg-path')}
   <div class="wrap">
     <div class="path-head">
       <h2>${esc(home.path.heading)}</h2>
@@ -629,7 +629,7 @@ ${photoGallery(p.slug)}
   <ul>${others.map((o) => `<li><a href="/solutions/${o.slug}/">${esc(o.title)}</a></li>`).join('')}</ul>
 </div>
 <div style="height:var(--section)"></div>
-${cta(home.cta, '/contact/', ({ 'synsil-silicone-tubing': 'coil', 'gaskets-fittings': 'feeder', 'hose-assemblies': 'clean' })[p.slug] || '')}`
+${cta(home.cta, '/contact/', ({ 'gaskets-fittings': 'material', 'hose-assemblies': 'facility' })[p.slug] || '')}`
   }));
 }
 
@@ -641,7 +641,7 @@ add('/about/', layout({
   description: ab.metaDescription,
   current: '/about/',
   body: `
-<section class="page-head photo-head video-head">${bgVideo('clean', 'bg-head')}<div class="wrap"><h1>${esc(ab.title)}</h1><p class="lead">${esc(ab.lead)}</p></div></section>
+<section class="page-head photo-head video-head">${bgVideo('facility', 'bg-head')}<div class="wrap"><h1>${esc(ab.title)}</h1><p class="lead">${esc(ab.lead)}</p></div></section>
 <section class="wrap" style="padding-bottom:var(--section)">
   <div class="spec">
     ${ab.sections.map((s) => `<section><div class="rail"><h2>${esc(s.heading)}</h2><div class="rail-body prose">${paras(s.paragraphs)}</div></div></section>`).join('')}
@@ -664,7 +664,7 @@ add('/quality-support/', layout({
   description: q.metaDescription,
   current: '/quality-support/',
   body: `
-<section class="page-head photo-head video-head">${bgVideo('feeder', 'bg-head')}<div class="wrap"><h1>${esc(q.title)}</h1><p class="lead">${esc(q.lead)}</p></div></section>
+<section class="page-head photo-head video-head">${bgVideo('material', 'bg-head')}<div class="wrap"><h1>${esc(q.title)}</h1><p class="lead">${esc(q.lead)}</p></div></section>
 <section class="wrap" style="padding-bottom:var(--section)">
   <div class="pairs">${q.services.map((s) => `<div><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div>`).join('')}</div>
   <div class="spec" style="margin-top:clamp(2rem,5vw,4rem)">
