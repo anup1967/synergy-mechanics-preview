@@ -457,7 +457,7 @@ const homeInclusion = () => {
   </div>
 </section>`;
 };
-const aboutCompact = () => `<section class="about-compact section" aria-labelledby="about-h"><div class="wrap ac-grid">
+const aboutCompact = () => `<section class="about-compact section on-dark video-band" aria-labelledby="about-h">${bgVideo('facility', 'bg-band')}<div class="wrap ac-grid">
   <div data-reveal><p class="kicker">About us</p><h2 id="about-h">${esc(home.about.heading)}</h2><div class="actions"><a class="btn btn-ghost" href="/about/">${esc(home.about.link)}</a></div></div>
   ${missionVision()}
 </div></section>`;
@@ -470,9 +470,8 @@ add('/', layout({
   current: '/',
   extraHead: `<script type="application/ld+json">${JSON.stringify(orgLd())}</script>${faqLd()}`,
   body: `
-<div class="dark-stage">
-<section class="hero">
-  ${bgVideo('facility', 'bg-hero')}
+<div class="hero-stage">
+<section class="hero hero-light">
   <div class="wrap hero-grid hero-solo">
     <div class="hero-copy">
       <p class="hero-slogan">${esc(site.slogan)}</p>
@@ -485,6 +484,7 @@ add('/', layout({
       <ul class="quick" aria-label="Quick links"><li><a href="#products" data-quick="synsil">SynSil™ range</a></li><li><a href="#products" data-quick="sanisure">SaniSure® range</a></li><li><a class="quick-custom" href="/solutions/custom-assemblies/">Custom assemblies</a></li></ul>
     </div>
   </div>
+  <figure class="hero-products"><img src="/images/hero/synsil-range.webp" srcset="/images/hero/synsil-range-800.webp 900w, /images/hero/synsil-range.webp 1600w" sizes="(max-width: 900px) 100vw, 56vw" width="1574" height="1182" alt="SynSil™ hoses, silicone tubing and TC gaskets" fetchpriority="high" decoding="async"></figure>
 </section>
 ${statsBand()}
 </div>
