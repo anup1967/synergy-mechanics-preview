@@ -2975,3 +2975,8 @@ main .rail h2 { font-size: clamp(1.35rem, 2vw, 1.8rem); }
 .ptile-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem .8rem; }
 .ptile-link, .ptile-enq, .ptile-enq .enq-label { white-space: nowrap; }
 .ptile .ptile-enq { padding: .5rem .85rem; font-size: .9rem; }
+/* Customer logos in their own brand colours */
+.logos img, .marquee-track li.has-logo img { filter: none !important; opacity: 1 !important; }
+.logos li { transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease); }
+.logos li:hover { border-color: #b9d6cf; box-shadow: 0 10px 24px -16px rgba(13,29,33,.35); transform: translateY(-2px); }
+@media (prefers-reduced-motion: reduce) { .logos li:hover { transform: none; } }
