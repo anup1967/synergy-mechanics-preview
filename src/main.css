@@ -3004,3 +3004,8 @@ html[data-motion="paused"] .logo-marquee .logos-track { animation-play-state: pa
 .ptile:hover .pframe::after, .sec-item:hover .pframe::after, .type-card:hover .pframe::after, .gcard:hover .pframe::after { opacity: 1; transform: translateX(70%); transition: transform 900ms var(--ease), opacity 200ms ease; }
 .ptile:hover .pframe img, .sec-item:hover .pframe img, .type-card:hover .pframe img, .gcard:hover .pframe img { transform: translateY(-6px) scale(1.04); transition: transform 400ms var(--ease); }
 @media (prefers-reduced-motion: reduce) { .pframe::after { display: none; } }
+/* Logo marquee runs the full width of the screen */
+.trusted { overflow-x: clip; }
+.logo-marquee { width: 100vw; margin-inline: calc(50% - 50vw); -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.logo-marquee .logos-track { animation-duration: 46s; }
+@media (prefers-reduced-motion: reduce) { .logo-marquee { width: auto; margin-inline: 0; } }
