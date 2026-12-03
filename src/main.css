@@ -2696,7 +2696,7 @@ html.modal-open { overflow: hidden; }
   --ease: cubic-bezier(.2, .7, .2, 1);
   --dur: 220ms;
   --sec-pad: clamp(3.5rem, 7vw, 6rem);
-  --frame-bg: #e1e5e3;
+  --frame-bg: #eef2f1;
   --card-r: 16px;
   --eyebrow: #2c5258;
   --eyebrow-dark: #9af5e0;
@@ -2971,3 +2971,7 @@ main .rail h2 { font-size: clamp(1.35rem, 2vw, 1.8rem); }
 .logos li.has-logo img { height: var(--lh, 2.75rem); width: auto; max-width: 100%; object-fit: contain; }
 @media (max-width: 600px) { .logos li { height: 5rem; } .logos li.has-logo img { height: calc(var(--lh, 2.75rem) * .8); } }
 @media (hover: none) { .logos img { filter: none; opacity: 1; } }
+/* Card actions never break mid-label */
+.ptile-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem .8rem; }
+.ptile-link, .ptile-enq, .ptile-enq .enq-label { white-space: nowrap; }
+.ptile .ptile-enq { padding: .5rem .85rem; font-size: .9rem; }
