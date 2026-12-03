@@ -2997,3 +2997,10 @@ html[data-motion="paused"] .logo-marquee .logos-track { animation-play-state: pa
   .logo-marquee .logos-track li[aria-hidden="true"] { display: none; }
 }
 @media (prefers-reduced-motion: reduce) and (max-width: 1000px) { .logo-marquee .logos-track { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* SynSil product images: transparent cut-outs on an aqua light box, with a light sweep on hover */
+.pframe { background: radial-gradient(62% 68% at 50% 44%, #ffffff 0%, #e1f8f3 36%, #9fe0d3 76%, #6ccbbb 100%); isolation: isolate; }
+.pframe img { z-index: 1; }
+.pframe::after { content: ""; position: absolute; z-index: 2; inset: -10% -60%; background: linear-gradient(105deg, transparent 42%, rgba(255,255,255,.5) 50%, transparent 58%); transform: translateX(-70%); pointer-events: none; opacity: 0; }
+.ptile:hover .pframe::after, .sec-item:hover .pframe::after, .type-card:hover .pframe::after, .gcard:hover .pframe::after { opacity: 1; transform: translateX(70%); transition: transform 900ms var(--ease), opacity 200ms ease; }
+.ptile:hover .pframe img, .sec-item:hover .pframe img, .type-card:hover .pframe img, .gcard:hover .pframe img { transform: translateY(-6px) scale(1.04); transition: transform 400ms var(--ease); }
+@media (prefers-reduced-motion: reduce) { .pframe::after { display: none; } }
