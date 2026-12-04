@@ -3181,3 +3181,11 @@ a:not(.btn) { text-decoration-color: rgba(36,99,233,.45); }
 .on-dark .btn-ghost:hover, .hero .btn-ghost:hover, .cta .btn-ghost:hover, .photo-head .btn-ghost:hover, .video-head .btn-ghost:hover {
   background: rgba(34,193,196,.18) !important; border-color: var(--cyan) !important; }
 @media (prefers-reduced-motion: reduce) { .btn:hover { transform: none !important; } }
+
+/* ===== v51: product frames in deep blue =====
+   The SynSil cut-outs are white silicone and brushed steel, so they sit on a deep-blue light box
+   (a lighter sapphire pool behind the product, deep blue at the corners) for clear contrast.
+   SaniSure images carry their own backgrounds and are unaffected. */
+.pframe { background: radial-gradient(70% 78% at 50% 42%, #2b5b80 0%, #1c4466 40%, #10294a 78%, #0b1f31 100%); }
+.pframe::after { background: linear-gradient(105deg, transparent 42%, rgba(255,255,255,.22) 50%, transparent 58%); }
+.pframe img, .pfig-frame .pframe img { background: none !important; box-shadow: none; }

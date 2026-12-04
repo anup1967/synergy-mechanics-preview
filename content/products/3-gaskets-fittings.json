@@ -62,9 +62,16 @@
     "Sanitary TC gaskets",
     "O-rings"
   ],
-  "extraCard": {
-    "src": "/images/cards/gaskets-set.webp",
-    "alt": "SynSil silicone gaskets and O-rings in assorted sizes",
-    "caption": "SynSil™ gaskets and O-rings in assorted sizes."
-  }
+  "extraCard": [
+    {
+      "src": "/images/cards/gaskets-set.webp",
+      "alt": "SynSil silicone gaskets and O-rings in assorted sizes",
+      "caption": "SynSil™ gaskets and O-rings in assorted sizes."
+    },
+    {
+      "src": "/images/cards/fittings-set.webp",
+      "alt": "Stainless steel hose barbs, tri-clamp ends and plain sleeves in assorted sizes",
+      "caption": "Stainless steel hose fittings and sleeves in assorted sizes."
+    }
+  ]
 }

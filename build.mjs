@@ -627,7 +627,7 @@ for (const p of products) {
   const others = synsilItems.filter((o) => o.enq !== p.slug);
   const sections = [
     ['What it is', paras(p.what)],
-    ['Types', p.items ? items(p.items, 'check') + (p.extraCard ? frameFig(p.extraCard, 'rail-photo') : '') : ''],
+    ['Types', p.items ? items(p.items, 'check') + [].concat(p.extraCard || []).map((c) => frameFig(c, 'rail-photo')).join('') : ''],
     ['Specifications', specCard(p.spec)],
     [p.custom ? p.custom.heading : '', p.custom ? items(p.custom.list, 'check') : ''],
     ['Applications', items(p.applications)],
