@@ -3189,3 +3189,41 @@ a:not(.btn) { text-decoration-color: rgba(36,99,233,.45); }
 .pframe { background: radial-gradient(70% 78% at 50% 42%, #2b5b80 0%, #1c4466 40%, #10294a 78%, #0b1f31 100%); }
 .pframe::after { background: linear-gradient(105deg, transparent 42%, rgba(255,255,255,.22) 50%, transparent 58%); }
 .pframe img, .pfig-frame .pframe img { background: none !important; box-shadow: none; }
+
+/* ===== v52: company name, Roshini contact ===== */
+/* Synergy Mechanics™ is always set in italic Arial, wherever it appears in running text and headings */
+.sm-name { font-family: Arial, "Helvetica Neue", Helvetica, "Liberation Sans", sans-serif; font-style: italic; letter-spacing: 0; white-space: nowrap; }
+h1 .sm-name, h2 .sm-name, h3 .sm-name { font-weight: 700; letter-spacing: -.01em; }
+.rp-contact { margin-top: 1.6rem; padding: 1.1rem 1.3rem; border-radius: 14px; background: rgba(255,255,255,.06); border: 1px solid rgba(222,247,248,.18); display: grid; gap: .2rem; max-width: 26rem; }
+.rp-contact-label { margin: 0; font: 600 .72rem/1.2 var(--font-ui); letter-spacing: .14em; text-transform: uppercase; color: var(--eyebrow-dark, #7fe0e1); }
+.rp-contact-name { margin: .2rem 0 0; font: 600 1.15rem/1.3 var(--font-ui); color: #fff; }
+.rp-contact-tel { display: inline-flex; align-items: center; gap: .5rem; margin-top: .3rem; font: 600 1.05rem/1.3 var(--font-ui); color: #e0c58f; text-decoration: none; width: fit-content; }
+.rp-contact-tel:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ===== v53: About — cleanroom and quality read as one continuous chapter =====
+   One deep-blue stage behind both; each photo dissolves into it (no seam), photos sit on alternate
+   sides with the text opposite, so the two read as one scene. */
+.story-duo { position: relative; isolation: isolate; background: radial-gradient(60% 40% at 70% 25%, #133352 0%, transparent 70%), radial-gradient(60% 40% at 30% 75%, #133352 0%, transparent 70%), #0b1f31; overflow: hidden; }
+.story-duo .story-band { background: transparent !important; padding-block: clamp(4rem, 8vw, 6.5rem); }
+.story-duo .story-band + .story-band { margin-top: clamp(-3.5rem, -5vw, -2rem); }
+.story-duo .bg-photo { inset: 0; }
+.story-duo .bg-photo img { opacity: .78 !important; }
+.story-duo .bg-photo::after { background: linear-gradient(90deg, rgba(11,31,49,.82) 0%, rgba(11,31,49,.45) 55%, rgba(11,31,49,.25) 100%) !important; }
+.story-duo .story-band:nth-of-type(2) .bg-photo::after { background: linear-gradient(270deg, rgba(11,31,49,.82) 0%, rgba(11,31,49,.45) 55%, rgba(11,31,49,.25) 100%) !important; }
+@media (min-width: 901px) {
+  .story-duo .story-band .bg-photo {
+    -webkit-mask-image: linear-gradient(90deg, transparent 18%, #000 52%), linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+    -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 18%, #000 52%), linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%); mask-composite: intersect;
+  }
+  .story-duo .story-band:nth-of-type(2) .bg-photo {
+    -webkit-mask-image: linear-gradient(270deg, transparent 18%, #000 52%), linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+    mask-image: linear-gradient(270deg, transparent 18%, #000 52%), linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+  }
+  .story-duo .story-band:nth-of-type(2) .wrap { display: grid; justify-items: end; }
+  .story-duo .story-band:nth-of-type(2) .wrap > * { width: min(40rem, 100%); }
+}
+@media (max-width: 900px) {
+  .story-duo .story-band .bg-photo { -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%); }
+  .story-duo .story-band + .story-band { margin-top: -1.5rem; }
+  .story-duo .story-band .bg-photo::after, .story-duo .story-band:nth-of-type(2) .bg-photo::after { background: rgba(11,31,49,.72) !important; }
+}

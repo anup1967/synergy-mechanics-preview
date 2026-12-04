@@ -183,7 +183,7 @@ ${body}
           <li><a href="/about/">About</a></li>
           <li><a href="/quality-support/">Quality and support</a></li>
           <li><a href="/resources/">Resources</a></li>
-          <li><a href="/roshni-foundation/">Roshni Foundation</a></li>
+          <li><a href="/roshini-foundation/">Roshini Foundation</a></li>
           <li><a href="/contact/">Contact</a></li>
           <li>${extLink({ url: sani.website.url, label: 'SaniSure website' })}</li>
         </ul>
@@ -453,7 +453,7 @@ const homeInclusion = () => {
       <p class="kicker">${esc(c.kicker)}</p>
       <h2 id="inc-h">${esc(c.heading)}</h2>
       <p class="glimpse-text">${esc(c.text)}</p>
-      <div class="actions"><a class="btn" href="/roshni-foundation/">${esc(c.link)} <span aria-hidden="true">→</span></a></div>
+      <div class="actions"><a class="btn" href="/roshini-foundation/">${esc(c.link)} <span aria-hidden="true">→</span></a></div>
     </div>
   </div>
 </section>`;
@@ -694,8 +694,7 @@ add('/about/', layout({
 <section class="page-head photo-head">${bgImg('/images/team/team-07-team-at-line.webp')}<div class="wrap"><h1>${esc(ab.title)}</h1><p class="lead">${esc(ab.lead)}</p></div></section>
 ${storySplit(st['who-we-are'], false, photoFig(st['who-we-are'].photo, 'split-media', '(max-width: 900px) 92vw, 560px'))}
 ${storySplit(st['what-we-make'], true, frameFig(st['what-we-make'].photo, 'split-media', '(max-width: 900px) 92vw, 560px'))}
-${storyBand(st.cleanroom)}
-${storyBand(st.quality)}
+<div class="story-duo">${storyBand(st.cleanroom)}${storyBand(st.quality)}</div>
 <section class="section story story-inclusion" id="inclusion" aria-labelledby="inclusion-h"><div class="wrap"><div class="inc-card" data-reveal><p class="kicker">${esc(st.inclusion.kicker)}</p><h2 id="inclusion-h">${esc(st.inclusion.heading)}</h2><p>${esc(st.inclusion.text)}</p><div class="actions"><a class="btn" href="${st.inclusion.link.href}">${esc(st.inclusion.link.label)} <span aria-hidden="true">→</span></a></div></div></div></section>
 <section class="section values" aria-labelledby="values-h"><div class="wrap">
   <div class="sec-head"><p class="kicker">What guides us</p><h2 id="values-h">Mission, vision and values</h2></div>
@@ -738,17 +737,17 @@ ${pendingBlock(q.items)}
 ${cta(home.cta)}`
 }));
 
-// Roshni Foundation (photos and video come from content/roshni.json; each has its own on/off switch)
+// Roshini Foundation (photos and video come from content/roshni.json; each has its own on/off switch)
 const rp = pages.roshni;
 const rLead = roshniItem('roshni-03');
 const rSecond = roshniItem('roshni-02');
 const rVideo = roshniItem('garba');
 const rThird = roshniItem('roshni-01');
-add('/roshni-foundation/', layout({
-  path: '/roshni-foundation/',
+add('/roshini-foundation/', layout({
+  path: '/roshini-foundation/',
   title: rp.title,
   description: rp.metaDescription,
-  current: '/roshni-foundation/',
+  current: '/roshini-foundation/',
   body: `
 <section class="rp-hero on-dark">
   <div class="wrap rp-hero-grid${rLead ? '' : ' no-photo'}">
@@ -756,20 +755,21 @@ add('/roshni-foundation/', layout({
       <p class="kicker">Community</p>
       <h1>${esc(rp.title)}</h1>
       <p class="lead">${esc(rp.lead)}</p>
-      <div class="actions"><a class="btn" href="#about-roshni">About the foundation</a>${rVideo ? '<a class="btn btn-ghost" href="#garba">Watch the Garba celebration</a>' : ''}</div>
+      <div class="actions"><a class="btn" href="#about-roshini">About the foundation</a>${rVideo ? '<a class="btn btn-ghost" href="#garba">Watch the Garba celebration</a>' : ''}</div>
     </div>
     ${rLead ? `<figure class="rp-lead"><img ${imgAttrs(roshniSrc(rLead), '(max-width: 900px) 92vw, 640px')} alt="${esc(rLead.alt)}" loading="eager" decoding="async">${rLead.caption ? `<figcaption>${esc(rLead.caption)}</figcaption>` : ''}</figure>` : ''}
   </div>
 </section>
-<section class="rp-about on-dark section" id="about-roshni" aria-labelledby="roshni-h">
+<section class="rp-about on-dark section" id="about-roshini" aria-labelledby="roshini-h">
   <div class="wrap rp-about-grid${rSecond ? ' has-photo' : ''}">
     <div class="rp-about-copy">
       <p class="roshini-badge">${esc(roshni.founded)}</p>
-      <h2 id="roshni-h">${esc(roshni.name)}</h2>
+      <h2 id="roshini-h">${esc(roshni.name)}</h2>
       <p class="roshini-sub">${esc(roshni.place)} · ${esc(roshni.meaning)}</p>
       <p>${esc(rp.about)}</p>
       <h3>${esc(rp.partnership.heading)}</h3>
       <p>${esc(rp.partnership.text)}</p>
+      ${roshni.contact ? `<div class="rp-contact"><p class="rp-contact-label">${esc(roshni.contact.label)}</p><p class="rp-contact-name">${esc(roshni.contact.name)}</p><a class="rp-contact-tel" href="tel:${esc(roshni.contact.tel)}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>${esc(roshni.contact.phone)}</a></div>` : ''}
     </div>
     ${rSecond ? `<figure class="rp-second"><img ${imgAttrs(roshniSrc(rSecond), '(max-width: 900px) 92vw, 460px')} alt="${esc(rSecond.alt)}" loading="lazy" decoding="async">${rSecond.caption ? `<figcaption>${esc(rSecond.caption)}</figcaption>` : ''}</figure>` : ''}
   </div>
@@ -980,7 +980,7 @@ const TM = /\b(SynSil|Synergy Mechanics)(?!™)/g;
 const REG = /\bSaniSure(?![®™])/g;
 const ATTR = /\b(alt|aria-label|title|content|placeholder|data-titles)="([^"]*)"/g;
 function withTm(html) {
-  let skip = false;
+  let skip = false, plain = false;
   return html
     .split(/(<[^>]+>)/)
     .map((chunk) => {
@@ -988,9 +988,12 @@ function withTm(html) {
         const t = /^<\/?\s*([a-zA-Z0-9]+)/.exec(chunk);
         const name = t ? t[1].toLowerCase() : '';
         if (name === 'script' || name === 'style') skip = !chunk.startsWith('</');
+        if (name === 'title' || name === 'textarea' || name === 'option') plain = !chunk.startsWith('</');
         return chunk.replace(ATTR, (m, k, v) => `${k}="${v.replace(TM, '$1™').replace(REG, 'SaniSure®')}"`);
       }
-      return skip ? chunk : chunk.replace(TM, '$1™').replace(REG, 'SaniSure®');
+      if (skip) return chunk;
+      const t2 = chunk.replace(TM, '$1™').replace(REG, 'SaniSure®');
+      return plain ? t2 : t2.replace(/Synergy Mechanics™/g, '<span class="sm-name">Synergy Mechanics™</span>');
     })
     .join('');
 }
@@ -1015,7 +1018,7 @@ writeFileSync(join(OUT, 'css/main.css'), minifyCss(readFileSync(join(ROOT, 'src/
 cpSync(join(ROOT, 'src/main.js'), join(OUT, 'js/main.js'));
 cpSync(join(ROOT, 'src/flag.js'), join(OUT, 'js/flag.js'));
 if (existsSync(join(ROOT, 'public'))) cpSync(join(ROOT, 'public'), OUT, { recursive: true });
-// Roshni media: only items switched on in content/roshni.json are published, so a switched-off photo cannot be reached by URL either
+// Roshini media: only items switched on in content/roshni.json are published, so a switched-off photo cannot be reached by URL either
 mkdirSync(join(OUT, 'images/roshni'), { recursive: true });
 for (const it of roshniOn) {
   for (const f of [it.file, it.poster].filter(Boolean)) {
@@ -1039,7 +1042,7 @@ writeFileSync(join(OUT, 'search-index.json'), JSON.stringify(index));
 // Old addresses keep working
 writeFileSync(join(OUT, '_redirects'), [
   '/downloads /resources/ 301', '/downloads/ /resources/ 301',
-  '/inclusion /roshni-foundation/ 301', '/inclusion/ /roshni-foundation/ 301',
+  '/inclusion /roshini-foundation/ 301', '/inclusion/ /roshini-foundation/ 301',
   '/solutions/synsil /solutions/#section-a 301', '/solutions/synsil/ /solutions/#section-a 301',
   '/solutions/arai-pumps /solutions/#section-c 301', '/solutions/arai-pumps/ /solutions/#section-c 301',
   '/solutions/pumps-pump-tubing /solutions/#section-c 301', '/solutions/pumps-pump-tubing/ /solutions/#section-c 301',

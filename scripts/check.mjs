@@ -43,7 +43,7 @@ for (const f of pages) {
   if (!preview) {
     if (/Pending confirmation|class="pending/.test(html)) problems.push(`${rel}: pending marker leaked into production`);
     // USP Class VI, ISO 10993, 21 CFR, 'cleanroom manufactured' and 'proprietary' are published on purpose: they are the original site's specification wording, restored at the client's request (Dec 2026).
-    for (const bad of ['3A Sanitary', 'Founded in', 'sylvia@', '9869429115'])
+    for (const bad of ['3A Sanitary', 'Founded in', 'sylvia@'])
       if (html.toLowerCase().includes(bad.toLowerCase())) problems.push(`${rel}: unverified claim in production: "${bad}"`);
   }
 }

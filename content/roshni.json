@@ -1,10 +1,10 @@
 {
   "_note": "Set enabled to false to take any item down. Disabled files are not copied to the website at all.",
-  "name": "Roshni Daycare & Respite Home Foundation",
-  "short": "Roshni Foundation",
+  "name": "Roshini Daycare & Respite Home Foundation",
+  "short": "Roshini Foundation",
   "place": "Thane",
   "founded": "Founded on 18 January 2025",
-  "meaning": "Roshni means “light”.",
+  "meaning": "Roshini means “light”.",
   "items": [
     {
       "id": "home-garba",
@@ -12,7 +12,7 @@
       "file": "roshni-home-garba.webp",
       "role": "home",
       "enabled": true,
-      "alt": "Roshni Foundation members and families dancing Garba at the Synergy Mechanics facility",
+      "alt": "Roshini Foundation members and families dancing Garba at the Synergy Mechanics facility",
       "caption": ""
     },
     {
@@ -21,8 +21,8 @@
       "file": "roshni-03-festival-puja.webp",
       "role": "lead",
       "enabled": true,
-      "alt": "Roshni Foundation members and families with the Synergy Mechanics team at a festival puja at the Synergy Mechanics facility",
-      "caption": "A festival puja with Roshni Foundation at our facility."
+      "alt": "Roshini Foundation members and families with the Synergy Mechanics team at a festival puja at the Synergy Mechanics facility",
+      "caption": "A festival puja with Roshini Foundation at our facility."
     },
     {
       "id": "roshni-02",
@@ -30,7 +30,7 @@
       "file": "roshni-02-trophies-group-alt.webp",
       "role": "secondary",
       "enabled": true,
-      "alt": "Roshni Foundation members and the Synergy Mechanics team holding up trophies at the Synergy Mechanics facility",
+      "alt": "Roshini Foundation members and the Synergy Mechanics team holding up trophies at the Synergy Mechanics facility",
       "caption": "Celebrating together after the day's activities."
     },
     {
@@ -39,7 +39,7 @@
       "file": "roshni-01-trophies-group.webp",
       "role": "gallery",
       "enabled": true,
-      "alt": "Roshni Foundation members and the Synergy Mechanics team celebrating with trophies at the Synergy Mechanics facility",
+      "alt": "Roshini Foundation members and the Synergy Mechanics team celebrating with trophies at the Synergy Mechanics facility",
       "caption": "Celebrating together at our facility."
     },
     {
@@ -49,8 +49,14 @@
       "poster": "roshni-garba-poster.webp",
       "enabled": true,
       "heading": "Garba celebration at Synergy",
-      "alt": "Roshni Foundation members and families dancing Garba at the Synergy Mechanics facility",
-      "caption": "Celebrating Navratri together: Garba with the children and families of Roshni Foundation at Synergy Mechanics™, October 2026."
+      "alt": "Roshini Foundation members and families dancing Garba at the Synergy Mechanics facility",
+      "caption": "Celebrating Navratri together: Garba with the children and families of Roshini Foundation at Synergy Mechanics™, October 2026."
     }
-  ]
+  ],
+  "contact": {
+    "label": "Contact Roshini Foundation",
+    "name": "Sylvia",
+    "phone": "+91 98694 29115",
+    "tel": "+919869429115"
+  }
 }

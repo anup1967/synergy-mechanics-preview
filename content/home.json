@@ -128,7 +128,7 @@
       "label": "Industry partners"
     },
     {
-      "value": 5,
+      "value": 15,
       "suffix": "+",
       "label": "Years of experience"
     }
@@ -232,9 +232,9 @@
       "closing": "A long-term association built on respect, presence and continuity."
     },
     "roshini": {
-      "name": "Roshni Daycare & Respite Home Foundation",
+      "name": "Roshini Daycare & Respite Home Foundation",
       "place": "Thane",
-      "meaning": "Roshni means “light”",
+      "meaning": "Roshini means “light”",
       "founded": "Founded on 18 January 2025",
       "text": "A daycare and respite home for children and young adults with intellectual and developmental disabilities. Roshini provides holistic support through structured care, creative expression, vocational exposure, computer basics and life-skills development. Its work is rooted in patience, dignity and belief in every individual's potential.",
       "tags": [
@@ -249,9 +249,9 @@
     "button": "Read our full commitment",
     "home": {
       "kicker": "Community",
-      "heading": "Celebrating together with Roshni Foundation",
-      "text": "Our team spends time with the children and young people of Roshni Foundation in Thane, and we celebrate festivals together at our facility.",
-      "link": "Visit the Roshni Foundation page"
+      "heading": "Celebrating together with Roshini Foundation",
+      "text": "Our team spends time with the children and young people of Roshini Foundation in Thane, and we celebrate festivals together at our facility.",
+      "link": "Visit the Roshini Foundation page"
     }
   }
 }

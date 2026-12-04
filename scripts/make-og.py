@@ -29,7 +29,7 @@ for f in sorted(glob.glob(os.path.join(ROOT, 'content/products/*.json'))):
 sani = json.load(open(os.path.join(ROOT, 'content/sanisure.json'), encoding='utf-8'))
 cards.append(('sanisure-usa', 'Section B', 'SaniSure single-use technologies', sani['lead'], '/images/sanisure/one2fill.webp'))
 for slug, kicker, title in [('about', 'About us', 'SynSil products and the SaniSure partnership'),
-                            ('roshni-foundation', 'Community', 'Roshni Foundation'),
+                            ('roshini-foundation', 'Community', 'Roshini Foundation'),
                             ('quality-support', 'Quality and support', 'Advice, trials, documentation and service'),
                             ('contact', 'Contact', 'Tell us about your fluid path'),
                             ('resources', 'Resources', 'Brochures and product documents'),
