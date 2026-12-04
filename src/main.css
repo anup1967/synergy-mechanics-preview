@@ -3015,3 +3015,33 @@ html[data-motion="paused"] .logo-marquee .logos-track { animation-play-state: pa
   radial-gradient(80% 60% at 50% 62%, rgba(14,107,112,.25), transparent 70%),
   linear-gradient(180deg, rgba(6,34,40,.9) 0%, rgba(8,44,51,.74) 35%, rgba(8,44,51,.7) 70%, rgba(6,34,40,.9) 100%) !important; }
 @media (max-width: 760px) { .bg-path video { filter: blur(5px) saturate(.85); } }
+
+/* ===== v46: "Morning aqua" page backdrop =====
+   A soft, fixed aqua-and-mint light behind every light section, with a faint flowing-line motif.
+   Only backgrounds change: content, videos, dark bands and animations are untouched. */
+html { background: #f5faf9; }
+body { background: transparent !important; position: relative; }
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
+  background:
+    radial-gradient(55% 45% at 8% 6%, rgba(143,240,220,.38) 0%, rgba(143,240,220,0) 70%),
+    radial-gradient(45% 40% at 96% 18%, rgba(178,222,246,.36) 0%, rgba(178,222,246,0) 70%),
+    radial-gradient(60% 50% at 80% 100%, rgba(170,233,214,.34) 0%, rgba(170,233,214,0) 70%),
+    radial-gradient(50% 45% at 0% 95%, rgba(205,236,247,.32) 0%, rgba(205,236,247,0) 70%),
+    linear-gradient(180deg, #f7fcfb 0%, #f1f8f7 100%);
+}
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .55;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='600' viewBox='0 0 1200 600'%3E%3Cg fill='none' stroke='%230e6b70' stroke-opacity='.07' stroke-width='1.2'%3E%3Cpath d='M-50 120 C 200 40, 400 200, 650 120 S 1050 40, 1250 130'/%3E%3Cpath d='M-50 150 C 200 70, 400 230, 650 150 S 1050 70, 1250 160'/%3E%3Cpath d='M-50 180 C 200 100, 400 260, 650 180 S 1050 100, 1250 190'/%3E%3Cpath d='M-50 430 C 250 360, 450 510, 700 430 S 1050 360, 1250 440'/%3E%3Cpath d='M-50 460 C 250 390, 450 540, 700 460 S 1050 390, 1250 470'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 1200px 600px; background-repeat: repeat;
+  -webkit-mask-image: linear-gradient(180deg, #000, rgba(0,0,0,.6)); mask-image: linear-gradient(180deg, #000, rgba(0,0,0,.6));
+}
+/* Light sections let the backdrop through; alternate ones get a light frosted wash for rhythm */
+.trusted.section, .about-compact.section:not(.video-band), .rp-engage.section, .page-head:not(.photo-head), .sol-sec, .story:not(.story-band), .values, .where { background: transparent !important; }
+.finder.section, .why.section, .faq.section, .section.types { background: rgba(255,255,255,.55) !important; border-block: 1px solid rgba(14,107,112,.07); }
+.custom.section, .custom.custom-compact { background: linear-gradient(120deg, rgba(214,243,236,.85) 0%, rgba(231,244,250,.85) 100%) !important; }
+.page-head:not(.photo-head) { background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.35) 100%) !important; }
+.ca-hose { background: rgba(255,255,255,.55) !important; }
+/* Mobile Safari repaints fixed layers on scroll; keep them cheap there */
+@media (max-width: 760px) { body::after { opacity: .35; background-size: 900px 450px; } }
+.sani-tag { color: #12705f; }
