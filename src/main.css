@@ -3149,3 +3149,35 @@ a:not(.btn) { text-decoration-color: rgba(36,99,233,.45); }
   .mbar a { border-color: rgba(222,247,248,.3); }
   .mbar .mbar-enq { background: var(--cyan); border-color: var(--cyan); color: var(--deep-blue); }
 }
+
+/* ===== v50: important buttons in quicksand gold =====
+   Primary actions (Discuss a project, Ask about this product, Send enquiry, brochure, Roshni) use the
+   warm gold from the earlier palette with navy text, on light and dark sections alike. Secondary
+   buttons stay outlined; the search buttons stay deep blue. */
+:root { --gold-a: #ecd7ad; --gold-b: #d4b16e; --gold-hi-a: #f5e9cf; --gold-hi-b: #e6cd9b; --gold-ink: #112250; }
+.btn:not(.btn-ghost):not(.btn-secondary),
+.on-dark .btn:not(.btn-ghost):not(.btn-secondary), .hero .btn:not(.btn-ghost):not(.btn-secondary), .cta .btn:not(.btn-ghost):not(.btn-secondary) {
+  background: linear-gradient(135deg, var(--gold-a) 0%, var(--gold-b) 100%); border-color: transparent; color: var(--gold-ink); font-weight: 600;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.22) inset, 0 8px 22px -12px rgba(184,140,60,.65);
+  transition: background var(--dur) var(--ease), box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+.btn:not(.btn-ghost):not(.btn-secondary):hover,
+.on-dark .btn:not(.btn-ghost):not(.btn-secondary):hover, .hero .btn:not(.btn-ghost):not(.btn-secondary):hover, .cta .btn:not(.btn-ghost):not(.btn-secondary):hover {
+  background: linear-gradient(135deg, var(--gold-hi-a) 0%, var(--gold-hi-b) 100%); color: var(--gold-ink); transform: translateY(-1px);
+  box-shadow: 0 0 0 1px rgba(255,255,255,.3) inset, 0 12px 26px -12px rgba(184,140,60,.8);
+}
+@media (min-width: 1001px) {
+  .site-header .nav .btn { background: linear-gradient(135deg, var(--gold-a) 0%, var(--gold-b) 100%) !important; color: var(--gold-ink) !important;
+    box-shadow: 0 0 0 1px rgba(255,255,255,.25) inset, 0 8px 22px -10px rgba(184,140,60,.7) !important; }
+  .site-header .nav .btn:hover { background: linear-gradient(135deg, var(--gold-hi-a) 0%, var(--gold-hi-b) 100%) !important;
+    box-shadow: 0 0 0 1px rgba(255,255,255,.35) inset, 0 12px 26px -10px rgba(184,140,60,.85) !important; }
+}
+@media (max-width: 1000px) { .mbar .mbar-enq { background: linear-gradient(135deg, var(--gold-a), var(--gold-b)); border-color: transparent; color: var(--gold-ink); } }
+/* search buttons are tools, not calls to action */
+.search-page-form .btn, .hsearch .btn, form[role="search"] .btn { background: var(--deep-blue) !important; border-color: var(--deep-blue) !important; color: #fff !important; box-shadow: none !important; transform: none !important; }
+/* secondary buttons on dark: outlined, so the gold one leads */
+.on-dark .btn-ghost, .hero .btn-ghost, .cta .btn-ghost, .photo-head .btn-ghost, .video-head .btn-ghost {
+  background: rgba(255,255,255,.04) !important; color: #fff !important; border: 1.5px solid rgba(222,247,248,.6) !important; box-shadow: none !important; }
+.on-dark .btn-ghost:hover, .hero .btn-ghost:hover, .cta .btn-ghost:hover, .photo-head .btn-ghost:hover, .video-head .btn-ghost:hover {
+  background: rgba(34,193,196,.18) !important; border-color: var(--cyan) !important; }
+@media (prefers-reduced-motion: reduce) { .btn:hover { transform: none !important; } }
