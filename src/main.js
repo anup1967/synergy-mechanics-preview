@@ -1,5 +1,39 @@
 /* Synergy Mechanics site script. No dependencies. The site works without it:
    the menu is a plain list and the form posts to the same endpoint. */
+/* Search ranking shared by the header search, the search page and the product finder.
+   Words must match the start of a word (so "rc" finds RC-40, not "reinforced"); title matches
+   outrank keyword and description matches; matches inside a word count only for 4+ letters and
+   are dropped when better matches exist. */
+var smRank = (function () {
+  function norm(t) { return String(t || '').toLowerCase().replace(/[\u2122\u00ae]/g, ''); }
+  function words(t) { return norm(t).split(/[^a-z0-9]+/).filter(Boolean); }
+  function toks(t) { var w = words(t), out = w.slice(); for (var i = 0; i < w.length - 1; i++) out.push(w[i] + w[i + 1]); return out; }
+  function best(q, list, exact, prefix) { var s = 0; for (var i = 0; i < list.length; i++) { if (list[i] === q) return exact; if (!s && list[i].indexOf(q) === 0) s = prefix; } return s; }
+  function score(query, f) {
+    var qw = words(query); if (!qw.length) return null;
+    var T = toks(f.t), K = toks(f.k), D = toks(f.d), all = norm(f.t + ' ' + f.k + ' ' + f.d), total = 0, weak = false, inTitle = true;
+    for (var i = 0; i < qw.length; i++) {
+      var w = qw[i], s = best(w, T, 100, 70);
+      if (!s) { inTitle = false; s = best(w, D, 50, 40); }
+      if (!s) s = best(w, K, 40, 30);
+      if (!s && w.length >= 4 && all.indexOf(w) > -1) { s = 6; weak = true; }
+      if (!s) return null;
+      total += s;
+    }
+    var qt = qw.join(''), tt = words(f.t).join('');
+    if (tt.indexOf(qt) === 0) total += 60; else if (tt.indexOf(qt) > -1) total += 25;
+    if (f.product) total += 15;
+    return { s: total, weak: weak, title: inTitle };
+  }
+  /* items: array; get(item) -> {t, k, d, product}. Returns [{x, s}] best first. */
+  return function (query, items, get) {
+    var r = [];
+    items.forEach(function (x, i) { var m = score(query, get(x)); if (m) r.push({ x: x, s: m.s, weak: m.weak, title: m.title, i: i }); });
+    if (r.some(function (m) { return !m.weak; })) r = r.filter(function (m) { return !m.weak; });
+    return r.sort(function (a, b) { return b.s - a.s || a.i - b.i; });
+  };
+})();
+
 (function () {
   'use strict';
   var root = document.documentElement;
@@ -202,15 +236,33 @@
     var chips = Array.prototype.slice.call(tools.querySelectorAll('button.chip'));
     var empty = document.querySelector('[data-finder-empty]');
     var cat = 'all';
+    var groups = Array.prototype.slice.call(document.querySelectorAll('[data-range]'));
+    var groupParent = groups.length ? groups[0].parentNode : null;
+    var origTiles = tiles.map(function (t) { return { el: t, ul: t.parentNode }; });
+    var fields = tiles.map(function (t) {
+      var h = t.querySelector('h3'), br = t.querySelector('.ptile-brand'), ld = t.querySelector('.ptile-body > p:not(.ptile-brand)');
+      return { t: h ? h.textContent : '', k: (br ? br.textContent + ' ' : '') + (t.getAttribute('data-kw') || ''), d: ld ? ld.textContent : '', product: true };
+    });
     var apply = function () {
-      var term = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-      var shown = 0;
-      tiles.forEach(function (t) {
-        var ok = (cat === 'all' || t.getAttribute('data-cat') === cat) && term.every(function (w) { return t.getAttribute('data-kw').indexOf(w) > -1; });
-        t.hidden = !ok; if (ok) shown++;
-      });
+      var term = q.value.trim(), shown = 0;
+      var inCat = function (t) { return cat === 'all' || t.getAttribute('data-cat') === cat; };
+      if (!term) {
+        origTiles.forEach(function (o) { o.ul.appendChild(o.el); o.el.hidden = !inCat(o.el); if (!o.el.hidden) shown++; });
+        groups.forEach(function (g) { groupParent.appendChild(g); });
+      } else {
+        var ranked = smRank(term, tiles.map(function (t, i) { return i; }), function (i) { return fields[i]; }).filter(function (m) { return inCat(tiles[m.x]); });
+        var best = {};
+        tiles.forEach(function (t) { t.hidden = true; });
+        ranked.forEach(function (m) {
+          var t = tiles[m.x]; t.hidden = false; t.parentNode.appendChild(t); shown++;
+          var g = t.closest('[data-range]'); if (g && !(g.getAttribute('data-range') in best)) best[g.getAttribute('data-range')] = m.s;
+        });
+        /* the range holding the best match moves to the top */
+        groups.slice().sort(function (a, b) { return (best[b.getAttribute('data-range')] || 0) - (best[a.getAttribute('data-range')] || 0); })
+          .forEach(function (g) { groupParent.appendChild(g); });
+      }
       if (empty) empty.hidden = shown > 0;
-      document.querySelectorAll('[data-range]').forEach(function (g) { g.hidden = !g.querySelector('.ptile:not([hidden])'); });
+      groups.forEach(function (g) { g.hidden = !g.querySelector('.ptile:not([hidden])'); });
     };
     var setCat = function (c) {
       cat = c;
@@ -827,24 +879,15 @@
     if (!loading) loading = fetch('/search-index.json').then(function (r) { return r.json(); }).then(function (d) { idx = d; return d; });
     return loading;
   }
-  function norm(t) { return String(t || '').toLowerCase().replace(/[™®]/g, ''); }
+  /* Order: products named by the search, then pages named by it, then products that mention it.
+     Pages that only mention the words are shown only when nothing else matches. */
   function find(q) {
-    var words = norm(q).split(/\s+/).filter(Boolean);
-    if (!words.length) return [];
-    return idx.map(function (e) {
-      var t = norm(e.t), d = norm(e.d), k = e.k || '';
-      var score = 0;
-      for (var i = 0; i < words.length; i++) {
-        var w = words[i], hit = 0;
-        if (t.indexOf(w) > -1) hit += 6;
-        if (d.indexOf(w) > -1) hit += 3;
-        if (k.indexOf(w) > -1) hit += 1;
-        if (!hit) return null;
-        score += hit;
-      }
-      if (e.g === 'Product') score += 1;
-      return { e: e, s: score };
-    }).filter(Boolean).sort(function (a, b) { return b.s - a.s; }).map(function (x) { return x.e; });
+    var r = smRank(q, idx, function (e) { return { t: e.t, k: e.k, d: e.d, product: e.g === 'Product' }; });
+    var isP = function (m) { return m.x.g === 'Product'; };
+    var tProds = r.filter(function (m) { return isP(m) && m.title; }), tPages = r.filter(function (m) { return !isP(m) && m.title; });
+    var bProds = r.filter(function (m) { return isP(m) && !m.title; });
+    if (tProds.length || tPages.length || bProds.length) r = tProds.concat(tPages, bProds);
+    return r.map(function (m) { return m.x; });
   }
   function item(e) {
     var li = document.createElement('li'), a = document.createElement('a'), b = document.createElement('b'), sm = document.createElement('small');

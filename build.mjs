@@ -1027,7 +1027,7 @@ for (const it of roshniOn) {
 const tmText = (t) => String(t).replace(TM, '$1™').replace(REG, 'SaniSure®');
 const stripTags = (h) => h.replace(/<(script|style|svg|nav|header|footer)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ').replace(/\s+/g, ' ').trim();
 const index = [
-  ...catalog.map((c) => ({ t: tmText(c.title), u: c.url, d: tmText(c.lead), k: c.kw.toLowerCase(), g: 'Product' })),
+  ...catalog.map((c) => ({ t: tmText(c.title), u: c.url, d: tmText(c.lead), k: (c.brand + ' ' + c.kw).toLowerCase(), g: 'Product' })),
   ...out.filter((pg) => !['/search/', '/privacy/', '/terms/'].includes(pg.path) && !catalog.some((c) => c.url === pg.path)).map((pg) => {
     const title = (pg.html.match(/<title>([^<|]*)/) || [, pg.path])[1].trim();
     const desc = (pg.html.match(/<meta name="description" content="([^"]*)"/) || [, ''])[1];
