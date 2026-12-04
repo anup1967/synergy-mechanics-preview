@@ -807,7 +807,7 @@ ${cta(home.cta)}`
 const ct = pages.contact;
 const interestOptions = ct.interestOptions.map((o) => `<option value="${o.value}">${esc(o.label)}</option>`).join('');
 const mapQ = (lines) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(lines.join(', '))}`;
-const mapEmbed = (name, lines) => `<div class="contact-map"><iframe title="Map to ${esc(name)}" src="https://www.google.com/maps?q=${encodeURIComponent(lines.join(', '))}&amp;output=embed" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`;
+const mapEmbed = (name, lines) => `<div class="contact-map"><iframe title="Map to ${esc(name)}" src="https://maps.google.com/maps?q=${encodeURIComponent(lines.join(', '))}&amp;output=embed" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`;
 add('/contact/', layout({
   path: '/contact/',
   title: ct.title,
