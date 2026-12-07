@@ -27,6 +27,13 @@ const INTERESTS = {
   'sanisure-fill4sure': 'SaniSure Fill4Sure',
   'sanisure-rc40': 'SaniSure RC-40',
   'sanisure-systems': 'SaniSure single-use systems',
+  'arai-pumps': 'ARAI pumps',
+  'arai-molten-sulphur': 'ARAI molten sulphur pumps',
+  'arai-molten-salt': 'ARAI molten salt circulation pumps',
+  'arai-coke-slurry': 'ARAI coke slurry, maze sump and sparger pumps',
+  'arai-cryogenic': 'ARAI cryogenic service pumps',
+  'arai-high-temperature': 'ARAI high-temperature pumps',
+  'arai-rotary-gear': 'ARAI rotary gear pumps',
   // older names, so enquiry lists saved before the December 2026 restructure still arrive with a label
   'pharma-grade-tubing': 'SaniSure tubing',
   mixing: 'SaniSure Mixed4Sure',
@@ -34,7 +41,7 @@ const INTERESTS = {
   brochure: 'Brochure request',
   other: 'Something else'
 };
-const PRODUCT_SLUGS = ['synsil-silicone-tubing', 'synsil-hoses', 'gaskets-fittings', 'custom-assemblies', 'hose-assemblies', 'sanisure-tubing', 'sanisure-mixed4sure', 'sanisure-one2fill', 'sanisure-one2sample', 'sanisure-fill4sure', 'sanisure-rc40', 'pharma-grade-tubing', 'mixing'];
+const PRODUCT_SLUGS = ['synsil-silicone-tubing', 'synsil-hoses', 'gaskets-fittings', 'custom-assemblies', 'hose-assemblies', 'sanisure-tubing', 'sanisure-mixed4sure', 'sanisure-one2fill', 'sanisure-one2sample', 'sanisure-fill4sure', 'sanisure-rc40', 'pharma-grade-tubing', 'mixing', 'arai-molten-sulphur', 'arai-molten-salt', 'arai-coke-slurry', 'arai-cryogenic', 'arai-high-temperature', 'arai-rotary-gear'];
 
 const clean = (v, max) => String(v ?? '').replace(/\r\n?/g, '\n').slice(0, max).trim();
 const oneLine = (v, max) => clean(v, max).replace(/[\r\n\t]+/g, ' ');

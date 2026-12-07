@@ -26,6 +26,7 @@ const products = readdirSync(join(ROOT, 'content/products'))
 const brandData = read('content/brands.json');
 const sections = brandData.sections;
 const sani = read('content/sanisure.json');
+const arai = read('content/arai.json');
 const roshni = read('content/roshni.json');
 const roshniOn = roshni.items.filter((i) => i.enabled);
 const roshniItem = (id) => roshniOn.find((i) => i.id === id);
@@ -100,7 +101,7 @@ function layout({ path, title, description, body, noindex = false, ogTitle, extr
       ? `<li class="has-sub" data-has-sub><a href="${n.href}"${current === n.href ? ' aria-current="page"' : ''}>${esc(n.label)}</a><button class="sub-toggle" type="button" aria-expanded="false" aria-controls="mm-solutions" aria-label="Show ${esc(n.label)} menu"><span aria-hidden="true"></span></button>${menu}</li>`
       : `<li><a href="${n.href}"${current === n.href ? ' aria-current="page"' : ''}>${esc(n.label)}</a></li>`)
     .join('');
-  const solLinks = products.map((p) => `<li><a href="/solutions/${p.slug}/">${esc(p.title)}</a></li>`).join('') + `<li><a href="/solutions/sanisure-usa/">SaniSure single-use technologies</a></li>`;
+  const solLinks = products.map((p) => `<li><a href="/solutions/${p.slug}/">${esc(p.title)}</a></li>`).join('') + `<li><a href="/solutions/sanisure-usa/">SaniSure single-use technologies</a></li><li><a href="/solutions/arai-pumps/">ARAI pumps</a></li>`;
   const turnstile = site.turnstileSiteKey && path === '/contact/' ? '<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>' : '';
 
   return `<!doctype html>
@@ -281,8 +282,12 @@ const saniItems = sani.items.map((i) => ({
   enq: i.enq, id: i.id, url: `/solutions/sanisure-usa/#${i.id}`, title: i.full || i.name, menu: i.name, lead: i.tagline, image: i.card, concept: !!i.concept,
   brand: 'SaniSure', range: 'sanisure', kw: [i.name, i.full || '', i.tagline, i.text, ...(i.spec ? i.spec.list : [])].join(' ')
 }));
-const catalog = [...synsilItems, ...saniItems];
-const sectionItems = (sec) => (sec.slug === 'synsil' ? synsilItems : sec.slug === 'sanisure-usa' ? saniItems : []);
+const araiItems = arai.items.map((i) => ({
+  enq: `arai-${i.id}`, id: i.id, url: `/solutions/arai-pumps/#${i.id}`, title: `ARAI ${i.name.charAt(0).toLowerCase()}${i.name.slice(1)}`, menu: i.name, lead: i.tagline, image: i.card, concept: false,
+  brand: 'ARAI', range: 'arai', kw: [i.name, i.tagline, 'pump pumps api 610 arai', arai.short].join(' ')
+}));
+const catalog = [...synsilItems, ...saniItems, ...araiItems];
+const sectionItems = (sec) => (sec.slug === 'synsil' ? synsilItems : sec.slug === 'sanisure-usa' ? saniItems : sec.slug === 'arai-pumps' ? araiItems : []);
 
 function pathDiagram() {
   const nodes = home.path.steps
@@ -379,6 +384,7 @@ const productFinder = () => { const f = home.finder; return `<section class="fin
     <div class="ranges" data-ptiles>
       <div class="range" data-range="synsil"><div class="range-head"><h3>SynSil™ range</h3><p>Made in our own cleanroom plant. <a href="/solutions/#section-a">Section A</a></p></div><ul class="ptiles">${synsilItems.map(productTile).join('')}</ul></div>
       <div class="range" data-range="sanisure"><div class="range-head"><h3>SaniSure® range</h3><p>Single-use technologies from SaniSure USA. <a href="/solutions/#section-b">Section B</a></p></div><ul class="ptiles">${saniItems.map(productTile).join('')}</ul></div>
+      <div class="range" data-range="arai"><div class="range-head"><h3>ARAI pumps</h3><p>API 610 pumps for special applications from Arai Japan. <a href="/solutions/#section-c">Section C</a></p></div><ul class="ptiles">${araiItems.map(productTile).join('')}</ul></div>
     </div>
     <p class="finder-empty" data-finder-empty hidden>No match yet. <a href="/contact/?product=custom">Tell us what you need</a>. We also take custom orders.</p>
   </div>
@@ -554,14 +560,60 @@ add('/solutions/', layout({
 
   <section class="sol-sec section" id="section-c" aria-labelledby="section-c-h">
     <div class="wrap">
-      <div class="sec-head"><p class="kicker">Section C</p><h2 id="section-c-h">${esc(sections[2].name)}</h2>${sections[2].short ? `<p class="lead">${esc(sections[2].short)}</p>` : ''}</div>
-      <div class="actions"><a class="btn btn-ghost" href="/contact/">Ask about ARAI pumps</a></div>
+      <div class="sec-head"><p class="kicker">Section C</p><h2 id="section-c-h">${esc(sections[2].name)}</h2><p class="lead">${esc(arai.short)}</p></div>
+      <div class="sol-about">${paras([arai.about.text[0], arai.partnership.text[0]])}<div class="actions"><a class="btn" href="/solutions/arai-pumps/">See the ARAI range</a><a class="btn btn-ghost" href="/contact/?product=arai-pumps">Ask about ARAI pumps</a></div></div>
+      <ul class="sec-items sec-items-3">${araiItems.map(secCard).join('')}</ul>
     </div>
   </section>
   <div class="wrap"><p class="brand-note">Looking for something that is not listed? <a href="/contact/">Contact us</a>.</p></div>
 </div>
 ${pendingBlock(brandData.pending)}
 ${customSection(true)}
+${cta(home.cta)}`
+}));
+
+// ARAI: one page for Section C
+add('/solutions/arai-pumps/', layout({
+  path: '/solutions/arai-pumps/',
+  title: arai.title,
+  description: arai.metaDescription,
+  current: '/solutions/',
+  body: `
+<section class="page-head photo-head arai-head">${bgImg(arai.hero)}
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/solutions/">Solutions</a> / <a href="/solutions/#section-c">Section C</a> / <span aria-current="page">${esc(arai.name)}</span></nav>
+    <h1>${esc(arai.name)}</h1>
+    <p class="lead">${esc(arai.lead)}</p>
+    <div class="actions"><a class="btn" href="/contact/?product=arai-pumps">${esc(site.ctaLabel)}</a><a class="btn btn-ghost" href="#applications">Special applications</a></div>
+  </div>
+</section>
+<section class="section arai-intro">
+  <div class="wrap arai-split">
+    <div><p class="kicker">Since 1926</p><h2>${esc(arai.about.heading)}</h2>${paras(arai.about.text)}</div>
+    <div class="arai-range"><figure class="pfig arai-detail"><img ${imgAttrs(arai.about.image.src, '(max-width: 900px) 92vw, 520px')} alt="${esc(arai.about.image.alt)}" loading="eager" decoding="async"></figure>
+      <table class="arai-table"><caption>${esc(arai.range.heading)} (API 610 categories)</caption><thead><tr><th scope="col">Category</th><th scope="col">API 610 type</th></tr></thead><tbody>${arai.range.rows.map(([a, b]) => `<tr><th scope="row">${esc(a)}</th><td>${esc(b)}</td></tr>`).join('')}</tbody></table></div>
+  </div>
+</section>
+<section class="section arai-apps" id="applications" aria-labelledby="apps-h">
+  <div class="wrap">
+    <div class="sec-head"><p class="kicker">Special applications</p><h2 id="apps-h">Pumps for demanding service</h2></div>
+    <ul class="arai-grid">${arai.items.map((i) => `<li class="arai-card" id="${i.id}"><div class="pframe"><img ${imgAttrs(i.card, '(max-width: 600px) 92vw, (max-width: 1000px) 45vw, 380px')} alt="${esc(i.alt)}" loading="lazy" decoding="async"></div><div class="arai-card-body"><h3>${esc(i.name)}</h3><p>${esc(i.tagline)}</p><div class="actions"><a class="btn nojs-only" href="/contact/?product=arai-${esc(i.id)}">Enquire</a>${enqBtn(`arai-${i.id}`, 'enq-solid')}</div></div></li>`).join('')}</ul>
+  </div>
+</section>
+<section class="section on-dark arai-made" aria-labelledby="made-h">
+  <div class="wrap">
+    <div class="arai-split">
+      <div><p class="kicker">${esc(arai.partnership.kicker)}</p><h2 id="made-h">${esc(arai.partnership.heading)}</h2>${paras(arai.partnership.text)}</div>
+      <ol class="arai-timeline" aria-label="Timeline">${arai.timeline.map((t) => `<li><b>${esc(t.year)}</b><span>${esc(t.text)}</span></li>`).join('')}</ol>
+    </div>
+    <ul class="arai-photos">${arai.partnership.photos.map((ph) => `<li>${photoFig(ph, 'pfig-arai', '(max-width: 760px) 92vw, 380px')}</li>`).join('')}</ul>
+  </div>
+</section>
+<section class="section arai-customers" aria-labelledby="cust-h">
+  <div class="wrap"><div class="sec-head"><p class="kicker">Customers</p><h2 id="cust-h">${esc(arai.customers.heading)}</h2></div>
+  <ul class="arai-names">${arai.customers.names.map((n) => `<li>${esc(n)}</li>`).join('')}</ul></div>
+</section>
+${pendingBlock(arai.pending)}
 ${cta(home.cta)}`
 }));
 
@@ -1044,8 +1096,7 @@ writeFileSync(join(OUT, '_redirects'), [
   '/downloads /resources/ 301', '/downloads/ /resources/ 301',
   '/inclusion /roshini-foundation/ 301', '/inclusion/ /roshini-foundation/ 301',
   '/solutions/synsil /solutions/#section-a 301', '/solutions/synsil/ /solutions/#section-a 301',
-  '/solutions/arai-pumps /solutions/#section-c 301', '/solutions/arai-pumps/ /solutions/#section-c 301',
-  '/solutions/pumps-pump-tubing /solutions/#section-c 301', '/solutions/pumps-pump-tubing/ /solutions/#section-c 301',
+  '/solutions/pumps-pump-tubing /solutions/arai-pumps/ 301', '/solutions/pumps-pump-tubing/ /solutions/arai-pumps/ 301',
   '/solutions/pharma-grade-tubing /solutions/sanisure-usa/#tubing 301', '/solutions/pharma-grade-tubing/ /solutions/sanisure-usa/#tubing 301',
   '/solutions/mixing /solutions/sanisure-usa/#mixed4sure 301', '/solutions/mixing/ /solutions/sanisure-usa/#mixed4sure 301',
   '/custom-orders /solutions/custom-assemblies/ 301', '/custom-orders/ /solutions/custom-assemblies/ 301',

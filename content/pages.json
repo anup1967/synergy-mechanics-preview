@@ -197,6 +197,10 @@
         "label": "SaniSure single-use systems"
       },
       {
+        "value": "arai-pumps",
+        "label": "ARAI pumps"
+      },
+      {
         "value": "other",
         "label": "Something else"
       }

@@ -1,0 +1,177 @@
+{
+  "title": "ARAI Pumps",
+  "name": "ARAI Pumps",
+  "metaDescription": "API 610 centrifugal pumps for special applications from Arai Pump Mfg. Co. Ltd., Japan, with pump parts made at our Dombivli factory.",
+  "lead": "API 610 centrifugal pumps for special applications from Arai Pump Mfg. Co. Ltd., Japan. We have represented Arai in India since 2004, and make pump parts for Arai at our factory in Dombivli.",
+  "short": "API 610 centrifugal pumps for special applications from Arai Japan, with pump parts made at our Dombivli factory.",
+  "hero": "/images/arai/fabrication-bay.webp",
+  "about": {
+    "heading": "Arai Pump Mfg. Co. Ltd., Japan",
+    "image": {
+      "src": "/images/arai/pump-detail.webp",
+      "alt": "Close-up of a heavy-duty Arai pump casing with bolted flanges and pipework"
+    },
+    "text": [
+      "Arai Pump Mfg. Co. Ltd. was established in 1926 in Osaka, Japan. It is known worldwide for API 610 centrifugal pumps for special applications.",
+      "Strong R&D and its own designs have made Arai a supplier of choice for challenging applications. Its designs are flexible and can be adapted to different customer requirements, and its pumps are heavy-duty and follow the API 610 industry standard."
+    ]
+  },
+  "range": {
+    "heading": "Product range",
+    "rows": [
+      [
+        "Horizontal overhung",
+        "OH1, OH2"
+      ],
+      [
+        "Vertical in-line",
+        "OH3, OH4, OH5"
+      ],
+      [
+        "Between bearing",
+        "BB1 to BB5"
+      ],
+      [
+        "Vertically suspended",
+        "VS1 to VS7"
+      ],
+      [
+        "Positive displacement",
+        "Rotary gear"
+      ]
+    ]
+  },
+  "items": [
+    {
+      "id": "molten-sulphur",
+      "name": "Molten sulphur pumps",
+      "tagline": "Jacketed pumps, horizontal and vertical, for sulphur recovery units.",
+      "card": "/images/arai/molten-sulphur.webp",
+      "alt": "A row of jacketed vertical pumps with yellow flanges on a factory floor"
+    },
+    {
+      "id": "molten-salt",
+      "name": "Molten salt circulation pumps",
+      "tagline": "Molten salt reactor circulation pumps for operating temperatures up to 900 °C.",
+      "card": "/images/arai/molten-salt.webp",
+      "alt": "Molten salt circulation pump with a curved discharge pipe and large flanged casing"
+    },
+    {
+      "id": "coke-slurry",
+      "name": "Coke slurry, maze sump and sparger pumps",
+      "tagline": "Pumps for delayed coker units (DCU) in refineries.",
+      "card": "/images/arai/coke-slurry.webp",
+      "alt": "Long vertical pump shafts with multiple stages laid out in a workshop"
+    },
+    {
+      "id": "cryogenic",
+      "name": "Cryogenic service pumps",
+      "tagline": "Pumps for operating temperatures down to −154 °C.",
+      "card": "/images/arai/cryogenic.webp",
+      "alt": "Cylindrical cryogenic pump casing with insulated terminal connections"
+    },
+    {
+      "id": "high-temperature",
+      "name": "High-temperature pumps",
+      "tagline": "Double-casing diffuser, vertically suspended pumps (type VS6) with jacketing, for liquids above 350 °C.",
+      "card": "/images/arai/vs6-high-temp.webp",
+      "alt": "Long double-casing vertical pump laid horizontally on supports in a workshop"
+    },
+    {
+      "id": "rotary-gear",
+      "name": "Rotary gear pumps",
+      "tagline": "Positive displacement pumps, with inside-bearing and outside-bearing types. A vertical sump type is also available.",
+      "card": "/images/arai/rotary-gear.webp",
+      "alt": "Open rotary gear pump casing showing the helical gear rotors"
+    }
+  ],
+  "partnership": {
+    "kicker": "Made in India",
+    "heading": "Arai and Synergy Mechanics",
+    "text": [
+      "Synergy Mechanics has represented Arai in India since 2004, first as a liaison agent and partner. With technical collaboration and training from Arai, we then set up a factory in Dombivli, near Mumbai, to make pump parts in India. That means faster deliveries and lower costs for customers.",
+      "Our engineers and technicians were trained in Japan as part of the technology transfer, and Arai carries out regular quality audits at our factory.",
+      "90 to 95% of pump parts are made in India, meet the NDT requirements, and are sent to Arai in Japan for final inspection and testing. Arai pumps made with Synergy Mechanics are sold in India and the Middle East, and pumps and parts made in India have also gone to many other countries through Arai Japan."
+    ],
+    "photos": [
+      {
+        "src": "/images/arai/assembly.webp",
+        "alt": "Two assembled vertical pumps with flanged pipework on the assembly floor",
+        "caption": "Pump assembly."
+      },
+      {
+        "src": "/images/arai/packaging.webp",
+        "alt": "A long pump wrapped and secured inside a wooden shipping crate",
+        "caption": "Packed for shipping."
+      },
+      {
+        "src": "/images/arai/dombivli-facility.webp",
+        "alt": "Exterior of the factory building in Dombivli, with trees in front",
+        "caption": "Our factory in Dombivli."
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "year": "1926",
+      "text": "Arai Pump Mfg. Co. Ltd. is incorporated in Japan."
+    },
+    {
+      "year": "2004",
+      "text": "Arai starts its association in India through Synergy Mechanics, Thane."
+    },
+    {
+      "year": "2014",
+      "text": "Synergy Mechanics sets up manufacturing of Arai pump parts in Dombivli, near Mumbai."
+    },
+    {
+      "year": "2021",
+      "text": "Castings and impellers developed."
+    },
+    {
+      "year": "2025",
+      "text": "Small-diameter long shafts for vertical pumps developed."
+    }
+  ],
+  "customers": {
+    "heading": "Arai customers include",
+    "names": [
+      "Engineers India Ltd",
+      "Larsen & Toubro Ltd",
+      "Projects & Developments India Ltd",
+      "Tecnimont India",
+      "Technip Energies India Ltd",
+      "Reliance Industries Ltd",
+      "Toyo Engineering Corporation",
+      "Bharat Petroleum Corporation Ltd",
+      "Hindustan Petroleum Corporation Ltd",
+      "Indian Oil Corporation Ltd",
+      "Chennai Petroleum Corporation Ltd",
+      "Oil & Natural Gas Commission",
+      "Rashtriya Chemicals & Fertilizers Ltd",
+      "National Fertilizers Ltd",
+      "Mitsubishi Heavy Industries, Ltd.",
+      "Indian Farmers Fertilizer Cooperative Ltd",
+      "Kobe Steel, Ltd.",
+      "Kobelco",
+      "Hyundai Engineering Co., Ltd.",
+      "LG Engineering Co., Ltd.",
+      "Samsung Engineering Co., Ltd.",
+      "JGC Corporation"
+    ]
+  },
+  "pending": [
+    {
+      "text": "ASME U Stamp certified",
+      "pending": "Stated in the Arai presentation. Publish once a copy of the certificate is on file."
+    },
+    {
+      "text": "ISO 9001:2015, ISO 14001:2015 and ISO 45001:2018 certified",
+      "pending": "Stated in the Arai presentation (it reads \"1400:2015\", taken here as ISO 14001:2015). Publish once copies of the certificates are on file."
+    },
+    {
+      "text": "Factory set up in 2012 or 2014",
+      "pending": "The presentation gives 2012 on the partnership slide and 2014 on the timeline. The timeline year is shown for now; please confirm."
+    }
+  ]
+}
