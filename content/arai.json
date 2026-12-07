@@ -6,14 +6,16 @@
   "short": "API 610 centrifugal pumps for special applications from Arai Japan, with pump parts made at our Dombivli factory.",
   "hero": "/images/arai/fabrication-bay.webp",
   "about": {
-    "heading": "Arai Pump Mfg. Co. Ltd., Japan",
+    "kicker": "About ARAI pumps",
+    "heading": "Heavy-duty pumps for challenging applications",
     "image": {
       "src": "/images/arai/pump-detail.webp",
       "alt": "Close-up of a heavy-duty Arai pump casing with bolted flanges and pipework"
     },
     "text": [
-      "Arai Pump Mfg. Co. Ltd. was established in 1926 in Osaka, Japan. It is known worldwide for API 610 centrifugal pumps for special applications.",
-      "Strong R&D and its own designs have made Arai a supplier of choice for challenging applications. Its designs are flexible and can be adapted to different customer requirements, and its pumps are heavy-duty and follow the API 610 industry standard."
+      "ARAI pumps are heavy-duty centrifugal pumps designed and built to the API 610 industry standard, for oil and gas, refining and fertilizer plants.",
+      "They are made for the services where standard pumps struggle: very hot and very cold liquids, molten sulphur and molten salt, and coke slurry in refinery delayed coker units. Arai's own designs, backed by strong R&D, are what make this possible.",
+      "The designs are flexible and can be adapted to each customer's requirements. The range covers horizontal overhung, vertical in-line, between-bearing and vertically suspended pumps under API 610, as well as rotary gear positive displacement pumps."
     ]
   },
   "range": {
@@ -112,10 +114,6 @@
     ]
   },
   "timeline": [
-    {
-      "year": "1926",
-      "text": "Arai Pump Mfg. Co. Ltd. is incorporated in Japan."
-    },
     {
       "year": "2004",
       "text": "Arai starts its association in India through Synergy Mechanics, Thane."

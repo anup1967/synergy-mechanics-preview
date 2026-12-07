@@ -589,7 +589,7 @@ add('/solutions/arai-pumps/', layout({
 </section>
 <section class="section arai-intro">
   <div class="wrap arai-split">
-    <div><p class="kicker">Since 1926</p><h2>${esc(arai.about.heading)}</h2>${paras(arai.about.text)}</div>
+    <div><p class="kicker">${esc(arai.about.kicker)}</p><h2>${esc(arai.about.heading)}</h2>${paras(arai.about.text)}</div>
     <div class="arai-range"><figure class="pfig arai-detail"><img ${imgAttrs(arai.about.image.src, '(max-width: 900px) 92vw, 520px')} alt="${esc(arai.about.image.alt)}" loading="eager" decoding="async"></figure>
       <table class="arai-table"><caption>${esc(arai.range.heading)} (API 610 categories)</caption><thead><tr><th scope="col">Category</th><th scope="col">API 610 type</th></tr></thead><tbody>${arai.range.rows.map(([a, b]) => `<tr><th scope="row">${esc(a)}</th><td>${esc(b)}</td></tr>`).join('')}</tbody></table></div>
   </div>

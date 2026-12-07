@@ -3272,3 +3272,4 @@ h1 .sm-name, h2 .sm-name, h3 .sm-name { font-weight: 700; letter-spacing: -.01em
 .arai-made { background: radial-gradient(60% 60% at 85% 10%, #133352 0%, transparent 70%), #0b1f31 !important; isolation: isolate; }
 .arai-made::before, .arai-made::after { display: none !important; }
 .photo-head .crumbs, .photo-head .crumbs a { color: rgba(222,247,248,.85); } .photo-head .crumbs [aria-current] { color: #fff; }
+.arai-table { overflow: visible; } .arai-table caption { padding-left: .15rem; } .arai-table thead th:first-child { border-top-left-radius: 14px; } .arai-table thead th:last-child { border-top-right-radius: 14px; }
