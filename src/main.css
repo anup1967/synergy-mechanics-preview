@@ -3627,3 +3627,11 @@ html.js .tube-step.is-on { opacity: 1; }
 .s2-art-group img { width: 100%; height: auto; filter: drop-shadow(0 40px 50px rgba(0,0,0,.45)); }
 @media (min-width: 901px) { .s2-hero-art { width: 108%; margin-right: -4%; } }
 @media (max-width: 900px) { .s2-hero-art { margin-top: 0; } .s2-art-group { width: 100%; max-width: 32rem; margin-inline: auto; } }
+/* Solutions hero: fluid-path reel, dimmed behind the product group */
+.s2-hero .bg-s2 { position: absolute; inset: 0; z-index: -2; }
+.s2-hero .bg-s2 video { opacity: .55; }
+.s2-hero .bg-s2::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,31,49,.94) 0%, rgba(11,31,49,.8) 42%, rgba(11,31,49,.55) 75%, rgba(11,31,49,.7) 100%), linear-gradient(180deg, rgba(11,31,49,.35) 0%, rgba(11,31,49,0) 30%, rgba(11,31,49,.85) 100%) !important; }
+.s2-hero { background: #0b1f31 !important; }
+@media (max-width: 900px) { .s2-hero .bg-s2::after { background: linear-gradient(180deg, rgba(11,31,49,.55) 0%, rgba(11,31,49,.7) 40%, rgba(11,31,49,.95) 70%) !important; } }
+.s2-hero .bg-s2 video, .s2-hero .bg-s2 video.is-ready { opacity: .42 !important; }
+@media (max-width: 900px) { .s2-hero .bg-s2::after { background: linear-gradient(180deg, rgba(11,31,49,.72) 0%, rgba(11,31,49,.8) 45%, rgba(11,31,49,.95) 75%) !important; } }
