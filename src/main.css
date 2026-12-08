@@ -3749,3 +3749,15 @@ html.js .tube-step.is-on { opacity: 1; }
           mask-image: linear-gradient(90deg, transparent 0, #000 16%, #000 88%, transparent 100%), linear-gradient(180deg, transparent 0, #000 14%, #000 84%, transparent 100%);
           mask-composite: intersect; }
 @media (min-width: 901px) { .s2-hero .s2-art-group { width: 112%; margin-left: -2%; } }
+/* Tubing story: five photographs that cross-fade and drift as the steps scroll */
+.tube-pics { position: relative; width: 100%; aspect-ratio: 16 / 10; }
+.tube-pic { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transform: scale(1.08) translateY(12px);
+  transition: opacity 1s cubic-bezier(.2,.7,.2,1), transform 1.6s cubic-bezier(.2,.7,.2,1);}
+[data-step="1"] .tube-pic[data-pic="1"], [data-step="2"] .tube-pic[data-pic="2"], [data-step="3"] .tube-pic[data-pic="3"],
+[data-step="4"] .tube-pic[data-pic="4"], [data-step="5"] .tube-pic[data-pic="5"] { opacity: 1; transform: none; }
+.tube-pic[data-pic="2"], .tube-pic[data-pic="3"] { transform: scale(.82) rotate(-8deg); }
+[data-step="2"] .tube-pic[data-pic="2"], [data-step="3"] .tube-pic[data-pic="3"] { transform: none; }
+.tube-pic[data-pic="4"] { transform: translateX(6%) scale(1.04); }
+.tube-pic[data-pic="5"] { transform: translateX(-6%) scale(1.04); }
+html:not(.js) .tube-pic[data-pic="1"] { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .tube-pic { transition: opacity .3s linear; transform: none !important; } }

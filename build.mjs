@@ -592,44 +592,15 @@ const enquiryForm = (opts = {}) => `
       </form>`;
 
 /* Tubing cross-section: one fixed camera on a dark stage; states 1-5 are set from the steps beside it. */
-const tubeStage = () => `<svg class="tube-svg" viewBox="0 0 800 600" role="img" aria-labelledby="tube-svg-t">
-  <title id="tube-svg-t">Diagram of SynSil silicone tubing: the tube, then its cross-section with the inner bore, the wall and the outer surface</title>
-  <defs>
-    <linearGradient id="tb-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef6f8"/><stop offset=".18" stop-color="#ffffff"/><stop offset=".5" stop-color="#cfe3ea"/><stop offset=".82" stop-color="#9fbdc9"/><stop offset="1" stop-color="#e6f1f4"/></linearGradient>
-    <linearGradient id="tb-fade" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".12" stop-color="#fff" stop-opacity="0"/><stop offset=".45" stop-color="#fff" stop-opacity="1"/></linearGradient>
-    <mask id="tb-mask"><rect x="0" y="0" width="800" height="600" fill="url(#tb-fade)"/></mask>
-    <radialGradient id="tb-bore" cx=".45" cy=".42" r=".7"><stop offset="0" stop-color="#16405f"/><stop offset=".7" stop-color="#0b2236"/><stop offset="1" stop-color="#06131f"/></radialGradient>
-    <radialGradient id="tb-ring" cx=".5" cy=".5" r=".5"><stop offset=".58" stop-color="#9ec3cf"/><stop offset=".74" stop-color="#f4fafb"/><stop offset=".9" stop-color="#d4e7ed"/><stop offset="1" stop-color="#a9c6d0"/></radialGradient>
-    <filter id="tb-glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="10"/></filter>
-  </defs>
-  <g class="tb-side">
-    <ellipse cx="455" cy="448" rx="270" ry="14" fill="#000" opacity=".6" filter="url(#tb-glow)" transform="rotate(20 455 448)"/>
-    <image href="${ver('/images/solutions/tube-side.webp')}" x="0" y="0" width="800" height="600"/>
-  </g>
-  <g class="tb-sec">
-    <circle cx="400" cy="300" r="214" fill="#22c1c4" opacity=".10" filter="url(#tb-glow)"/>
-    <image href="${ver('/images/solutions/tube-section.webp')}" x="0" y="0" width="800" height="600"/>
-    <circle class="tb-inner-hi" cx="400" cy="300" r="122" fill="none" stroke="#22c1c4" stroke-width="3"/>
-    <circle class="tb-outer-hi" cx="400" cy="300" r="200" fill="none" stroke="#e0c58f" stroke-width="3"/>
-    <g class="tb-lab tb-lab-in"><path d="M470 210 L590 120 H700" stroke="#22c1c4" stroke-width="1.5" fill="none"/><circle cx="470" cy="210" r="4" fill="#22c1c4"/><text x="596" y="110">Ultra-smooth</text><text x="596" y="134" class="tb-sub">inner surface</text></g>
-    <g class="tb-lab tb-lab-out"><path d="M262 445 L170 520 H70" stroke="#e0c58f" stroke-width="1.5" fill="none"/><circle cx="262" cy="445" r="4" fill="#e0c58f"/><text x="70" y="510" class="tb-l">Outer surface</text></g>
-    <g class="tb-dim">
-      <path d="M278 300 H522" stroke="#fff" stroke-width="1.6" marker-start="url(#tb-ar)" marker-end="url(#tb-ar)"/>
-      <rect x="326" y="280" width="148" height="40" rx="8" fill="#0b1f31"/><text x="400" y="307" text-anchor="middle">ID 3–25 mm</text>
-      <path d="M200 548 H600" stroke="#e0c58f" stroke-width="1.6"/><path d="M200 538 V558 M600 538 V558" stroke="#e0c58f" stroke-width="1.6"/>
-      <text x="400" y="584" text-anchor="middle" class="tb-gold">OD 5–35 mm</text>
-      <path d="M400 100 V178" stroke="#22c1c4" stroke-width="1.6"/><path d="M390 100 H410 M390 178 H410" stroke="#22c1c4" stroke-width="1.6"/>
-      <text x="420" y="66" class="tb-cyan">Wall 1–6 mm</text>
-    </g>
-  </g>
-</svg>`;
+const tubeAlts = ["A length of clear platinum-cured silicone tubing", "Looking down the bore of a silicone tube", "Cross-section of a silicone tube, inner and outer surface marked", "Clear silicone tubing with fluid flowing through it", "Silicone tubing in four sizes, side by side"];
+const tubeStage = () => `<div class="tube-pics">${tubeAlts.map((a, i) => `<img class="tube-pic" data-pic="${i + 1}" src="${ver(`/images/solutions/tube-${i + 1}.webp`)}" alt="${esc(a)}" loading="lazy" decoding="async">`).join('')}</div>`;
 const tubeSteps = (p) => {
   const opt = clean(p.options);
   const steps = [
     { k: 'Platinum-cured silicone tubing', h: 'Made for what flows through it.', t: p.lead },
     { k: 'Cross-section', h: 'One clean bore, end to end.', t: 'Every length is extruded from platinum-cured silicone in a facility that processes nothing else, so there is no cross-contamination between materials.' },
     { k: 'Surfaces', h: 'Smooth inside. Clean outside.', t: 'An ultra-smooth inner surface for the fluid path, made and packed in our cleanroom, with every batch traceable.' },
-    { k: 'Dimensions and material', h: 'Sized to your line.', t: `${opt[0] || ''}. ${clean(p.materials)[0] || ''}.` },
+    { k: 'Bio-pharma purity', h: 'Certified pure, batch to batch.', t: 'USP Class VI compliant, fully traceable, and made in our ISO Class 7 cleanroom.' },
     { k: 'Ready to run', h: 'Standard sizes, or yours.', t: opt.slice(1).join('. ') + '.' }
   ];
   return steps.map((s, i) => `<li class="tube-step" data-tube-step="${i + 1}"><p class="s2-kicker"><span>0${i + 1}</span> ${esc(s.k)}</p><h4>${esc(s.h)}</h4><p>${esc(s.t)}</p></li>`).join('');
@@ -737,7 +708,7 @@ const synsilChapter = () => {
   </div>
   <div class="tube" data-tube>
     <div class="wrap tube-grid">
-      <div class="tube-stage" data-tube-stage data-step="1">${tubeStage()}<ul class="tube-tags" aria-hidden="true"><li data-on="4">${esc(clean(tub.materials)[0] || '')}</li><li data-on="5">${esc(tubeOpt[1] || '')}</li><li data-on="5">${esc(tubeOpt[3] || '')}</li></ul></div>
+      <div class="tube-stage" data-tube-stage data-step="1">${tubeStage()}<ul class="tube-tags" aria-hidden="true"><li data-on="5">Sizes #15 to #88</li><li data-on="5">10 m &amp; 30 m packs</li></ul></div>
       <ol class="tube-steps">${tubeSteps(tub)}</ol>
     </div>
   </div>
