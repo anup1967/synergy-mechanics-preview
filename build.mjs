@@ -699,9 +699,7 @@ const solHero = () => {
       <div class="actions"><a class="btn" href="#enquire">Discuss a project</a><a class="btn btn-ghost" href="#section-a">Explore the range</a></div>
     </div>
     <div class="s2-hero-art" aria-hidden="true">
-      <div class="s2-art s2-art-1" data-par="-0.05">${s2Img('/images/cards/synsil-tubing.webp', '', '(max-width: 900px) 70vw, 560px', '', true)}</div>
-      <div class="s2-art s2-art-2" data-par="0.06">${s2Img('/images/cards/hose-assembly.webp', '', '(max-width: 900px) 60vw, 480px', '', true)}</div>
-      <div class="s2-art s2-art-3" data-par="0.12">${s2Img('/images/cards/fittings-316l.webp', '', '(max-width: 900px) 40vw, 300px', '', true)}</div>
+      <div class="s2-art s2-art-group" data-par="0.04">${s2Img('/images/solutions/hero-group.webp', '', '(max-width: 900px) 92vw, 640px', '', true)}</div>
     </div>
   </div>
   <div class="wrap">

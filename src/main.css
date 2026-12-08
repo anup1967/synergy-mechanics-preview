@@ -3621,3 +3621,9 @@ html.js .tube-step.is-on { opacity: 1; }
   .s2-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .s2-hero-art { height: auto; aspect-ratio: 1.24; width: 112%; margin-right: -6%; justify-self: end; }
 }
+/* hero: one composed group of the SynSil range */
+.s2-hero-art { aspect-ratio: auto !important; height: auto !important; display: grid; place-items: center; }
+.s2-art-group { position: relative; width: 100%; }
+.s2-art-group img { width: 100%; height: auto; filter: drop-shadow(0 40px 50px rgba(0,0,0,.45)); }
+@media (min-width: 901px) { .s2-hero-art { width: 108%; margin-right: -4%; } }
+@media (max-width: 900px) { .s2-hero-art { margin-top: 0; } .s2-art-group { width: 100%; max-width: 32rem; margin-inline: auto; } }
