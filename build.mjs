@@ -278,7 +278,8 @@ const imgAttrs = (src, sizes) => {
 };
 const productPhoto = (p) => `
 <figure class="pframe pframe-hero"><img ${imgAttrs(p.card, '(max-width: 1000px) 92vw, 560px')} alt="${esc(p.title)}" loading="eager" decoding="async" fetchpriority="high"><figcaption class="sr-only">Photograph of ${esc(p.title)}</figcaption></figure>`;
-const bgVideo = (name, cls = '') => `<div class="bg-video ${cls}" aria-hidden="true" style="--poster:url(/media/${name}-poster.jpg);--poster-p:url(/media/${name}-p-poster.jpg)"><video muted loop playsinline preload="none" tabindex="-1" disablepictureinpicture disableremoteplayback data-bg-video data-src="/media/${name}.mp4" data-src-sm="/media/${name}-sm.mp4" data-src-p="/media/${name}-p.mp4" data-src-lite="/media/${name}-lite.mp4" data-src-lite-l="/media/${name}-lite-l.mp4"></video></div>`;
+const mv = (f) => { const fp = join(ROOT, 'public/media', f); if (!existsSync(fp)) return `/media/${f}`; return `/media/${f}?v=${createHash('md5').update(readFileSync(fp)).digest('hex').slice(0, 8)}`; };
+const bgVideo = (name, cls = '') => `<div class="bg-video ${cls}" aria-hidden="true" style="--poster:url(${mv(name + '-poster.jpg')});--poster-p:url(${mv(name + '-p-poster.jpg')})"><video muted loop playsinline preload="none" tabindex="-1" disablepictureinpicture disableremoteplayback data-bg-video data-src="${mv(name + '.mp4')}" data-src-sm="${mv(name + '-sm.mp4')}" data-src-p="${mv(name + '-p.mp4')}" data-src-lite="${mv(name + '-lite.mp4')}" data-src-lite-l="${mv(name + '-lite-l.mp4')}"></video></div>`;
 const bgPhoto = (key, cls = '') => `<div class="bg-photo ${cls}" aria-hidden="true"><img ${imgAttrs(media.backgrounds[key], '100vw')} alt="" loading="lazy" decoding="async"></div>`;
 const photoBand = (key, kicker, text) => `<section class="photo-band" aria-label="${esc(kicker)}">${bgPhoto(key)}<div class="wrap"><p class="kicker">${esc(kicker)}</p><p class="pb-text">${esc(text)}</p></div></section>`;
 
