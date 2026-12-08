@@ -3749,15 +3749,44 @@ html.js .tube-step.is-on { opacity: 1; }
           mask-image: linear-gradient(90deg, transparent 0, #000 16%, #000 88%, transparent 100%), linear-gradient(180deg, transparent 0, #000 14%, #000 84%, transparent 100%);
           mask-composite: intersect; }
 @media (min-width: 901px) { .s2-hero .s2-art-group { width: 112%; margin-left: -2%; } }
-/* Tubing story: five photographs that cross-fade and drift as the steps scroll */
-.tube-pics { position: relative; width: 100%; aspect-ratio: 16 / 10; }
-.tube-pic { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transform: scale(1.08) translateY(12px);
-  transition: opacity 1s cubic-bezier(.2,.7,.2,1), transform 1.6s cubic-bezier(.2,.7,.2,1);}
-[data-step="1"] .tube-pic[data-pic="1"], [data-step="2"] .tube-pic[data-pic="2"], [data-step="3"] .tube-pic[data-pic="3"],
-[data-step="4"] .tube-pic[data-pic="4"], [data-step="5"] .tube-pic[data-pic="5"] { opacity: 1; transform: none; }
-.tube-pic[data-pic="2"], .tube-pic[data-pic="3"] { transform: scale(.82) rotate(-8deg); }
-[data-step="2"] .tube-pic[data-pic="2"], [data-step="3"] .tube-pic[data-pic="3"] { transform: none; }
-.tube-pic[data-pic="4"] { transform: translateX(6%) scale(1.04); }
-.tube-pic[data-pic="5"] { transform: translateX(-6%) scale(1.04); }
-html:not(.js) .tube-pic[data-pic="1"] { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) { .tube-pic { transition: opacity .3s linear; transform: none !important; } }
+/* Tubing story: one tube, animated step to step. It turns end-on (2), its surfaces light up (3),
+   it turns sideways and fluid runs through it (4), then smaller sizes slide out of it (5). */
+.tube-stage { position: sticky; isolation: isolate; }
+.tube-stage::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(34,193,196,.08), transparent 70%),
+  linear-gradient(rgba(222,247,248,.05) 1px, transparent 1px) 0 0 / 40px 40px, linear-gradient(90deg, rgba(222,247,248,.05) 1px, transparent 1px) 0 0 / 40px 40px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, #000 55%, transparent 100%); mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, #000 55%, transparent 100%); }
+.tube-svg .tb-rig, .tube-svg .tb-rig g, .tube-svg .tb-body, .tube-svg .tb-shadow { transform-box: view-box; transform-origin: 400px 300px; }
+.tube-svg .tb-rig, .tube-svg .tb-body, .tube-svg .tb-bodylines, .tube-svg .tb-water, .tube-svg .tb-cap, .tube-svg .tb-backcap, .tube-svg .tb-s, .tube-svg .tb-shadow {
+  transition: transform 1.2s cubic-bezier(.65,0,.35,1), opacity .8s ease; }
+.tube-svg .tb-hi { opacity: 0; transition: opacity .3s ease; }
+[data-step="3"] .tb-hi { transition: opacity .7s ease .6s; }
+.tube-svg .tb-hi .tb-lab { opacity: 1; }
+.tube-svg .tb-water { opacity: 0; }
+.tube-svg .tb-wave { animation: tb-flow 2.4s linear infinite; }
+.tube-svg .tb-bubbles { animation: tb-flow 4s linear infinite; }
+@keyframes tb-flow { from { transform: translateX(0); } to { transform: translateX(120px); } }
+/* 1: lying at an angle */
+.tube-svg .tb-rig { transform: rotate(-22deg); }
+.tube-svg .tb-maincap { transform: translateX(300px) scaleX(.32); }
+.tube-svg .tb-backcap { transform: translateX(-300px) scaleX(.32); }
+.tube-svg .tb-s1 .tb-cap { transform: translateX(420px) scaleX(.32); }
+.tube-svg .tb-s2 .tb-cap { transform: translateX(500px) scaleX(.32); }
+.tube-svg .tb-s3 .tb-cap { transform: translateX(560px) scaleX(.32); }
+.tube-svg .tb-s { opacity: 0; }
+.tube-svg .tb-s1 { transform: translateX(-130px); } .tube-svg .tb-s2 { transform: translateX(-210px); } .tube-svg .tb-s3 { transform: translateX(-270px); }
+/* 2 and 3: turned end-on */
+[data-step="4"] .tb-rig { transform: none; }
+[data-step="2"] .tb-rig, [data-step="3"] .tb-rig { transform: scale(1.7); }
+[data-step="2"] .tb-shadow, [data-step="3"] .tb-shadow { opacity: 0; }
+[data-step="2"] .tb-body, [data-step="3"] .tb-body, [data-step="2"] .tb-bodylines, [data-step="3"] .tb-bodylines, [data-step="2"] .tb-water, [data-step="3"] .tb-water { transform: scaleX(.002); }
+[data-step="2"] .tb-maincap, [data-step="3"] .tb-maincap, [data-step="2"] .tb-backcap, [data-step="3"] .tb-backcap { transform: none; }
+[data-step="2"] .tb-shadow, [data-step="3"] .tb-shadow { transform: scaleX(.3); }
+[data-step="3"] .tb-hi { opacity: 1; transition: opacity .7s ease .6s; }
+/* 4: sideways again, fluid running through */
+[data-step="4"] .tb-water { opacity: 1; transition-delay: .6s; }
+/* 5: smaller sizes slide out of the mouth */
+[data-step="5"] .tb-rig { transform: translateX(-150px) scale(.72); }
+[data-step="5"] .tb-s { opacity: 1; transform: none; }
+[data-step="5"] .tb-s1 { transition-delay: .3s; } [data-step="5"] .tb-s2 { transition-delay: .5s; } [data-step="5"] .tb-s3 { transition-delay: .7s; }
+@media (prefers-reduced-motion: reduce) { .tube-svg * { transition-duration: .01s !important; animation: none !important; } }

@@ -592,8 +592,44 @@ const enquiryForm = (opts = {}) => `
       </form>`;
 
 /* Tubing cross-section: one fixed camera on a dark stage; states 1-5 are set from the steps beside it. */
-const tubeAlts = ["A length of clear platinum-cured silicone tubing", "Looking down the bore of a silicone tube", "Cross-section of a silicone tube, inner and outer surface marked", "Clear silicone tubing with fluid flowing through it", "Silicone tubing in four sizes, side by side"];
-const tubeStage = () => `<div class="tube-pics">${tubeAlts.map((a, i) => `<img class="tube-pic" data-pic="${i + 1}" src="${ver(`/images/solutions/tube-${i + 1}.webp`)}" alt="${esc(a)}" loading="lazy" decoding="async">`).join('')}</div>`;
+const tubeStage = () => `<svg class="tube-svg" viewBox="0 0 800 600" role="img" aria-labelledby="tube-svg-t">
+  <title id="tube-svg-t">A silicone tube turns end-on to show its bore and surfaces, carries fluid, then extends into smaller sizes</title>
+  <defs>
+    <linearGradient id="tbBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6f3f7" stop-opacity=".85"/><stop offset=".18" stop-color="#cfe5ec" stop-opacity=".55"/><stop offset=".5" stop-color="#9fc2cf" stop-opacity=".28"/><stop offset=".82" stop-color="#cfe5ec" stop-opacity=".5"/><stop offset="1" stop-color="#e6f3f7" stop-opacity=".8"/></linearGradient>
+    <radialGradient id="tbRing" cx=".5" cy=".5" r=".5"><stop offset=".62" stop-color="#a9cbd6"/><stop offset=".76" stop-color="#f4fafb"/><stop offset=".9" stop-color="#d7e9ee"/><stop offset="1" stop-color="#a6c5cf"/></radialGradient>
+    <radialGradient id="tbBore" cx=".42" cy=".38" r=".75"><stop offset="0" stop-color="#2a6286"/><stop offset=".65" stop-color="#0f2c44"/><stop offset="1" stop-color="#071624"/></radialGradient>
+    <linearGradient id="tbWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfeaf5" stop-opacity=".1"/><stop offset=".5" stop-color="#8fd8ea" stop-opacity=".55"/><stop offset="1" stop-color="#bfeaf5" stop-opacity=".15"/></linearGradient>
+    <clipPath id="tbBoreClip"><rect x="100" y="251" width="600" height="98"/></clipPath>
+    <filter id="tbGlow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="9"/></filter>
+  </defs>
+  <ellipse class="tb-shadow" cx="400" cy="420" rx="300" ry="16" fill="#000" opacity=".45" filter="url(#tbGlow)"/>
+  <g class="tb-rig">
+    <g class="tb-small">
+      <g class="tb-s tb-s3"><rect x="820" y="280" width="140" height="40" fill="url(#tbBody)"/><path d="M820 288H960M820 312H960" stroke="#e9f6fa" stroke-opacity=".28" stroke-width="2"/><rect x="820" y="283" width="140" height="3" fill="#fff" opacity=".35"/><g class="tb-cap"><circle cx="400" cy="300" r="12" fill="url(#tbBore)"/><path d="M380 300a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM388 300a12 12 0 1 0 24 0a12 12 0 1 0 -24 0Z" fill-rule="evenodd" fill="url(#tbRing)" stroke="#f4fbfd" stroke-opacity=".7" stroke-width="1.5"/></g></g>
+      <g class="tb-s tb-s2"><rect x="700" y="266" width="200" height="68" fill="url(#tbBody)"/><path d="M700 278H900M700 322H900" stroke="#e9f6fa" stroke-opacity=".28" stroke-width="2"/><rect x="700" y="270" width="200" height="4" fill="#fff" opacity=".35"/><g class="tb-cap"><circle cx="400" cy="300" r="22" fill="url(#tbBore)"/><path d="M366 300a34 34 0 1 0 68 0a34 34 0 1 0 -68 0ZM378 300a22 22 0 1 0 44 0a22 22 0 1 0 -44 0Z" fill-rule="evenodd" fill="url(#tbRing)" stroke="#f4fbfd" stroke-opacity=".7" stroke-width="1.5"/></g></g>
+      <g class="tb-s tb-s1"><rect x="560" y="248" width="260" height="104" fill="url(#tbBody)"/><path d="M560 266H820M560 334H820" stroke="#e9f6fa" stroke-opacity=".28" stroke-width="2"/><rect x="560" y="254" width="260" height="6" fill="#fff" opacity=".35"/><g class="tb-cap"><circle cx="400" cy="300" r="34" fill="url(#tbBore)"/><path d="M348 300a52 52 0 1 0 104 0a52 52 0 1 0 -104 0ZM366 300a34 34 0 1 0 68 0a34 34 0 1 0 -68 0Z" fill-rule="evenodd" fill="url(#tbRing)" stroke="#f4fbfd" stroke-opacity=".7" stroke-width="1.5"/></g></g>
+    </g>
+    <g class="tb-main">
+      <g class="tb-backcap"><path d="M320 300a80 80 0 1 0 160 0a80 80 0 1 0 -160 0ZM348 300a52 52 0 1 0 104 0a52 52 0 1 0 -104 0Z" fill-rule="evenodd" fill="#9fc2cf" fill-opacity=".45"/></g>
+      <rect class="tb-body" x="100" y="220" width="600" height="160" fill="url(#tbBody)"/>
+      <g class="tb-water" clip-path="url(#tbBoreClip)">
+        <rect x="100" y="251" width="600" height="98" fill="url(#tbWater)"/>
+        <path class="tb-wave" d="M-200 300 q30 -14 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0" stroke="#e8fbff" stroke-opacity=".7" stroke-width="2.5" fill="none"/>
+        <g class="tb-bubbles" fill="#e8fbff" fill-opacity=".75"><circle cx="180" cy="285" r="4"/><circle cx="260" cy="318" r="3"/><circle cx="360" cy="292" r="5"/><circle cx="450" cy="322" r="3"/><circle cx="540" cy="282" r="4"/><circle cx="630" cy="310" r="3"/></g>
+      </g>
+      <g class="tb-bodylines"><path d="M100 248H700M100 352H700" stroke="#e9f6fa" stroke-opacity=".3" stroke-width="2"/><rect x="100" y="230" width="600" height="10" fill="#fff" opacity=".35"/></g>
+      <g class="tb-cap tb-maincap"><circle cx="400" cy="300" r="52" fill="url(#tbBore)"/><path d="M320 300a80 80 0 1 0 160 0a80 80 0 1 0 -160 0ZM348 300a52 52 0 1 0 104 0a52 52 0 1 0 -104 0Z" fill-rule="evenodd" fill="url(#tbRing)" stroke="#f4fbfd" stroke-opacity=".7" stroke-width="1.5"/></g>
+    </g>
+  </g>
+  <g class="tb-hi">
+    <circle cx="400" cy="300" r="140" fill="none" stroke="#e0c58f" stroke-width="3" filter="url(#tbGlow)" opacity=".7"/>
+    <circle cx="400" cy="300" r="139" fill="none" stroke="#e0c58f" stroke-width="2.5"/>
+    <circle cx="400" cy="300" r="88" fill="none" stroke="#22c1c4" stroke-width="6" filter="url(#tbGlow)"/>
+    <circle cx="400" cy="300" r="88" fill="none" stroke="#5fe3e6" stroke-width="3"/>
+    <g class="tb-lab"><path d="M462 238 L560 140 H700" stroke="#22c1c4" stroke-width="1.5" fill="none"/><circle cx="462" cy="238" r="5" fill="#5fe3e6"/><text x="566" y="128">Ultra-smooth</text><text x="566" y="166" class="tb-sub">inner surface</text></g>
+    <g class="tb-lab"><path d="M302 398 L240 480 H90" stroke="#e0c58f" stroke-width="1.5" fill="none"/><circle cx="302" cy="398" r="5" fill="#e0c58f"/><text x="90" y="468" class="tb-gold">Clean outer</text><text x="90" y="506" class="tb-sub">surface</text></g>
+  </g>
+</svg>`;
 const tubeSteps = (p) => {
   const opt = clean(p.options);
   const steps = [
