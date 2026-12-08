@@ -380,7 +380,7 @@ const guideBlock = () => `<div class="guide" data-guide hidden aria-labelledby="
     <ol class="guide-dots" aria-hidden="true">${guide.questions.map((q, i) => `<li${i === 0 ? ' class="is-on"' : ''}></li>`).join('')}</ol>
     <form class="guide-form" novalidate>${guide.questions.map((q, i) => `<fieldset class="guide-step" data-step="${i}"${i ? ' hidden' : ''}><legend tabindex="-1">${esc(q.q)}</legend><div class="guide-options">${q.options.map((o) => `<label class="guide-opt"><input type="radio" name="${esc(q.id)}" value="${esc(o.v)}"><span class="guide-opt-l">${esc(o.l)}</span>${o.hint ? `<small>${esc(o.hint)}</small>` : ''}</label>`).join('')}</div></fieldset>`).join('')}</form>
     <div class="guide-nav"><button type="button" class="guide-link" data-guide-back hidden>← Back</button><span class="guide-count" data-guide-count>Question 1 of ${guide.questions.length}</span></div>
-    <div class="guide-result" data-guide-result hidden tabindex="-1" aria-live="polite"><h4>Our suggestion</h4><ul class="gcards">${catalog.map(guideCard).join('')}</ul>
+    <div class="guide-result" data-guide-result hidden tabindex="-1" aria-live="polite"><h4>Our suggestion</h4><ul class="gcards">${catalog.filter((c) => c.range !== 'arai').map(guideCard).join('')}</ul>
       <p class="guide-foot"><button type="button" class="guide-link" data-guide-restart>Start again</button><a class="guide-link" href="/contact/">Talk to our team</a></p></div>
     <script type="application/json" data-guide-data>${JSON.stringify({ questions: guide.questions.map((q) => q.id), weights: guide.weights, why: guide.why, extra: guide.extra || {} }).replace(/</g, '\\u003c')}</script>
   </div>`;
@@ -396,7 +396,6 @@ const productFinder = () => { const f = home.finder; return `<section class="fin
     <div class="ranges" data-ptiles>
       <div class="range" data-range="synsil"><div class="range-head"><h3>SynSil™ range</h3><p>Made in our own cleanroom plant. <a href="/solutions/#section-a">Section A</a></p></div><ul class="ptiles">${synsilItems.map(productTile).join('')}</ul></div>
       <div class="range" data-range="sanisure"><div class="range-head"><h3>SaniSure® range</h3><p>Single-use technologies from SaniSure USA. <a href="/solutions/#section-b">Section B</a></p></div><ul class="ptiles">${saniItems.map(productTile).join('')}</ul></div>
-      <div class="range" data-range="arai"><div class="range-head"><h3>ARAI pumps</h3><p>API 610 pumps for special applications from Arai Japan. <a href="/solutions/#section-c">Section C</a></p></div><ul class="ptiles">${araiItems.map(productTile).join('')}</ul></div>
     </div>
     <p class="finder-empty" data-finder-empty hidden>No match yet. <a href="/contact/?product=custom">Tell us what you need</a>. We also take custom orders.</p>
   </div>
