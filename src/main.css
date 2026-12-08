@@ -3737,3 +3737,6 @@ html.js .tube-step.is-on { opacity: 1; }
 .pframe, .s2-door-img, .flow-info-img:has(img[src*="/images/cards/"]) { background: #1e42c4 url("/images/silk/satin-royal-blue.webp") center / cover no-repeat !important; }
 .s2-mini .pframe { background: #f1f4f6 !important; }
 .s2-enq-form .form-fine, .s2-enq-form .form-fine a { color: #3d5a6b !important; font-weight: 400; } .s2-enq-form .form-fine a { text-decoration-color: #3d5a6b; }
+/* Solutions hero: the product photo on blue satin, framed */
+.s2-art-group img[src*="hero-photo"] { border-radius: 14px; filter: none; box-shadow: 0 30px 60px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.08); aspect-ratio: 16 / 9; object-fit: cover; }
+@media (min-width: 901px) { .s2-hero .s2-art-group { width: 100%; } }
