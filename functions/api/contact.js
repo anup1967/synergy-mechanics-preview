@@ -15,8 +15,8 @@ const BROCHURE_PATH = '/private-downloads/synergy-brochure.pdf';
 
 const LIMITS = { name: 120, company: 160, email: 200, phone: 40, message: 5000, detail: 160 };
 // Optional drawing or specification sent with the enquiry (forwarded as an email attachment)
-const MAX_ATTACHMENT = 5 * 1024 * 1024;
-const ATTACH_EXT = /\.(pdf|png|jpe?g|webp|dwg|dxf|step|stp|docx?|xlsx?)$/i;
+const MAX_ATTACHMENT = 10 * 1024 * 1024;
+const ATTACH_EXT = /\.(png|jpe?g|webp)$/i;
 const INTERESTS = {
   'synsil-silicone-tubing': 'SynSil silicone tubing',
   'synsil-hoses': 'SynSil silicone hoses',
@@ -103,8 +103,8 @@ export async function onRequestPost({ request, env }) {
     const filename = oneLine(att.name, 120).replace(/[^\w.\- ()]+/g, '_') || 'attachment';
     const content = String(att.data).replace(/\s+/g, '');
     const bytes = Math.floor(content.length * 3 / 4);
-    if (!ATTACH_EXT.test(filename)) return reply(400, false, 'Attach a PDF, image, DWG, DXF, STEP, Word or Excel file.');
-    if (!/^[A-Za-z0-9+/]+=*$/.test(content) || bytes > MAX_ATTACHMENT) return reply(400, false, 'The attached file is larger than 5 MB or could not be read.');
+    if (!ATTACH_EXT.test(filename)) return reply(400, false, 'Attach an image: JPG, PNG or WebP.');
+    if (!/^[A-Za-z0-9+/]+=*$/.test(content) || bytes > MAX_ATTACHMENT) return reply(400, false, 'The attached image is larger than 10 MB or could not be read.');
     attachment = { filename, content };
   }
   const brochure = input.brochure === true || input.brochure === 'true' || data.interest === 'brochure';

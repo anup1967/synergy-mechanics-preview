@@ -246,35 +246,50 @@
   },
   "privacy": {
     "title": "Privacy policy",
-    "metaDescription": "How Synergy Mechanics Private Limited handles the details you send through this website: who reads them, how long they are used, and who to contact about privacy.",
+    "metaDescription": "How Synergy Mechanics Private Limited handles the details you send through this website: who reads them, how long they are kept, and who to contact about privacy.",
     "updated": "9 December 2026",
-    "intro": "This policy explains what Synergy Mechanics Private Limited (\"we\", \"us\") does with the information you give us through this website, www.synergymechanics.com. In short: we use your details only to answer you and, if it leads to one, to complete the sale. We do not send marketing, we do not share your details, and we do not track you.",
+    "intro": "We use the details you send us only to answer your enquiry and, if it leads to one, to complete the sale. Only our sales department reads enquiries. We do not send marketing, we do not share your details, and we do not use tracking cookies.",
     "sections": [
       {
-        "heading": "What we collect",
+        "heading": "Who we are",
         "paragraphs": [
-          "We collect only what you send us:"
+          "This website, www.synergymechanics.com, is run by Synergy Mechanics Private Limited (\"we\", \"us\"). Our head office is at 2nd Floor, Magnolia, Eden Woods Complex, Gladys Alwares Road, Thane (West), Maharashtra 400610, and our factory is at W-95 & 96, Phase II, MIDC, Dombivli (East), Thane, Maharashtra 421203."
+        ]
+      },
+      {
+        "heading": "What information we collect",
+        "paragraphs": [
+          "We collect only what you choose to send us:"
         ],
         "list": [
-          "Through the enquiry form: your name, company, email address and phone number, the products you are interested in, details of your application, fluid and quantities, your message, and any file you attach.",
-          "Through the brochure form: your name, email address, and, if you give them, your company and phone number.",
-          "When you email or call us: the details you choose to share."
+          "Through the enquiry form: your name, company, email address and phone number, the products you are interested in (including any you add to your enquiry list), details of your application, fluid and quantity, your message, and an image of your drawing if you attach one (JPG, PNG or WebP, up to 10 MB).",
+          "Through the brochure form: your name and email address, and your company and phone number if you give them.",
+          "When you email or call us: the details you choose to share.",
+          "Like any website, our hosting provider processes technical information, such as your IP address, to deliver pages and protect the site from abuse."
+        ]
+      },
+      {
+        "heading": "How we use your information",
+        "list": [
+          "To reply to your enquiry or send the brochure you asked for.",
+          "To prepare a quotation and, if you go ahead, to carry out the sale or deal.",
+          "Drawings you attach are used for your enquiry and the work related to it."
         ],
         "after": [
-          "Please do not send sensitive personal information, such as health or financial details. We do not need it to answer a product enquiry."
+          "We do not use your information for any other purpose."
         ]
       },
       {
-        "heading": "How we use and keep your information",
+        "heading": "Who can see it, and how long we keep it",
         "paragraphs": [
-          "Enquiries are read only by our sales department. We use your details to answer your enquiry and, if it leads to one, to carry out the sale or deal. When the sale or deal is done, your details are no longer used."
+          "Enquiries are read only by our sales department. We keep your details for the sale or deal. When it is done, your details are no longer used, and they are deleted within one to three years."
         ]
       },
       {
-        "heading": "Who we share information with",
+        "heading": "Who we share it with",
         "paragraphs": [
           "We do not sell your information and we do not share it with anyone else. That includes the brands we work with, such as SaniSure USA and ARAI Pumps.",
-          "To run this website, our hosting provider and the email service that delivers form messages to our inbox handle your message only to deliver it to us. We will disclose information only if the law requires us to."
+          "To run the website and our email, three service providers handle your information on our behalf, only to deliver it to us: Cloudflare hosts the website and processes the forms, Resend delivers form messages to our inbox, and Microsoft 365 hosts our company email."
         ]
       },
       {
@@ -284,20 +299,22 @@
         ]
       },
       {
-        "heading": "Cookies and analytics",
+        "heading": "Cookies and browser storage",
         "paragraphs": [
-          "We do not use analytics, advertising or tracking cookies, and we do not use tools such as Google Analytics, Meta Pixel or LinkedIn tracking."
+          "We do not use analytics, advertising or tracking cookies, and we do not use tools such as Google Analytics, Meta Pixel or LinkedIn tracking. The website keeps two small settings in your own browser:"
         ],
         "list": [
-          "The site keeps two small settings in your own browser: whether you paused the animation (cleared when you close the tab), and the products you add to your enquiry list. They stay on your device and reach us only if you send the form.",
-          "The maps on the Contact page are provided by Google Maps. When a map loads, Google may set its own cookies, under Google's privacy policy.",
-          "Like any website, our hosting provider processes technical information such as your IP address to deliver pages and protect the site from abuse."
+          "Whether you paused the background animation. This is cleared when you close the tab.",
+          "The products you add to your enquiry list. This stays on your device and reaches us only if you send the enquiry form."
+        ],
+        "after": [
+          "The Contact page shows maps from Google Maps. When a map loads, Google may set its own cookies under Google's privacy policy."
         ]
       },
       {
-        "heading": "Your choices",
+        "heading": "Links to other websites",
         "paragraphs": [
-          "You can ask us what information we hold about you, ask us to correct it, or ask us to delete it. Write to our privacy contact below and we will reply."
+          "This website links to sites we do not run, such as SaniSure's website, Google Maps and our LinkedIn page. Their own privacy policies apply there."
         ]
       },
       {
@@ -306,25 +323,19 @@
         "paragraphs": [
           "For any question or complaint about how we handle your information, contact:"
         ]
-      },
-      {
-        "heading": "Changes to this policy",
-        "paragraphs": [
-          "If we change this policy, we will publish the new version on this page and update the date at the top."
-        ]
       }
     ]
   },
   "terms": {
     "title": "Terms and conditions",
-    "metaDescription": "Terms and conditions for the Synergy Mechanics Private Limited website, including our quotation terms. Governed by the laws of India, with the courts at Thane.",
+    "metaDescription": "Terms and conditions for the Synergy Mechanics Private Limited website, including our quotation terms. Disputes are heard by the courts at Thane.",
     "updated": "9 December 2026",
-    "intro": "These terms apply to your use of www.synergymechanics.com, the website of Synergy Mechanics Private Limited (\"we\", \"us\"). By using the website you accept them.",
+    "intro": "These terms apply to your use of www.synergymechanics.com, the website of Synergy Mechanics Private Limited (\"we\", \"us\"), whose head office is at 2nd Floor, Magnolia, Eden Woods Complex, Gladys Alwares Road, Thane (West), Maharashtra 400610. By using the website, you accept them.",
     "sections": [
       {
         "heading": "Information on this website",
         "paragraphs": [
-          "Product descriptions, specifications and images on this website are general information. They are not an offer to sell. Specifications, availability and documentation are confirmed for each order in our quotation."
+          "Product descriptions, specifications and images on this website are general information."
         ]
       },
       {
@@ -337,48 +348,37 @@
         "list": [
           "Quotations are valid for 30 days.",
           "Freight charges are extra, at actuals.",
-          "Packaging and forwarding is extra, at 0% to 3%.",
+          "Packaging and forwarding is charged extra, at 0% to 3%.",
           "Quotations include GST, except for custom assemblies and molded products."
-        ],
-        "after": [
-          "These website terms do not cover supply, warranty or returns. Those are governed by what is agreed for each order."
         ]
       },
       {
-        "heading": "Trademarks and content",
-        "paragraphs": [
-          "Synergy Mechanics™ and SynSil™ are trademarks of Synergy Mechanics Private Limited. SaniSure® and the names of SaniSure products are trademarks of their owner, and ARAI and its product names belong to their owner. Customer names and logos are shown with permission and belong to their owners.",
-          "Do not copy the text, photographs, videos or documents on this website for commercial use without our written permission."
+        "heading": "Enquiries and drawings",
+        "list": [
+          "You can attach an image of your drawing or specification to an enquiry: JPG, PNG or WebP, up to 10 MB.",
+          "Drawings you attach are used for your enquiry and the work related to it.",
+          "Our privacy policy explains how we handle your details."
         ]
       },
       {
-        "heading": "Enquiries and attachments",
-        "paragraphs": [
-          "Send us only information and files you are entitled to share. Files you attach, such as drawings or specifications, are used only to answer your enquiry. Our privacy policy explains how we handle your details."
+        "heading": "Trademarks and brand names",
+        "list": [
+          "SynSil™ is a trademark of Synergy Mechanics Private Limited.",
+          "SaniSure® and SaniSure product names, including Mixed4Sure™, One2Fill™, One2Sample®, Fill4Sure™ and RC-40™, belong to SaniSure. We use them with permission as the India partner for SaniSure USA.",
+          "ARAI Pumps' name, logo and product names belong to their owner and are used with permission.",
+          "Customer names and logos are shown with permission and belong to their owners."
         ]
       },
       {
-        "heading": "Links to other websites",
+        "heading": "Courts",
         "paragraphs": [
-          "This website links to websites we do not control, such as SaniSure's website and Google Maps. We are not responsible for their content or their privacy practices."
+          "The courts at Thane, Maharashtra have jurisdiction over any dispute about these terms or this website."
         ]
       },
       {
-        "heading": "Availability and liability",
+        "heading": "Questions",
         "paragraphs": [
-          "We work to keep this website accurate and available, but it is provided as it is, without guarantees. To the extent the law allows, we are not liable for any loss that comes from using this website or relying on its general information. Nothing in these terms limits any liability that cannot be limited by law."
-        ]
-      },
-      {
-        "heading": "Governing law",
-        "paragraphs": [
-          "These terms are governed by the laws of India. The courts at Thane, Maharashtra have exclusive jurisdiction over any dispute about these terms or this website."
-        ]
-      },
-      {
-        "heading": "Changes and questions",
-        "paragraphs": [
-          "If we change these terms, we will publish the new version on this page and update the date at the top. For questions about these terms, email us at the address below."
+          "For questions about these terms, email us:"
         ],
         "email": true
       }

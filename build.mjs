@@ -584,7 +584,7 @@ const enquiryForm = (opts = {}) => `
           <div class="field"><label for="f-quantity">Quantity</label><input id="f-quantity" name="quantity" type="text" maxlength="80" placeholder="e.g. 200 m"></div>
         </div>
         <div class="field"><label for="f-message">Your message <span class="hint">(required). Sizes, pressures, standards or anything else we should know.</span></label><textarea id="f-message" name="message" required maxlength="5000"></textarea><p class="error" id="f-message-error" hidden></p></div>
-        <div class="field field-file"><label for="f-file">Drawing or specification <span class="hint">(optional). PDF, image, DWG, DXF, STEP, Word or Excel, up to 5 MB.</span></label><input id="f-file" name="attachment" type="file" accept=".pdf,.png,.jpg,.jpeg,.webp,.dwg,.dxf,.step,.stp,.doc,.docx,.xls,.xlsx"><p class="error" id="f-file-error" hidden></p></div>
+        <div class="field field-file"><label for="f-file">Drawing <span class="hint">(optional). An image of your drawing or specification: JPG, PNG or WebP, up to 10 MB.</span></label><input id="f-file" name="attachment" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"><p class="error" id="f-file-error" hidden></p></div>
         <div class="hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="hp_field" tabindex="-1" autocomplete="off"></label></div>
         ${site.turnstileSiteKey ? `<div class="cf-turnstile" data-sitekey="${esc(site.turnstileSiteKey)}"></div>` : ''}
         <div><button class="btn" type="submit">Send enquiry</button></div>

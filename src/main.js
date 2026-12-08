@@ -603,8 +603,8 @@ var smRank = (function () {
     if (fileIn) rules.push(['attachment', function () {
       var f = fileIn.files && fileIn.files[0];
       if (!f) return '';
-      if (f.size > 5 * 1024 * 1024) return 'The file is larger than 5 MB. Send a smaller file, or email it to us.';
-      return /\.(pdf|png|jpe?g|webp|dwg|dxf|step|stp|docx?|xlsx?)$/i.test(f.name) ? '' : 'Attach a PDF, image, DWG, DXF, STEP, Word or Excel file.';
+      if (f.size > 10 * 1024 * 1024) return 'The image is larger than 10 MB. Send a smaller one, or email it to us.';
+      return /\.(png|jpe?g|webp)$/i.test(f.name) ? '' : 'Attach an image: JPG, PNG or WebP.';
     }]);
     rules.forEach(function (r) {
       var f = form.elements[r[0]];
