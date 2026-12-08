@@ -1078,7 +1078,7 @@ add('/quality-support/', layout({
   <section class="q-certs" id="certifications" aria-labelledby="certs-h">
     <div class="sec-head"><p class="kicker">${esc(q.certifications.kicker)}</p><h2 id="certs-h">${esc(q.certifications.heading)}</h2><p class="lead">${esc(q.certifications.lead)}</p></div>
     <ul class="cert-cards">${q.certifications.list.map((c) => `<li class="cert-card" id="cert-${c.id}">
-      <a class="cert-scan" href="${esc(c.file)}" target="_blank" rel="noopener"><img ${imgAttrs(c.image, '(max-width: 700px) 40vw, 220px')} alt="${esc(c.alt)}" loading="lazy" decoding="async"><span class="sr-only"> (opens the PDF in a new tab)</span></a>
+      <p class="cert-seal" aria-hidden="true"><span>${esc(c.seal)}</span><small>Certified</small></p>
       <div class="cert-body">
         <p class="cert-kind">${esc(c.kind)}</p>
         <h3 class="card-title">${esc(c.name)} <span>${esc(c.subtitle)}</span></h3>
@@ -1089,7 +1089,7 @@ add('/quality-support/', layout({
           <div><dt>Issued</dt><dd>${esc(c.issued)}</dd></div>
           <div><dt>Valid until</dt><dd>${esc(c.expires)}${c.note ? `<br><small>${esc(c.note)}</small>` : ''}</dd></div>
         </dl>
-        <div class="cert-actions"><a class="btn btn-ghost btn-small" href="${esc(c.file)}" download>Download certificate (PDF)</a>${extLink({ url: c.verify.url, label: `Verify at ${c.verify.label}` })}</div>
+        <div class="cert-actions"><a class="btn btn-ghost btn-small" href="/contact/?topic=documents">Request a copy</a>${extLink({ url: c.verify.url, label: `Verify at ${c.verify.label}` })}</div>
       </div>
     </li>`).join('')}</ul>
   </section>

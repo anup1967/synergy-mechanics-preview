@@ -163,7 +163,7 @@
     "certifications": {
       "kicker": "Company certifications",
       "heading": "ISO 9001:2015 and GMP certified",
-      "lead": "Our management system is independently certified. Both certificates cover our factory at W-95 & 96, MIDC Phase II, Dombivli (East).",
+      "lead": "Our management system is independently certified. Both certificates cover our factory at W-95 & 96, MIDC Phase II, Dombivli (East). You can check each one with the certification body using the certificate number, and we share copies with customers on request.",
       "list": [
         {
           "id": "iso-9001",
@@ -180,9 +180,7 @@
             "url": "https://www.icvassessments.com",
             "label": "icvassessments.com"
           },
-          "image": "/images/quality/cert-iso-9001-2015.webp",
-          "alt": "Scan of the ISO 9001:2015 certificate of registration for Synergy Mechanics Private Limited",
-          "file": "/downloads/Synergy-Mechanics-ISO-9001-2015-certificate.pdf"
+          "seal": "ISO 9001"
         },
         {
           "id": "gmp",
@@ -198,9 +196,7 @@
             "url": "https://www.uamls.org.uk/certified-clients.php",
             "label": "uamls.org.uk"
           },
-          "image": "/images/quality/cert-gmp-2026.webp",
-          "alt": "Scan of the GMP certificate of compliance for Synergy Mechanics Private Limited",
-          "file": "/downloads/Synergy-Mechanics-GMP-certificate-2026.pdf"
+          "seal": "GMP"
         }
       ]
     }
