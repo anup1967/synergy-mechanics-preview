@@ -1043,6 +1043,14 @@ ${storySplit(st['what-we-make'], true, frameFig(st['what-we-make'].photo, 'split
   <div class="sec-head"><p class="kicker">What guides us</p><h2 id="values-h">Mission, vision and values</h2></div>
   <ul class="value-cards">${ab.values.map((v) => `<li data-reveal><h3 class="card-title">${esc(v.heading)}</h3><p>${esc(v.text)}</p></li>`).join('')}</ul>
 </div></section>
+<section class="section company-facts" aria-labelledby="company-h"><div class="wrap">
+  <div class="sec-head"><p class="kicker">Company details</p><h2 id="company-h">${esc(site.legalName.text)}</h2></div>
+  <dl class="cf-list">
+    <div><dt>Founded</dt><dd>${esc(String(site.founded))}</dd></div>
+    <div><dt>Directors</dt><dd>${site.directors.map(esc).join('<br>')}</dd></div>
+    <div><dt>Certifications</dt><dd><a href="/quality-support/#certifications">ISO 9001:2015 and GMP</a></dd></div>
+  </dl>
+</div></section>
 <section class="section where" aria-labelledby="where-h"><div class="wrap">
   <div class="sec-head"><p class="kicker">Where we work</p><h2 id="where-h">Office in Thane, factory in Dombivli</h2></div>
   <ul class="value-cards value-cards-2">
@@ -1333,7 +1341,7 @@ function withTm(html) {
       }
       if (skip) return chunk;
       const t2 = chunk.replace(TM, '$1™').replace(REG, 'SaniSure®');
-      return plain ? t2 : t2.replace(/Synergy Mechanics™(?: Private Limited)?/g, (m) => `<span class="sm-name">${m}</span>`);
+      return plain ? t2 : t2.replace(/Synergy Mechanics™( Private Limited)?/g, (m, legal) => legal ? '<span class="sm-name sm-legal"><span class="sm-nw">Synergy Mechanics™</span> Private Limited</span>' : '<span class="sm-name">Synergy Mechanics™</span>');
     })
     .join('');
 }

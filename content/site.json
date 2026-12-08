@@ -67,5 +67,9 @@
     "name": "Geeta Manoj Shetye",
     "role": "Director",
     "email": "geeta@synergymechanics.com"
-  }
+  },
+  "directors": [
+    "Geeta Manoj Shetye",
+    "Vinod Chandrakant Devarbhavi"
+  ]
 }
