@@ -3740,3 +3740,5 @@ html.js .tube-step.is-on { opacity: 1; }
 /* Solutions hero: the product photo on blue satin, framed */
 .s2-art-group img[src*="hero-photo"] { border-radius: 14px; filter: none; box-shadow: 0 30px 60px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.08); aspect-ratio: 16 / 9; object-fit: cover; }
 @media (min-width: 901px) { .s2-hero .s2-art-group { width: 100%; } }
+.tb-side { transform-origin: 628px 345px; }
+.tube-svg image { image-rendering: auto; }

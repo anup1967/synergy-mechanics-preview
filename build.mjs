@@ -603,22 +603,12 @@ const tubeStage = () => `<svg class="tube-svg" viewBox="0 0 800 600" role="img" 
     <filter id="tb-glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="10"/></filter>
   </defs>
   <g class="tb-side">
-    <g transform="rotate(-9 470 300)">
-      <ellipse cx="470" cy="392" rx="330" ry="16" fill="#000" opacity=".35" filter="url(#tb-glow)"/>
-      <g mask="url(#tb-mask)">
-        <path d="M60 236 H560 V364 H60 Z" fill="url(#tb-body)"/>
-        <path d="M60 252 H560" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".85"/>
-        <path d="M60 340 H560" stroke="#7fa6b4" stroke-width="3" opacity=".5"/>
-      </g>
-      <ellipse cx="560" cy="300" rx="42" ry="64" fill="url(#tb-ring)" stroke="#e8f4f7" stroke-width="2"/>
-      <ellipse cx="562" cy="300" rx="25" ry="39" fill="url(#tb-bore)"/>
-      <ellipse cx="557" cy="287" rx="9" ry="13" fill="#2f86a6" opacity=".35"/>
-    </g>
+    <ellipse cx="455" cy="448" rx="270" ry="14" fill="#000" opacity=".6" filter="url(#tb-glow)" transform="rotate(20 455 448)"/>
+    <image href="${ver('/images/solutions/tube-side.webp')}" x="0" y="0" width="800" height="600"/>
   </g>
   <g class="tb-sec">
-    <circle cx="400" cy="300" r="214" fill="#22c1c4" opacity=".12" filter="url(#tb-glow)"/>
-    <circle class="tb-outer" cx="400" cy="300" r="200" fill="url(#tb-ring)"/>
-    <circle class="tb-inner" cx="400" cy="300" r="122" fill="url(#tb-bore)"/>
+    <circle cx="400" cy="300" r="214" fill="#22c1c4" opacity=".10" filter="url(#tb-glow)"/>
+    <image href="${ver('/images/solutions/tube-section.webp')}" x="0" y="0" width="800" height="600"/>
     <circle class="tb-inner-hi" cx="400" cy="300" r="122" fill="none" stroke="#22c1c4" stroke-width="3"/>
     <circle class="tb-outer-hi" cx="400" cy="300" r="200" fill="none" stroke="#e0c58f" stroke-width="3"/>
     <g class="tb-lab tb-lab-in"><path d="M470 210 L590 120 H700" stroke="#22c1c4" stroke-width="1.5" fill="none"/><circle cx="470" cy="210" r="4" fill="#22c1c4"/><text x="596" y="110">Ultra-smooth</text><text x="596" y="134" class="tb-sub">inner surface</text></g>
