@@ -15,24 +15,22 @@
         "kicker": "Who we are",
         "heading": "A fluid-handling partner for BioPharma",
         "paragraphs": [
-          "Synergy Mechanics provides fluid handling and single-use technologies to the BioPharma industry. We help manufacturers choose the right parts for their fluid paths, qualify them and keep them in supply.",
+          "Founded in 2010, Synergy Mechanics provides fluid handling and single-use technologies to the BioPharma industry. We help manufacturers choose the right parts for their fluid paths, qualify them and keep them in supply.",
+          "Our management system is certified to ISO 9001:2015, and our factory holds a GMP (Good Manufacturing Practice) certificate of compliance.",
           "Our team works with yours on the specific challenges of your process, from the first enquiry to after-sales service."
         ],
-        "items": [
-          {
-            "text": "Founded in 2012",
-            "pending": "The live site says 2012. A business directory suggests 2001. Confirm the founding year and the history to show."
-          },
-          {
-            "text": "SaniSure USA relationship: how to describe it (India partner, authorised distributor, exclusive or not)",
-            "pending": "The live site calls the company the trusted India partner for SaniSure USA. Confirm the wording SaniSure approves."
-          }
-        ],
+        "items": [],
         "photo": {
           "src": "/images/team/team-12-team-discussion.webp",
           "alt": "Two team members in cleanroom clothing talking in the cleanroom corridor",
           "caption": "Our team in the cleanroom."
-        }
+        },
+        "links": [
+          {
+            "href": "/quality-support/#certifications",
+            "label": "See our certificates"
+          }
+        ]
       },
       {
         "id": "what-we-make",
@@ -105,7 +103,7 @@
   },
   "quality": {
     "title": "Quality and support",
-    "metaDescription": "How Synergy Mechanics supports BioPharma customers: application support, technical trials, documentation and quality assurance, and after-sales service.",
+    "metaDescription": "How Synergy Mechanics supports BioPharma customers: ISO 9001:2015 and GMP certification, application support, technical trials, documentation and after-sales service.",
     "lead": "Choosing a fluid-path component is part of your quality system. We support that with advice, trials, documentation and service.",
     "services": [
       {
@@ -161,6 +159,50 @@
         "alt": "Two team members in cleanroom clothing passing silicone tubing through a cleanroom pass box",
         "caption": "Passing tubing through a cleanroom pass box."
       }
+    },
+    "certifications": {
+      "kicker": "Company certifications",
+      "heading": "ISO 9001:2015 and GMP certified",
+      "lead": "Our management system is independently certified. Both certificates cover our factory at W-95 & 96, MIDC Phase II, Dombivli (East).",
+      "list": [
+        {
+          "id": "iso-9001",
+          "name": "ISO 9001:2015",
+          "subtitle": "Quality management systems",
+          "kind": "Certificate of registration",
+          "scope": "Manufacture and export of pump parts and auxiliary piping, platinum-cured silicone tubing, and trading of silicone tubing.",
+          "number": "IN/12614770/4892",
+          "issuer": "ICV Assessments Pvt. Ltd.",
+          "issued": "31 August 2024",
+          "expires": "30 August 2027",
+          "note": "Valid subject to surveillance audits.",
+          "verify": {
+            "url": "https://www.icvassessments.com",
+            "label": "icvassessments.com"
+          },
+          "image": "/images/quality/cert-iso-9001-2015.webp",
+          "alt": "Scan of the ISO 9001:2015 certificate of registration for Synergy Mechanics Private Limited",
+          "file": "/downloads/Synergy-Mechanics-ISO-9001-2015-certificate.pdf"
+        },
+        {
+          "id": "gmp",
+          "name": "GMP",
+          "subtitle": "Good Manufacturing Practice",
+          "kind": "Certificate of compliance",
+          "scope": "Manufacture of pump parts, auxiliary piping, platinum-cured silicone tubing and assemblies.",
+          "number": "INGM/AN-27514/131103/0726",
+          "issuer": "Universal Management Certification (UMC), accredited by UAMLS",
+          "issued": "17 July 2026",
+          "expires": "16 July 2029",
+          "verify": {
+            "url": "https://www.uamls.org.uk/certified-clients.php",
+            "label": "uamls.org.uk"
+          },
+          "image": "/images/quality/cert-gmp-2026.webp",
+          "alt": "Scan of the GMP certificate of compliance for Synergy Mechanics Private Limited",
+          "file": "/downloads/Synergy-Mechanics-GMP-certificate-2026.pdf"
+        }
+      ]
     }
   },
   "contact": {
@@ -208,13 +250,132 @@
   },
   "privacy": {
     "title": "Privacy policy",
-    "metaDescription": "Synergy Mechanics privacy policy.",
-    "pendingBody": "The company-approved privacy policy will be published here. This page is a placeholder and has no legal effect."
+    "metaDescription": "How Synergy Mechanics Private Limited handles the details you send through this website: who reads them, how long they are used, and who to contact about privacy.",
+    "updated": "9 December 2026",
+    "intro": "This policy explains what Synergy Mechanics Private Limited (\"we\", \"us\") does with the information you give us through this website, www.synergymechanics.com. In short: we use your details only to answer you and, if it leads to one, to complete the sale. We do not send marketing, we do not share your details, and we do not track you.",
+    "sections": [
+      {
+        "heading": "What we collect",
+        "paragraphs": [
+          "We collect only what you send us:"
+        ],
+        "list": [
+          "Through the enquiry form: your name, company, email address and phone number, the products you are interested in, details of your application, fluid and quantities, your message, and any file you attach.",
+          "Through the brochure form: your name, email address, and, if you give them, your company and phone number.",
+          "When you email or call us: the details you choose to share."
+        ],
+        "after": [
+          "Please do not send sensitive personal information, such as health or financial details. We do not need it to answer a product enquiry."
+        ]
+      },
+      {
+        "heading": "How we use and keep your information",
+        "paragraphs": [
+          "Enquiries are read only by our sales department. We use your details to answer your enquiry and, if it leads to one, to carry out the sale or deal. When the sale or deal is done, your details are no longer used."
+        ]
+      },
+      {
+        "heading": "Who we share information with",
+        "paragraphs": [
+          "We do not sell your information and we do not share it with anyone else. That includes the brands we work with, such as SaniSure USA and ARAI Pumps.",
+          "To run this website, our hosting provider and the email service that delivers form messages to our inbox handle your message only to deliver it to us. We will disclose information only if the law requires us to."
+        ]
+      },
+      {
+        "heading": "Marketing",
+        "paragraphs": [
+          "We do not send marketing emails or WhatsApp messages to people who enquire, and we do not add you to a mailing list."
+        ]
+      },
+      {
+        "heading": "Cookies and analytics",
+        "paragraphs": [
+          "We do not use analytics, advertising or tracking cookies, and we do not use tools such as Google Analytics, Meta Pixel or LinkedIn tracking."
+        ],
+        "list": [
+          "The site keeps two small settings in your own browser: whether you paused the animation (cleared when you close the tab), and the products you add to your enquiry list. They stay on your device and reach us only if you send the form.",
+          "The maps on the Contact page are provided by Google Maps. When a map loads, Google may set its own cookies, under Google's privacy policy.",
+          "Like any website, our hosting provider processes technical information such as your IP address to deliver pages and protect the site from abuse."
+        ]
+      },
+      {
+        "heading": "Your choices",
+        "paragraphs": [
+          "You can ask us what information we hold about you, ask us to correct it, or ask us to delete it. Write to our privacy contact below and we will reply."
+        ]
+      },
+      {
+        "heading": "Contact us about privacy",
+        "contact": true,
+        "paragraphs": [
+          "For any question or complaint about how we handle your information, contact:"
+        ]
+      },
+      {
+        "heading": "Changes to this policy",
+        "paragraphs": [
+          "If we change this policy, we will publish the new version on this page and update the date at the top."
+        ]
+      }
+    ]
   },
   "terms": {
-    "title": "Terms of service",
-    "metaDescription": "Synergy Mechanics terms of service.",
-    "pendingBody": "The company-approved terms of service will be published here. This page is a placeholder and has no legal effect."
+    "title": "Terms and conditions",
+    "metaDescription": "Terms and conditions for using the Synergy Mechanics Private Limited website. Governed by the laws of India, with the courts at Thane.",
+    "updated": "9 December 2026",
+    "intro": "These terms apply to your use of www.synergymechanics.com, the website of Synergy Mechanics Private Limited (\"we\", \"us\"). By using the website you accept them.",
+    "sections": [
+      {
+        "heading": "Information on this website",
+        "paragraphs": [
+          "Product descriptions, specifications and images on this website are general information. They are not an offer to sell. Specifications, availability and documentation are confirmed for each order in our quotation."
+        ]
+      },
+      {
+        "heading": "Quotations and orders",
+        "paragraphs": [
+          "These terms cover the website only. Quotations, orders, supply, warranty and returns are governed by what is agreed in the quotation or contract for each order."
+        ]
+      },
+      {
+        "heading": "Trademarks and content",
+        "paragraphs": [
+          "Synergy Mechanics™ and SynSil™ are trademarks of Synergy Mechanics Private Limited. SaniSure® and the names of SaniSure products are trademarks of their owner, and ARAI and its product names belong to their owner. Customer names and logos are shown with permission and belong to their owners.",
+          "Do not copy the text, photographs, videos or documents on this website for commercial use without our written permission."
+        ]
+      },
+      {
+        "heading": "Enquiries and attachments",
+        "paragraphs": [
+          "Send us only information and files you are entitled to share. Files you attach, such as drawings or specifications, are used only to answer your enquiry. Our privacy policy explains how we handle your details."
+        ]
+      },
+      {
+        "heading": "Links to other websites",
+        "paragraphs": [
+          "This website links to websites we do not control, such as SaniSure's website and Google Maps. We are not responsible for their content or their privacy practices."
+        ]
+      },
+      {
+        "heading": "Availability and liability",
+        "paragraphs": [
+          "We work to keep this website accurate and available, but it is provided as it is, without guarantees. To the extent the law allows, we are not liable for any loss that comes from using this website or relying on its general information. Nothing in these terms limits any liability that cannot be limited by law."
+        ]
+      },
+      {
+        "heading": "Governing law",
+        "paragraphs": [
+          "These terms are governed by the laws of India. The courts at Thane, Maharashtra have exclusive jurisdiction over any dispute about these terms or this website."
+        ]
+      },
+      {
+        "heading": "Changes and questions",
+        "paragraphs": [
+          "If we change these terms, we will publish the new version on this page and update the date at the top. For questions about these terms, email us at the address below."
+        ],
+        "email": true
+      }
+    ]
   },
   "notFound": {
     "title": "Page not found",

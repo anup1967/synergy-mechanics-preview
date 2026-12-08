@@ -9,5 +9,16 @@
   },
   "requestHeading": "Request a datasheet or document",
   "requestText": "Documents depend on the product. Pick the product and we will send what is available for it.",
-  "documents": []
+  "documents": [
+    {
+      "title": "ISO 9001:2015 certificate",
+      "type": "Quality",
+      "file": "/downloads/Synergy-Mechanics-ISO-9001-2015-certificate.pdf"
+    },
+    {
+      "title": "GMP certificate of compliance",
+      "type": "Quality",
+      "file": "/downloads/Synergy-Mechanics-GMP-certificate-2026.pdf"
+    }
+  ]
 }

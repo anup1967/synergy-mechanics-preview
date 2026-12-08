@@ -4,8 +4,7 @@
   "tagline": "Fluid handling and single-use technologies for BioPharma manufacturing",
   "defaultDescription": "Synergy Mechanics supplies SynSil silicone tubing, hoses, gaskets and hose assemblies, and SaniSure single-use technologies, to BioPharma manufacturers in India.",
   "legalName": {
-    "text": "Synergy Mechanics Private Limited",
-    "pending": "Business directories list the company as Synergy Mechanics Private Limited. Confirm the exact registered name before it appears in the footer and legal pages."
+    "text": "Synergy Mechanics Private Limited"
   },
   "nav": [
     {
@@ -31,13 +30,15 @@
   ],
   "ctaLabel": "Discuss a project",
   "contact": {
-    "email": "sales@synergymechanics.com",
+    "email": "office@synergymechanics.com",
     "phones": [
       {
-        "label": "+91 87925 97776",
-        "tel": "+918792597776"
+        "name": "Joachim Fernandez",
+        "label": "+91 87670 46748",
+        "tel": "+918767046748"
       },
       {
+        "name": "Yogesh",
         "label": "+91 81493 06088",
         "tel": "+918149306088"
       }
@@ -60,5 +61,11 @@
   },
   "turnstileSiteKey": "",
   "formEndpoint": "/api/contact",
-  "slogan": "Driven by Passion, Powered by Innovation"
+  "slogan": "Driven by Passion, Powered by Innovation",
+  "founded": 2010,
+  "privacyContact": {
+    "name": "Geeta Manoj Shetye",
+    "role": "Director",
+    "email": "geeta@synergymechanics.com"
+  }
 }

@@ -3645,3 +3645,55 @@ html.js .tube-step.is-on { opacity: 1; }
   .site-header.is-scrolled .header-row { min-height: 4.6rem !important; }
   .site-header.is-scrolled .brand .logo-svg { height: 3.7rem !important; }
 }
+
+/* ===== Dec 2026: company requirements (name style, certificates, legal pages, named phones) ===== */
+.sm-name, h1 .sm-name, h2 .sm-name, h3 .sm-name { font-family: Arial, "Helvetica Neue", Helvetica, "Liberation Sans", sans-serif; font-style: italic; font-weight: 700; }
+.ph-name { font-family: var(--font-ui); font-weight: 600; }
+.ph-name::after { content: ":"; }
+.ph-name + a { white-space: nowrap; }
+.footer-cert { margin: .6rem 0 0; font: 600 .9rem/1.4 var(--font-ui); }
+.footer-cert a { color: inherit; text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+.stats-certs { margin: clamp(1.25rem, 2.5vw, 1.75rem) 0 0; font: 600 .95rem/1.4 var(--font-ui); letter-spacing: .02em; }
+.stats-certs a { color: #e6eeea !important; display: inline-flex; flex-wrap: wrap; gap: .35rem .7rem; align-items: center; color: inherit; text-decoration: none; padding: .55rem 1rem; border: 1px solid rgba(224,232,228,.35); border-radius: 999px; }
+.stats-certs a:hover, .stats-certs a:focus-visible { border-color: rgba(224,232,228,.8); }
+.form-fine { margin: .75rem 0 0; font: 400 .9rem/1.5 var(--font-ui); color: var(--ink-2); }
+.form-dark .form-fine { color: var(--on-dark-2); }
+.form-fine a, .dl-fine a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
+
+/* Quality page: certificate cards */
+.q-certs { margin-top: clamp(2.5rem, 6vw, 4.5rem); }
+.q-certs .sec-head { max-width: 46rem; }
+.cert-cards { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 1.75rem); }
+.cert-card { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: clamp(1rem, 2vw, 1.5rem); align-items: start; padding: clamp(1rem, 2.2vw, 1.5rem); background: var(--paper); border: 1px solid var(--hairline); border-radius: var(--radius-m); box-shadow: var(--card-shadow, none); max-width: none; }
+.cert-scan { display: block; border: 1px solid var(--hairline); border-radius: var(--radius-s); overflow: hidden; background: #fff; transition: transform .2s ease, box-shadow .2s ease; }
+.cert-scan img { display: block; width: 100%; height: auto; }
+.cert-scan:hover, .cert-scan:focus-visible { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(15,29,25,.16); }
+.cert-kind { margin: 0 0 .2rem; font: 600 .78rem/1.3 var(--font-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--media-text); }
+.cert-card h3 { margin: 0 0 .5rem; }
+.cert-card h3 span { display: block; font: 500 .95rem/1.35 var(--font-ui); color: var(--ink-2); margin-top: .15rem; }
+.cert-scope { margin: 0 0 .8rem; font-size: .98rem; }
+.cert-facts { margin: 0; display: grid; gap: .35rem; font: 400 .9rem/1.4 var(--font-ui); }
+.cert-facts div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: .5rem; }
+.cert-facts dt { color: var(--ink-2); font-weight: 600; }
+.cert-facts dd { margin: 0; overflow-wrap: anywhere; }
+.cert-facts small { color: var(--ink-2); font-size: .85em; }
+.cert-actions { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; margin-top: 1rem; font: 500 .92rem/1.3 var(--font-ui); }
+@media (max-width: 1060px) { .cert-cards { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) {
+  .cert-card { grid-template-columns: minmax(0, 1fr); }
+  .cert-scan { max-width: 13rem; }
+  .cert-facts div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .cert-scan { transition: none; } .cert-scan:hover { transform: none; } }
+
+/* Legal pages */
+.legal-meta { margin: .5rem 0 0; font: 500 .95rem/1.4 var(--font-ui); color: var(--ink-2); }
+.legal > * { max-width: 46rem; }
+.legal > .lead { margin-bottom: 2rem; }
+.legal-sec { padding: 1.5rem 0; border-top: 1px solid var(--hairline); }
+.legal-sec h2 { font-size: clamp(1.25rem, 2.2vw, 1.5rem); margin: 0 0 .6rem; }
+.legal-sec p, .legal-sec li { font-size: 1.02rem; line-height: 1.65; }
+.legal-sec ul { padding-left: 1.2rem; margin: .5rem 0; }
+.legal-sec li + li { margin-top: .4rem; }
+.legal-contact { font-style: normal; margin: .75rem 0 0; padding: 1rem 1.2rem; background: var(--silicone); border-left: 3px solid var(--media, #56a087); border-radius: var(--radius-s); line-height: 1.6; }
+.legal-also { margin-top: 2rem; font-family: var(--font-ui); }

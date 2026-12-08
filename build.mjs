@@ -72,7 +72,9 @@ const clean = (arr) => (arr || []).filter((i) => !isPending(i)).map(textOf);
 const pendingIn = (sections) => sections.flatMap((s) => (s.items || []).filter(isPending));
 
 const url = (path) => `${site.domain}${path}`;
-const phonesText = site.contact.phones.map((p) => p.label).join(' or ');
+const phonesText = site.contact.phones.map((p) => `${p.label} (${p.name})`).join(' or ');
+/* A phone link with the person's name in front: "Joachim Fernandez: +91 …" */
+const phoneLink = (p) => `<span class="ph-name">${esc(p.name)}</span> <a href="tel:${p.tel}">${esc(p.label)}</a>`;
 const fallbackText = `email ${site.contact.email} or call ${phonesText}.`;
 
 /* ---------- layout ---------- */
@@ -173,6 +175,7 @@ ${body}
         <a class="footer-logo" href="/" aria-label="Synergy Mechanics home">${logoSvg('logo-svg footer-logo-svg', 'lgf')}</a>
         <p class="footer-slogan">${esc(site.slogan)}</p>
         <p>${esc(site.tagline)}. India partner for SaniSure USA.</p>
+        <p class="footer-cert"><a href="/quality-support/#certifications">ISO 9001:2015 certified · GMP compliant</a></p>
       </div>
       <div>
         <h2>Solutions</h2>
@@ -195,16 +198,16 @@ ${body}
           ${site.contact.head.lines.map(esc).join('<br>')}
         </address>
         <ul style="margin-top:.75rem">
-          ${site.contact.phones.map((p) => `<li><a href="tel:${p.tel}">${esc(p.label)}</a></li>`).join('')}
+          ${site.contact.phones.map((p) => `<li>${phoneLink(p)}</li>`).join('')}
           <li><a href="mailto:${site.contact.email}">${esc(site.contact.email)}</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-base">
-      <span>&copy; ${year} ${esc(site.name)}. All rights reserved.</span>
+      <span>&copy; ${year} ${esc(site.legalName.text)}. All rights reserved.</span>
       <ul>
         <li><a href="/privacy/">Privacy policy</a></li>
-        <li><a href="/terms/">Terms of service</a></li>
+        <li><a href="/terms/">Terms and conditions</a></li>
         <li><button type="button" class="motion-toggle" data-motion-toggle aria-pressed="false">Pause animation</button></li>
       </ul>
     </div>
@@ -400,7 +403,7 @@ const productFinder = () => { const f = home.finder; return `<section class="fin
     <p class="finder-empty" data-finder-empty hidden>No match yet. <a href="/contact/?product=custom">Tell us what you need</a>. We also take custom orders.</p>
   </div>
 </section>`; };
-const statsBand = () => `<section class="stats" aria-label="Synergy Mechanics at a glance"><div class="wrap"><ul class="stats-grid">${home.stats.map((s) => `<li><span class="stat-num"><b data-count="${s.value}">${s.value}</b>${esc(s.suffix)}</span><span class="stat-label">${esc(s.label)}</span></li>`).join('')}</ul></div></section>`;
+const statsBand = () => `<section class="stats" aria-label="Synergy Mechanics at a glance"><div class="wrap"><ul class="stats-grid">${home.stats.map((s) => `<li><span class="stat-num"><b data-count="${s.value}">${s.value}</b>${esc(s.suffix)}</span><span class="stat-label">${esc(s.label)}</span></li>`).join('')}</ul><p class="stats-certs"><a href="/quality-support/#certifications"><span>ISO 9001:2015 certified</span><span aria-hidden="true">·</span><span>GMP certificate of compliance</span></a></p></div></section>`;
 const clientLogo = (c) => { for (const ext of ['svg', 'png', 'webp', 'jpg']) if (existsSync(join(ROOT, `public/images/clients/${c.file}.${ext}`))) return `/images/clients/${c.file}.${ext}`; return ''; };
 const trustedSection = () => { const t = home.trusted; const list = t.names.map((c) => ({ name: c.name, src: clientLogo(c) }));
   return `<section class="trusted section" aria-labelledby="trusted-h"><div class="wrap"><div class="sec-head"><p class="kicker">Our customers</p><h2 id="trusted-h">${esc(t.heading)}</h2></div>
@@ -423,6 +426,8 @@ const orgLd = () => ({
       '@type': 'Organization',
       '@id': `${site.domain}/#organization`,
       name: `${site.name}`,
+      legalName: site.legalName.text,
+      foundingDate: String(site.founded),
       url: site.domain,
       logo: `${site.domain}/icon-512.png`,
       image: `${site.domain}/og/home.jpg`,
@@ -579,6 +584,7 @@ const enquiryForm = (opts = {}) => `
         <div class="hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="hp_field" tabindex="-1" autocomplete="off"></label></div>
         ${site.turnstileSiteKey ? `<div class="cf-turnstile" data-sitekey="${esc(site.turnstileSiteKey)}"></div>` : ''}
         <div><button class="btn" type="submit">Send enquiry</button></div>
+        <p class="form-fine">Only our sales team reads your enquiry. We never send marketing or share your details. <a href="/privacy/">Privacy policy</a></p>
       </form>`;
 
 /* Tubing cross-section: one fixed camera on a dark stage; states 1-5 are set from the steps beside it. */
@@ -830,7 +836,7 @@ const enquireSection = () => `<section class="s2-enquire on-dark" id="enquire" a
       <p class="s2-lead">${esc(home.cta.text)}</p>
       <dl class="s2-contact">
         <div><dt>Email</dt><dd><a href="mailto:${site.contact.email}">${esc(site.contact.email)}</a></dd></div>
-        <div><dt>Phone</dt><dd>${site.contact.phones.map((p) => `<a href="tel:${p.tel}">${esc(p.label)}</a>`).join('<br>')}</dd></div>
+        <div><dt>Phone</dt><dd>${site.contact.phones.map(phoneLink).join('<br>')}</dd></div>
         <div><dt>${esc(site.contact.head.name)}</dt><dd><a href="${s2Map(site.contact.head.lines)}" rel="noopener">${site.contact.head.lines.map(esc).join(', ')}</a></dd></div>
         <div><dt>${esc(site.contact.factory.name)}</dt><dd><a href="${s2Map(site.contact.factory.lines)}" rel="noopener">${site.contact.factory.lines.map(esc).join(', ')}</a></dd></div>
       </dl>
@@ -1061,6 +1067,24 @@ add('/quality-support/', layout({
 <section class="wrap" style="padding-bottom:var(--section)">
   <h2 class="sr-only">How we support you</h2>
   <div class="pairs">${q.services.map((s) => `<div><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div>`).join('')}</div>
+  <section class="q-certs" id="certifications" aria-labelledby="certs-h">
+    <div class="sec-head"><p class="kicker">${esc(q.certifications.kicker)}</p><h2 id="certs-h">${esc(q.certifications.heading)}</h2><p class="lead">${esc(q.certifications.lead)}</p></div>
+    <ul class="cert-cards">${q.certifications.list.map((c) => `<li class="cert-card" id="cert-${c.id}">
+      <a class="cert-scan" href="${esc(c.file)}" target="_blank" rel="noopener"><img ${imgAttrs(c.image, '(max-width: 700px) 40vw, 220px')} alt="${esc(c.alt)}" loading="lazy" decoding="async"><span class="sr-only"> (opens the PDF in a new tab)</span></a>
+      <div class="cert-body">
+        <p class="cert-kind">${esc(c.kind)}</p>
+        <h3 class="card-title">${esc(c.name)} <span>${esc(c.subtitle)}</span></h3>
+        <p class="cert-scope">${esc(c.scope)}</p>
+        <dl class="cert-facts">
+          <div><dt>Certificate no.</dt><dd>${esc(c.number)}</dd></div>
+          <div><dt>Issued by</dt><dd>${esc(c.issuer)}</dd></div>
+          <div><dt>Issued</dt><dd>${esc(c.issued)}</dd></div>
+          <div><dt>Valid until</dt><dd>${esc(c.expires)}${c.note ? `<br><small>${esc(c.note)}</small>` : ''}</dd></div>
+        </dl>
+        <div class="cert-actions"><a class="btn btn-ghost btn-small" href="${esc(c.file)}" download>Download certificate (PDF)</a>${extLink({ url: c.verify.url, label: `Verify at ${c.verify.label}` })}</div>
+      </div>
+    </li>`).join('')}</ul>
+  </section>
   <div class="q-trace" id="traceability">
     <div><h2>${esc(q.traceability.heading)}</h2><p class="lead">${esc(q.traceability.text)}</p><ul class="plain-list one check">${q.traceability.list.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><div class="actions"><a class="btn" href="/contact/?topic=documents">Request documents</a></div></div>
     ${photoFig(q.traceability.photo, 'portrait', '(max-width: 760px) 70vw, 340px')}
@@ -1161,7 +1185,7 @@ ${enquiryForm()}
       <h2>Email</h2>
       <p><a href="mailto:${site.contact.email}">${esc(site.contact.email)}</a></p>
       <h2>Phone</h2>
-      <p>${site.contact.phones.map((p) => `<a href="tel:${p.tel}">${esc(p.label)}</a>`).join('<br>')}</p>
+      <p>${site.contact.phones.map(phoneLink).join('<br>')}</p>
       <h2>${esc(site.contact.head.name)}</h2>
       <address>${site.contact.head.lines.map(esc).join('<br>')}</address>
       <p><a href="${mapQ(site.contact.head.lines)}" rel="noopener">Open head office in Google Maps</a></p>
@@ -1223,7 +1247,7 @@ add('/resources/', layout({
         </div>
         <div class="hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="hp_field" tabindex="-1" autocomplete="off"></label></div>
         <div><button class="btn" type="submit">${brochureReady ? 'Get the brochure' : 'Request the brochure'}</button></div>
-        <p class="dl-fine">We use your details only to answer this request.</p>
+        <p class="dl-fine">We use your details only to answer this request. <a href="/privacy/">Privacy policy</a></p>
       </form>
     </div>
   </div>
@@ -1254,17 +1278,23 @@ add('/search/', layout({
 <noscript><p>Search needs JavaScript. Browse <a href="/solutions/">all solutions</a> instead.</p></noscript></section>`
 }));
 
-// Legal placeholders
+// Legal pages (content/pages.json: privacy and terms; facts from the company's requirements, Dec 2026)
+const pc = site.privacyContact;
+const legalSection = (sec) => `<section class="legal-sec"><h2>${esc(sec.heading)}</h2>${(sec.paragraphs || []).map((x) => `<p>${esc(x)}</p>`).join('')}${sec.list ? `<ul>${sec.list.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${(sec.after || []).map((x) => `<p>${esc(x)}</p>`).join('')}${sec.contact ? `<address class="legal-contact"><strong>${esc(pc.name)}</strong>, ${esc(pc.role)}<br>${esc(site.legalName.text)}<br>${site.contact.head.lines.map(esc).join('<br>')}<br>Email: <a href="mailto:${pc.email}">${esc(pc.email)}</a></address>` : ''}${sec.email ? `<p><a href="mailto:${site.contact.email}">${esc(site.contact.email)}</a></p>` : ''}</section>`;
 for (const key of ['privacy', 'terms']) {
   const l = pages[key];
+  const other = key === 'privacy' ? { href: '/terms/', label: 'Terms and conditions' } : { href: '/privacy/', label: 'Privacy policy' };
   add(`/${key}/`, layout({
     path: `/${key}/`,
     title: l.title,
     description: l.metaDescription,
-    noindex: true,
     body: `
-<section class="page-head"><div class="wrap"><h1>${esc(l.title)}</h1></div></section>
-<section class="wrap prose" style="padding-bottom:var(--section)"><p class="lead">${esc(l.pendingBody)}</p><p>For questions in the meantime, email <a href="mailto:${site.contact.email}">${esc(site.contact.email)}</a>.</p></section>`
+<section class="page-head"><div class="wrap"><h1>${esc(l.title)}</h1><p class="legal-meta">${esc(site.legalName.text)} · Last updated ${esc(l.updated)}</p></div></section>
+<section class="wrap legal" style="padding-bottom:var(--section)">
+  <p class="lead">${esc(l.intro)}</p>
+  ${l.sections.map(legalSection).join('')}
+  <p class="legal-also">See also: <a href="${other.href}">${other.label}</a></p>
+</section>`
   }));
 }
 
@@ -1303,7 +1333,7 @@ function withTm(html) {
       }
       if (skip) return chunk;
       const t2 = chunk.replace(TM, '$1™').replace(REG, 'SaniSure®');
-      return plain ? t2 : t2.replace(/Synergy Mechanics™/g, '<span class="sm-name">Synergy Mechanics™</span>');
+      return plain ? t2 : t2.replace(/Synergy Mechanics™(?: Private Limited)?/g, (m) => `<span class="sm-name">${m}</span>`);
     })
     .join('');
 }
@@ -1361,7 +1391,7 @@ writeFileSync(join(OUT, '_redirects'), [
   '/solutions/hose-assemblies /solutions/custom-assemblies/#hose-assemblies 301', '/solutions/hose-assemblies/ /solutions/custom-assemblies/#hose-assemblies 301'
 ].join('\n') + '\n');
 
-const indexable = out.filter((p) => !['/privacy/', '/terms/', '/search/'].includes(p.path));
+const indexable = out.filter((p) => !['/search/'].includes(p.path));
 if (PREVIEW) {
   writeFileSync(join(OUT, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
 } else {
