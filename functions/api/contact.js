@@ -13,7 +13,10 @@ import { makeToken } from '../../lib/token.js';
 
 const BROCHURE_PATH = '/private-downloads/synergy-brochure.pdf';
 
-const LIMITS = { name: 120, company: 160, email: 200, phone: 40, message: 5000 };
+const LIMITS = { name: 120, company: 160, email: 200, phone: 40, message: 5000, detail: 160 };
+// Optional drawing or specification sent with the enquiry (forwarded as an email attachment)
+const MAX_ATTACHMENT = 5 * 1024 * 1024;
+const ATTACH_EXT = /\.(pdf|png|jpe?g|webp|dwg|dxf|step|stp|docx?|xlsx?)$/i;
 const INTERESTS = {
   'synsil-silicone-tubing': 'SynSil silicone tubing',
   'synsil-hoses': 'SynSil silicone hoses',
@@ -88,8 +91,22 @@ export async function onRequestPost({ request, env }) {
     phone: oneLine(input.phone, LIMITS.phone),
     interest: INTERESTS[input.interest] ? input.interest : '',
     message: clean(input.message, LIMITS.message),
-    products: [...new Set(Array.isArray(input.products) ? input.products.map(String) : [])].filter((s) => PRODUCT_SLUGS.includes(s)).slice(0, 12)
+    products: [...new Set(Array.isArray(input.products) ? input.products.map(String) : [])].filter((s) => PRODUCT_SLUGS.includes(s)).slice(0, 12),
+    application: oneLine(input.application, LIMITS.detail),
+    fluid: oneLine(input.fluid, LIMITS.detail),
+    quantity: oneLine(input.quantity, LIMITS.detail)
   };
+
+  let attachment = null;
+  const att = input.attachment;
+  if (att && typeof att === 'object' && att.data) {
+    const filename = oneLine(att.name, 120).replace(/[^\w.\- ()]+/g, '_') || 'attachment';
+    const content = String(att.data).replace(/\s+/g, '');
+    const bytes = Math.floor(content.length * 3 / 4);
+    if (!ATTACH_EXT.test(filename)) return reply(400, false, 'Attach a PDF, image, DWG, DXF, STEP, Word or Excel file.');
+    if (!/^[A-Za-z0-9+/]+=*$/.test(content) || bytes > MAX_ATTACHMENT) return reply(400, false, 'The attached file is larger than 5 MB or could not be read.');
+    attachment = { filename, content };
+  }
   const brochure = input.brochure === true || input.brochure === 'true' || data.interest === 'brochure';
   if (brochure) data.interest = 'brochure';
 
@@ -140,6 +157,10 @@ export async function onRequestPost({ request, env }) {
     `Email: ${data.email}`,
     `Phone: ${data.phone || '-'}`,
     `Interested in: ${interestLabel}`,
+    ...(data.application ? [`Application: ${data.application}`] : []),
+    ...(data.fluid ? [`Fluid or material: ${data.fluid}`] : []),
+    ...(data.quantity ? [`Quantity: ${data.quantity}`] : []),
+    ...(attachment ? [`Attachment: ${attachment.filename}`] : []),
     ...productLines,
     '',
     brochure ? (downloadPath ? 'Brochure: download link shown to the visitor.' : 'Brochure: NOT available on the website yet. Please send it to this person by email.') : '',
@@ -156,7 +177,8 @@ export async function onRequestPost({ request, env }) {
         to: env.CONTACT_TO.split(',').map((s) => s.trim()).filter(Boolean),
         reply_to: data.email,
         subject: `${brochure ? 'Brochure request' : data.products.length > 1 ? `Website enquiry: ${data.products.length} products` : `Website enquiry: ${interestLabel}`} (${data.name})`.slice(0, 200),
-        text: lines.join('\n')
+        text: lines.join('\n'),
+        ...(attachment ? { attachments: [attachment] } : {})
       })
     });
   } catch (err) {

@@ -599,8 +599,16 @@ var smRank = (function () {
       }],
       ['message', function (v) { return v.trim().length >= 10 ? '' : 'Tell us a little about what you need (at least a sentence).'; }]
     ];
+    var fileIn = form.elements['attachment'];
+    if (fileIn) rules.push(['attachment', function () {
+      var f = fileIn.files && fileIn.files[0];
+      if (!f) return '';
+      if (f.size > 5 * 1024 * 1024) return 'The file is larger than 5 MB. Send a smaller file, or email it to us.';
+      return /\.(pdf|png|jpe?g|webp|dwg|dxf|step|stp|docx?|xlsx?)$/i.test(f.name) ? '' : 'Attach a PDF, image, DWG, DXF, STEP, Word or Excel file.';
+    }]);
     rules.forEach(function (r) {
       var f = form.elements[r[0]];
+      if (!f) return;
       var msg = r[1](f.value);
       setError(f, msg);
       if (msg && !first) first = f;
@@ -625,6 +633,7 @@ var smRank = (function () {
       hp: form.elements['hp_field'].value,
       elapsed: Date.now() - started
     };
+    ['application', 'fluid', 'quantity'].forEach(function (k) { if (form.elements[k]) data[k] = form.elements[k].value.trim(); });
     var ts = form.querySelector('[name="cf-turnstile-response"]');
     if (ts) data.turnstile = ts.value;
 
@@ -635,12 +644,20 @@ var smRank = (function () {
     var ctl = new AbortController();
     var timer = setTimeout(function () { ctl.abort(); }, 20000);
 
-    fetch(form.getAttribute('action'), {
+    var fileEl = form.elements['attachment'];
+    var file = fileEl && fileEl.files && fileEl.files[0];
+    (file ? new Promise(function (resolve, reject) {
+      var rd = new FileReader();
+      rd.onload = function () { var u = String(rd.result); data.attachment = { name: file.name, type: file.type || '', data: u.slice(u.indexOf(',') + 1) }; resolve(); };
+      rd.onerror = function () { reject(new Error('The attached file could not be read.')); };
+      rd.readAsDataURL(file);
+    }) : Promise.resolve())
+    .then(function () { return fetch(form.getAttribute('action'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify(data),
       signal: ctl.signal
-    })
+    }); })
       .then(function (res) {
         return res.json().catch(function () { return {}; }).then(function (body) { return { res: res, body: body }; });
       })
@@ -998,4 +1015,120 @@ var smRank = (function () {
   dlg.addEventListener('cancel', function (e) { e.preventDefault(); close(); });
   dlg.addEventListener('click', function (e) { if (e.target === dlg) close(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && dlg.hasAttribute('open')) close(); });
+})();
+
+(function () {
+  /* Solutions page: sticky section nav, tubing cross-section steps, flow-path hotspots, tubing sketch, hero parallax */
+  var root = document.documentElement;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var hdr = document.querySelector('.site-header');
+  function setHdr() { if (hdr) root.style.setProperty('--hdr', Math.round(hdr.getBoundingClientRect().height) + 'px'); }
+  setHdr();
+  if (hdr && 'ResizeObserver' in window) new ResizeObserver(setHdr).observe(hdr);
+
+  var nav = document.querySelector('[data-s2-nav]');
+  if (nav) {
+    var links = Array.prototype.slice.call(nav.querySelectorAll('[data-s2-link]'));
+    var targets = links.map(function (a) { return document.getElementById(a.getAttribute('data-s2-link')); });
+    var bar = nav.querySelector('[data-s2-bar]');
+    var first = targets[0], ticking = false;
+    function update() {
+      ticking = false;
+      var y = window.scrollY + (hdr ? hdr.offsetHeight : 0) + nav.offsetHeight + 40;
+      var on = -1;
+      targets.forEach(function (t, i) { if (t && t.getBoundingClientRect().top + window.scrollY <= y) on = i; });
+      links.forEach(function (a, i) { a.classList.toggle('is-on', i === on); if (i === on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+      if (bar && first) {
+        var start = first.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.3;
+        var end = document.documentElement.scrollHeight - window.innerHeight;
+        var p = Math.min(1, Math.max(0, (window.scrollY - start) / Math.max(1, end - start)));
+        bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+      }
+    }
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
+
+  var stage = document.querySelector('[data-tube-stage]');
+  if (stage && 'IntersectionObserver' in window) {
+    var steps = Array.prototype.slice.call(document.querySelectorAll('[data-tube-step]'));
+    var sio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var n = e.target.getAttribute('data-tube-step');
+        stage.setAttribute('data-step', n);
+        steps.forEach(function (s) { s.classList.toggle('is-on', s === e.target); });
+      });
+    }, { rootMargin: window.matchMedia('(max-width: 900px)').matches ? '-68% 0px -22% 0px' : '-45% 0px -45% 0px' });
+    steps.forEach(function (s) { sio.observe(s); });
+    if (steps[0]) steps[0].classList.add('is-on');
+  }
+
+  var flow = document.querySelector('[data-flow-root]');
+  if (flow) {
+    var dots = Array.prototype.slice.call(flow.querySelectorAll('[data-flow]'));
+    dots.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var id = b.getAttribute('data-flow');
+        dots.forEach(function (d) { d.setAttribute('aria-pressed', d === b ? 'true' : 'false'); });
+        flow.querySelectorAll('[data-flow-panel]').forEach(function (p) { p.hidden = p.getAttribute('data-flow-panel') !== id; });
+      });
+    });
+  }
+
+  var bld = document.querySelector('[data-builder]');
+  if (bld) {
+    var draw = bld.querySelector('[data-bld-draw]'), sum = bld.querySelector('[data-bld-sum]');
+    var inp = {}; bld.querySelectorAll('[data-bld]').forEach(function (i) { inp[i.getAttribute('data-bld')] = i; });
+    var out = {}; bld.querySelectorAll('[data-bld-out]').forEach(function (o) { out[o.getAttribute('data-bld-out')] = o; });
+    var NS = 'http://www.w3.org/2000/svg';
+    function el(tag, attrs, text) { var n = document.createElementNS(NS, tag); for (var k in attrs) n.setAttribute(k, attrs[k]); if (text) n.textContent = text; draw.appendChild(n); return n; }
+    function fmt(v) { return (Math.round(v * 10) / 10).toString(); }
+    function state() {
+      var id = +inp.id.value, wall = +inp.wall.value, len = +inp.len.value, od = id + 2 * wall;
+      return { id: id, wall: wall, len: len, od: od, ok: od <= 35 && od >= 5 };
+    }
+    function render() {
+      var s = state();
+      out.id.textContent = fmt(s.id) + ' mm'; out.wall.textContent = fmt(s.wall) + ' mm'; out.len.textContent = fmt(s.len) + ' m';
+      while (draw.firstChild) draw.removeChild(draw.firstChild);
+      var k = 210 / 37, R = s.od / 2 * k, r = s.id / 2 * k, cx = 120, cy = 124;
+      el('circle', { cx: cx, cy: cy, r: R, fill: '#cfe3ea' });
+      el('circle', { cx: cx, cy: cy, r: r, fill: '#0b2236', stroke: '#22c1c4', 'stroke-width': 2 });
+      el('line', { x1: cx - r, y1: cy, x2: cx + r, y2: cy, stroke: '#fff', 'stroke-width': 1.2 });
+      el('text', { x: cx, y: Math.max(14, cy - R - 10), 'text-anchor': 'middle', fill: '#22c1c4' }, 'ID ' + fmt(s.id) + ' mm');
+      el('text', { x: cx, y: Math.min(256, cy + R + 22), 'text-anchor': 'middle', fill: '#e0c58f' }, 'OD ' + fmt(s.od) + ' mm');
+      var L = 120 + Math.min(1, s.len / 30) * 140, top = cy - R * 0.5, h = R;
+      el('rect', { x: 250, y: top, width: L, height: h, rx: 4, fill: '#cfe3ea', opacity: .9 });
+      el('rect', { x: 250, y: cy - r * 0.5, width: L, height: r, fill: '#16405f', opacity: .55 });
+      el('line', { x1: 250, y1: top + h + 18, x2: 250 + L, y2: top + h + 18, stroke: '#22c1c4', 'stroke-width': 1.2 });
+      el('text', { x: 250 + L / 2, y: top + h + 36, 'text-anchor': 'middle', fill: '#22c1c4' }, 'Cut length ' + fmt(s.len) + ' m');
+      el('text', { x: 250, y: top - 10 }, 'Wall ' + fmt(s.wall) + ' mm');
+      sum.innerHTML = 'Tubing <b>' + fmt(s.id) + ' mm ID × ' + fmt(s.od) + ' mm OD</b>, wall ' + fmt(s.wall) + ' mm, cut to ' + fmt(s.len) + ' m.' +
+        (s.ok ? '' : ' <span class="bld-warn">This is outside our standard 5 to 35 mm outside diameter; ask us about it.</span>');
+    }
+    Object.keys(inp).forEach(function (k) { inp[k].addEventListener('input', render); });
+    render();
+    var use = bld.querySelector('[data-bld-use]');
+    if (use) use.addEventListener('click', function () {
+      var f = document.getElementById('inquiry-form'); if (!f) return;
+      var s = state(), m = f.elements['message'], sel = f.elements['interest'];
+      var line = 'Custom SynSil tubing: ' + fmt(s.id) + ' mm ID, ' + fmt(s.wall) + ' mm wall (' + fmt(s.od) + ' mm OD), cut length ' + fmt(s.len) + ' m.';
+      if (m && m.value.indexOf(line) === -1) m.value = (m.value ? m.value.replace(/\s+$/, '') + '\n' : '') + line + '\n';
+      if (sel && !sel.value) sel.value = 'custom';
+    });
+  }
+
+  var arts = Array.prototype.slice.call(document.querySelectorAll('[data-par]'));
+  if (arts.length) {
+    var pt = false;
+    function par() {
+      pt = false;
+      if (reduce.matches || root.getAttribute('data-motion') === 'paused') { arts.forEach(function (a) { a.style.transform = ''; }); return; }
+      var y = window.scrollY; if (y > window.innerHeight * 1.2) return;
+      arts.forEach(function (a) { a.style.transform = 'translate3d(0,' + (y * parseFloat(a.getAttribute('data-par'))).toFixed(1) + 'px,0)'; });
+    }
+    window.addEventListener('scroll', function () { if (!pt) { pt = true; requestAnimationFrame(par); } }, { passive: true });
+  }
 })();

@@ -535,52 +535,328 @@ const pumpPanel = (pp) => `<aside class="pump-panel" aria-labelledby="pump-h">
       <div class="pump-art">${heroPumpArt()}</div>
       <div class="pump-copy"><p class="kicker">SynSil™ tubing</p><h3 id="pump-h">${esc(pp.heading)}</h3><p>${esc(pp.text)}</p><a class="text-link" href="${pp.link}">SynSil™ silicone tubing <span aria-hidden="true">→</span></a></div>
     </aside>`;
+// ===== Solutions page: editorial hero, three division chapters, interactive tubing and flow-path views,
+// custom-spec builder and enquiry form. All content comes from the existing content files.
+const s2Ct = pages.contact;
+const s2Interest = (sel = '') => s2Ct.interestOptions.map((o) => `<option value="${o.value}"${o.value === sel ? ' selected' : ''}>${esc(o.label)}</option>`).join('');
+const s2Map = (lines) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(lines.join(', '))}`;
+const s2Docs = (p) => clean(p.documentation).filter((t) => !/^Ask us/.test(t));
+const s2Img = (src, alt, sizes, cls = '', eager = false) => `<img class="${cls}" ${imgAttrs(src, sizes)} alt="${esc(alt)}" loading="${eager ? 'eager' : 'lazy'}" decoding="async">`;
+const s2Actions = (url, enq, label) => `<div class="s2-actions"><a class="s2-link" href="${url}">View ${esc(label)} <span aria-hidden="true">→</span></a><a class="s2-enq nojs-only" href="/contact/?product=${esc(enq)}">Enquire</a>${enqBtn(enq, 's2-enq')}</div>`;
+
+/* The enquiry form used on the Solutions page and the Contact page. One per page (id="inquiry-form"). */
+const enquiryForm = (opts = {}) => `
+      <div id="form-ok" class="status status-ok" role="status" tabindex="-1" hidden>
+        <h2>Enquiry sent</h2>
+        <p>Thank you. Your message has been delivered to our team, and we will reply to the email address you gave.</p>
+      </div>
+      <div id="form-error" class="status status-error" role="alert" tabindex="-1" hidden>
+        <h2>Enquiry not sent</h2>
+        <p></p>
+      </div>
+      <form id="inquiry-form" class="form${opts.cls ? ' ' + opts.cls : ''}" method="post" action="${site.formEndpoint}" enctype="multipart/form-data" novalidate data-fallback="${esc(fallbackText)}">
+        <div class="form-row">
+          <div class="field"><label for="f-name">Full name <span class="hint">(required)</span></label><input id="f-name" name="name" type="text" autocomplete="name" required maxlength="120"><p class="error" id="f-name-error" hidden></p></div>
+          <div class="field"><label for="f-company">Company</label><input id="f-company" name="company" type="text" autocomplete="organization" maxlength="160"></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="f-email">Email <span class="hint">(required)</span></label><input id="f-email" name="email" type="email" autocomplete="email" required maxlength="200"><p class="error" id="f-email-error" hidden></p></div>
+          <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="40"></div>
+        </div>
+        <fieldset id="enquiry-list" class="enq-box" data-titles="${esc(JSON.stringify(enqTitles))}" hidden>
+          <legend>Products in your enquiry</legend>
+          <ul data-enq-items></ul>
+          <p class="enq-box-foot"><a href="/solutions/">Add more products</a> <button type="button" class="linklike" data-enq-clear>Clear list</button></p>
+        </fieldset>
+        <div class="field"><label for="f-interest">Product category</label><select id="f-interest" name="interest"><option value="">Choose one (optional)</option>${s2Interest()}</select></div>
+        <div class="form-row form-row-3">
+          <div class="field"><label for="f-application">Application</label><input id="f-application" name="application" type="text" maxlength="160" placeholder="e.g. buffer transfer"></div>
+          <div class="field"><label for="f-fluid">Fluid or material</label><input id="f-fluid" name="fluid" type="text" maxlength="160" placeholder="e.g. WFI at 80 °C"></div>
+          <div class="field"><label for="f-quantity">Quantity</label><input id="f-quantity" name="quantity" type="text" maxlength="80" placeholder="e.g. 200 m"></div>
+        </div>
+        <div class="field"><label for="f-message">Your message <span class="hint">(required). Sizes, pressures, standards or anything else we should know.</span></label><textarea id="f-message" name="message" required maxlength="5000"></textarea><p class="error" id="f-message-error" hidden></p></div>
+        <div class="field field-file"><label for="f-file">Drawing or specification <span class="hint">(optional). PDF, image, DWG, DXF, STEP, Word or Excel, up to 5 MB.</span></label><input id="f-file" name="attachment" type="file" accept=".pdf,.png,.jpg,.jpeg,.webp,.dwg,.dxf,.step,.stp,.doc,.docx,.xls,.xlsx"><p class="error" id="f-file-error" hidden></p></div>
+        <div class="hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="hp_field" tabindex="-1" autocomplete="off"></label></div>
+        ${site.turnstileSiteKey ? `<div class="cf-turnstile" data-sitekey="${esc(site.turnstileSiteKey)}"></div>` : ''}
+        <div><button class="btn" type="submit">Send enquiry</button></div>
+      </form>`;
+
+/* Tubing cross-section: one fixed camera on a dark stage; states 1-5 are set from the steps beside it. */
+const tubeStage = () => `<svg class="tube-svg" viewBox="0 0 800 600" role="img" aria-labelledby="tube-svg-t">
+  <title id="tube-svg-t">Diagram of SynSil silicone tubing: the tube, then its cross-section with the inner bore, the wall and the outer surface</title>
+  <defs>
+    <linearGradient id="tb-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef6f8"/><stop offset=".18" stop-color="#ffffff"/><stop offset=".5" stop-color="#cfe3ea"/><stop offset=".82" stop-color="#9fbdc9"/><stop offset="1" stop-color="#e6f1f4"/></linearGradient>
+    <linearGradient id="tb-fade" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".12" stop-color="#fff" stop-opacity="0"/><stop offset=".45" stop-color="#fff" stop-opacity="1"/></linearGradient>
+    <mask id="tb-mask"><rect x="0" y="0" width="800" height="600" fill="url(#tb-fade)"/></mask>
+    <radialGradient id="tb-bore" cx=".45" cy=".42" r=".7"><stop offset="0" stop-color="#16405f"/><stop offset=".7" stop-color="#0b2236"/><stop offset="1" stop-color="#06131f"/></radialGradient>
+    <radialGradient id="tb-ring" cx=".5" cy=".5" r=".5"><stop offset=".58" stop-color="#9ec3cf"/><stop offset=".74" stop-color="#f4fafb"/><stop offset=".9" stop-color="#d4e7ed"/><stop offset="1" stop-color="#a9c6d0"/></radialGradient>
+    <filter id="tb-glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="10"/></filter>
+  </defs>
+  <g class="tb-side">
+    <g transform="rotate(-9 470 300)">
+      <ellipse cx="470" cy="392" rx="330" ry="16" fill="#000" opacity=".35" filter="url(#tb-glow)"/>
+      <g mask="url(#tb-mask)">
+        <path d="M60 236 H560 V364 H60 Z" fill="url(#tb-body)"/>
+        <path d="M60 252 H560" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".85"/>
+        <path d="M60 340 H560" stroke="#7fa6b4" stroke-width="3" opacity=".5"/>
+      </g>
+      <ellipse cx="560" cy="300" rx="42" ry="64" fill="url(#tb-ring)" stroke="#e8f4f7" stroke-width="2"/>
+      <ellipse cx="562" cy="300" rx="25" ry="39" fill="url(#tb-bore)"/>
+      <ellipse cx="557" cy="287" rx="9" ry="13" fill="#2f86a6" opacity=".35"/>
+    </g>
+  </g>
+  <g class="tb-sec">
+    <circle cx="400" cy="300" r="214" fill="#22c1c4" opacity=".12" filter="url(#tb-glow)"/>
+    <circle class="tb-outer" cx="400" cy="300" r="200" fill="url(#tb-ring)"/>
+    <circle class="tb-inner" cx="400" cy="300" r="122" fill="url(#tb-bore)"/>
+    <circle class="tb-inner-hi" cx="400" cy="300" r="122" fill="none" stroke="#22c1c4" stroke-width="3"/>
+    <circle class="tb-outer-hi" cx="400" cy="300" r="200" fill="none" stroke="#e0c58f" stroke-width="3"/>
+    <g class="tb-lab tb-lab-in"><path d="M470 210 L590 120 H700" stroke="#22c1c4" stroke-width="1.5" fill="none"/><circle cx="470" cy="210" r="4" fill="#22c1c4"/><text x="596" y="110">Ultra-smooth</text><text x="596" y="134" class="tb-sub">inner surface</text></g>
+    <g class="tb-lab tb-lab-out"><path d="M262 445 L170 520 H70" stroke="#e0c58f" stroke-width="1.5" fill="none"/><circle cx="262" cy="445" r="4" fill="#e0c58f"/><text x="70" y="510" class="tb-l">Outer surface</text></g>
+    <g class="tb-dim">
+      <path d="M278 300 H522" stroke="#fff" stroke-width="1.6" marker-start="url(#tb-ar)" marker-end="url(#tb-ar)"/>
+      <rect x="326" y="280" width="148" height="40" rx="8" fill="#0b1f31"/><text x="400" y="307" text-anchor="middle">ID 3–25 mm</text>
+      <path d="M200 548 H600" stroke="#e0c58f" stroke-width="1.6"/><path d="M200 538 V558 M600 538 V558" stroke="#e0c58f" stroke-width="1.6"/>
+      <text x="400" y="584" text-anchor="middle" class="tb-gold">OD 5–35 mm</text>
+      <path d="M400 100 V178" stroke="#22c1c4" stroke-width="1.6"/><path d="M390 100 H410 M390 178 H410" stroke="#22c1c4" stroke-width="1.6"/>
+      <text x="420" y="66" class="tb-cyan">Wall 1–6 mm</text>
+    </g>
+  </g>
+</svg>`;
+const tubeSteps = (p) => {
+  const opt = clean(p.options);
+  const steps = [
+    { k: 'Platinum-cured silicone tubing', h: 'Made for what flows through it.', t: p.lead },
+    { k: 'Cross-section', h: 'One clean bore, end to end.', t: 'Every length is extruded from platinum-cured silicone in a facility that processes nothing else, so there is no cross-contamination between materials.' },
+    { k: 'Surfaces', h: 'Smooth inside. Clean outside.', t: 'An ultra-smooth inner surface for the fluid path, made and packed in our cleanroom, with every batch traceable.' },
+    { k: 'Dimensions and material', h: 'Sized to your line.', t: `${opt[0] || ''}. ${clean(p.materials)[0] || ''}.` },
+    { k: 'Ready to run', h: 'Standard sizes, or yours.', t: opt.slice(1).join('. ') + '.' }
+  ];
+  return steps.map((s, i) => `<li class="tube-step" data-tube-step="${i + 1}"><p class="s2-kicker"><span>0${i + 1}</span> ${esc(s.k)}</p><h4>${esc(s.h)}</h4><p>${esc(s.t)}</p></li>`).join('');
+};
+
+/* SaniSure closed-system schematic. Stage positions are illustrative, not a specific SaniSure assembly. */
+const flowStops = [
+  { id: 'rc-40', x: 12, y: 54, label: 'Cell culture' },
+  { id: 'mixed4sure', x: 33, y: 78, label: 'Single-use mixing' },
+  { id: 'tubing', x: 50, y: 50, label: 'Fluid transfer' },
+  { id: 'one2sample', x: 66, y: 33, label: 'Sampling' },
+  { id: 'one2fill', x: 76, y: 80, label: 'Simultaneous filling' },
+  { id: 'fill4sure', x: 88, y: 55, label: 'Aseptic filling' }
+];
+const flowDiagram = () => {
+  const by = Object.fromEntries(sani.items.map((i) => [i.id, i]));
+  const svg = `<svg class="flow-svg" viewBox="0 0 1000 500" aria-hidden="true" focusable="false">
+    <defs><linearGradient id="fl-line" x1="0" x2="1"><stop offset="0" stop-color="#2463e9"/><stop offset="1" stop-color="#22c1c4"/></linearGradient></defs>
+    <path class="fl-base" d="M120 200 C 210 200, 240 320, 330 320 S 430 210, 500 210 S 590 100, 660 100 M500 210 C 600 210, 640 330, 760 330 S 840 210, 910 210"/>
+    <path class="fl-flow" d="M120 200 C 210 200, 240 320, 330 320 S 430 210, 500 210 S 590 100, 660 100 M500 210 C 600 210, 640 330, 760 330 S 840 210, 910 210"/>
+    <g class="fl-ico">
+      <rect x="70" y="150" width="100" height="100" rx="18"/><path d="M90 200 h60 M95 180 h50 M95 220 h50"/>
+      <rect x="280" y="270" width="100" height="100" rx="50"/><path d="M330 290 v60 M310 320 h40"/>
+      <circle cx="500" cy="210" r="22"/>
+      <rect x="612" y="52" width="96" height="96" rx="16"/><path d="M632 82 v36 M660 82 v36 M688 82 v36"/>
+      <rect x="712" y="282" width="96" height="96" rx="16"/><path d="M732 312 v40 M760 312 v40 M788 312 v40"/>
+      <rect x="862" y="162" width="96" height="96" rx="16"/><path d="M890 190 h40 v40 h-40 z"/>
+    </g>
+  </svg>`;
+  const dots = flowStops.map((s, i) => {
+    const it = by[s.id];
+    if (!it) return '';
+    return `<li class="flow-stop" style="--x:${s.x}%;--y:${s.y}%"><button type="button" class="flow-dot" aria-pressed="${i === 0 ? 'true' : 'false'}" aria-controls="flow-panel" data-flow="${s.id}"><span class="flow-dot-n" aria-hidden="true">${i + 1}</span><span class="flow-dot-l">${esc(s.label)}</span><span class="sr-only">: ${esc(it.name)}</span></button></li>`;
+  }).join('');
+  const panels = flowStops.map((s, i) => {
+    const it = by[s.id];
+    if (!it) return '';
+    return `<div class="flow-info" data-flow-panel="${s.id}"${i === 0 ? '' : ' hidden'}>
+      <div class="flow-info-img">${s2Img(it.card || it.image, '', '(max-width: 760px) 40vw, 220px')}</div>
+      <div><p class="s2-kicker">${esc(s.label)}</p><h4>${esc(it.full || it.name)}</h4><p>${esc(it.text)}</p>
+      <div class="s2-actions"><a class="s2-link" href="/solutions/sanisure-usa/#${it.id}">See ${esc(it.name)} <span aria-hidden="true">→</span></a>${enqBtn(it.enq, 's2-enq')}</div></div>
+    </div>`;
+  }).join('');
+  return `<div class="flow" data-flow-root>
+    <div class="flow-stage"><div class="flow-canvas">${svg}<ul class="flow-stops" aria-label="Stages of a closed single-use process">${dots}</ul></div></div>
+    <div class="flow-panel" id="flow-panel" aria-live="polite">${panels}</div>
+    <p class="flow-note">Illustrative flow path. SaniSure products are used on their own or together; your process will differ.</p>
+  </div>`;
+};
+
+/* ARAI operating envelope for each application (from the Arai presentation) */
+const araiEnvelope = { 'molten-sulphur': 'Jacketed · SRU', 'molten-salt': 'Up to 900 °C', 'coke-slurry': 'Delayed coker units', cryogenic: 'Down to −154 °C', 'high-temperature': 'Above 350 °C', 'rotary-gear': 'Positive displacement' };
+
+const solHero = () => {
+  const counts = { A: synsilItems.length, B: saniItems.length, C: araiItems.length };
+  const doorImg = { A: '/images/cards/synsil-hoses.webp', B: '/images/cards/sanisure-one2fill.webp', C: '/images/arai/molten-sulphur.webp' };
+  const doorKick = { A: 'Our own range', B: 'Partner range', C: 'Specialised pumps' };
+  return `<section class="s2-hero on-dark" aria-labelledby="s2-h">
+  <svg class="s2-lines" viewBox="0 0 1440 760" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path d="M-40 520 C 260 420, 420 640, 720 520 S 1180 360, 1500 460"/><path d="M-40 600 C 300 520, 460 700, 760 600 S 1200 470, 1500 560"/><path d="M-40 440 C 220 360, 420 540, 700 440 S 1160 280, 1500 360"/>
+  </svg>
+  <div class="wrap s2-hero-grid">
+    <div class="s2-hero-copy">
+      <p class="s2-eyebrow">Solutions</p>
+      <h1 id="s2-h"><span class="s2-nb">Engineered for</span><br>what flows.</h1>
+      <p class="s2-lead">Advanced fluid-handling technologies, precision silicone products and engineered pumping solutions for demanding industrial and biopharmaceutical applications.</p>
+      <div class="actions"><a class="btn" href="#enquire">Discuss a project</a><a class="btn btn-ghost" href="#section-a">Explore the range</a></div>
+    </div>
+    <div class="s2-hero-art" aria-hidden="true">
+      <div class="s2-art s2-art-1" data-par="-0.05">${s2Img('/images/cards/synsil-tubing.webp', '', '(max-width: 900px) 70vw, 560px', '', true)}</div>
+      <div class="s2-art s2-art-2" data-par="0.06">${s2Img('/images/cards/hose-assembly.webp', '', '(max-width: 900px) 60vw, 480px', '', true)}</div>
+      <div class="s2-art s2-art-3" data-par="0.12">${s2Img('/images/cards/fittings-316l.webp', '', '(max-width: 900px) 40vw, 300px', '', true)}</div>
+    </div>
+  </div>
+  <div class="wrap">
+    <ul class="s2-doors" aria-label="Product sections">${sections.map((x) => `<li><a class="s2-door" href="#${x.id}">
+      <span class="s2-door-img">${s2Img(doorImg[x.letter], '', '(max-width: 760px) 30vw, 200px')}</span>
+      <span class="s2-door-txt"><span class="s2-door-k">Section ${x.letter} · ${esc(doorKick[x.letter])}</span><b>${esc(x.name)}</b><span class="s2-door-s">${esc(x.short)}</span><span class="s2-door-n">${counts[x.letter]} product lines <span aria-hidden="true">→</span></span></span>
+    </a></li>`).join('')}</ul>
+  </div>
+</section>
+<nav class="s2-nav" aria-label="On this page" data-s2-nav>
+  <div class="wrap s2-nav-in">${[['section-a', 'A', 'SynSil'], ['section-b', 'B', 'SaniSure'], ['section-c', 'C', 'ARAI Pumps'], ['custom-spec', '', 'Custom orders'], ['enquire', '', 'Enquire']].map(([id, l, n]) => `<a href="#${id}" data-s2-link="${id}">${l ? `<span>${l}</span>` : ''}${esc(n)}</a>`).join('')}</div>
+  <span class="s2-progress" aria-hidden="true"><span data-s2-bar></span></span>
+</nav>`;
+};
+
+const synsilChapter = () => {
+  const P = Object.fromEntries(synsilSec.products.map((s) => [s, bySlug[s]]));
+  const tub = P['synsil-silicone-tubing'], hos = P['synsil-hoses'], gsk = P['gaskets-fittings'], cus = P['custom-assemblies'];
+  const chips = (arr, n = 3) => `<ul class="s2-chips">${clean(arr).slice(0, n).map((a) => `<li>${esc(a)}</li>`).join('')}</ul>`;
+  const docs = (p) => { const d = s2Docs(p); return d.length ? `<p class="s2-doc"><span>Documentation</span>${esc(d.join(' · '))}</p>` : ''; };
+  const card = (p, cls, inner, img) => `<article class="s2-card ${cls}" id="p-${p.slug}">
+      <a class="s2-card-img pframe" href="/solutions/${p.slug}/" tabindex="-1" aria-hidden="true">${s2Img(img || p.card, '', '(max-width: 760px) 92vw, 560px')}</a>
+      <div class="s2-card-body"><p class="s2-kicker">${esc(p.menuLabel || p.title)}</p><h3><a href="/solutions/${p.slug}/">${esc(p.title)}</a></h3><p class="s2-card-lead">${esc(p.lead)}</p>${inner}${s2Actions(`/solutions/${p.slug}/`, p.slug, 'product')}</div>
+    </article>`;
+  const tubeOpt = clean(tub.options);
+  const hoseTable = `<div class="s2-scroll"><table class="s2-table"><caption class="sr-only">Compare SynSil hose types</caption><thead><tr><th scope="col">Type</th><th scope="col">Reinforcement</th><th scope="col">Inside diameter</th><th scope="col">Working pressure</th><th scope="col">Temperature</th></tr></thead><tbody>${hos.types.map((t) => `<tr><th scope="row">${esc(t.code)}</th><td>${esc(t.reinforcement)}</td>${t.list.map((x) => `<td>${esc(x.replace(' inside diameter', '').replace(' working pressure', ''))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const hoseNote = clean(hos.options).filter((o) => !/^Three types/.test(o));
+  return `<section class="s2-ch s2-synsil" id="${synsilSec.id}" aria-labelledby="${synsilSec.id}-h">
+  <div class="wrap">
+    <header class="s2-ch-head" data-reveal>
+      <p class="s2-letter" aria-hidden="true">A</p>
+      <div><p class="s2-kicker">Section A · ${esc(synsilSec.kicker)}</p><h2 id="${synsilSec.id}-h">${esc(synsilSec.name)}<span class="s2-h-sub">Precision silicone solutions</span></h2></div>
+      <div class="s2-ch-intro"><p class="s2-lead-dark">${esc(synsilSec.short)}</p>${paras(synsilSec.about)}</div>
+    </header>
+  </div>
+  <div class="tube" data-tube>
+    <div class="wrap tube-grid">
+      <div class="tube-stage" data-tube-stage data-step="1">${tubeStage()}<ul class="tube-tags" aria-hidden="true"><li data-on="4">${esc(clean(tub.materials)[0] || '')}</li><li data-on="5">${esc(tubeOpt[1] || '')}</li><li data-on="5">${esc(tubeOpt[3] || '')}</li></ul></div>
+      <ol class="tube-steps">${tubeSteps(tub)}</ol>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="s2-cards">
+      ${card(tub, 's2-card-wide', `<dl class="s2-spec"><div><dt>Sizes</dt><dd>${esc(tubeOpt[0] || '')}</dd></div><div><dt>Pump tubing</dt><dd>${esc(tubeOpt[1] || '')}</dd></div><div><dt>Supply</dt><dd>${esc([tubeOpt[2], tubeOpt[3]].filter(Boolean).join('. '))}</dd></div><div><dt>Material</dt><dd>${esc(clean(tub.materials).join('; '))}</dd></div></dl>${chips(tub.applications, 4)}${docs(tub)}`)}
+      ${card(hos, 's2-card-wide s2-card-flip', `${hoseTable}<p class="s2-fine">${esc(hoseNote.join('. '))}.</p>${chips(hos.applications, 4)}${docs(hos)}`, '/images/cards/synsil-hoses.webp')}
+      ${card(gsk, '', `<dl class="s2-spec"><div><dt>Types</dt><dd>${esc((gsk.items || []).join(' · '))}</dd></div><div><dt>Working range</dt><dd>${esc((clean(gsk.options).find((o) => /°C/.test(o)) || '').replace('Working range ', ''))}</dd></div><div><dt>Material</dt><dd>${esc(clean(gsk.materials).join(' ').replace('silicone Other', 'silicone. Other'))}</dd></div></dl>${chips(gsk.applications, 3)}${docs(gsk)}`, '/images/cards/gaskets-set.webp')}
+      ${card(cus, '', `<dl class="s2-spec"><div><dt>Hose assemblies</dt><dd>${esc(cus.hose.list.slice(1, 5).join('. '))}.</dd></div><div><dt>Molded products</dt><dd>${esc(cus.molded.text.split('. ')[0])}.</dd></div></dl>${chips(cus.applications, 3)}${docs(cus)}`)}
+    </div>
+    ${synsilSec.pump ? pumpPanel(synsilSec.pump) : ''}
+    <div class="s2-made" data-reveal>
+      <div class="s2-made-head"><p class="s2-kicker">Made and packed in our cleanroom</p><h3>Where SynSil™ is made</h3></div>
+      <ul class="team-strip" aria-label="SynSil™ production">${(synsilSec.photos || []).map((ph) => `<li>${photoFig(ph, 'pfig-team', '(max-width: 600px) 92vw, (max-width: 1000px) 45vw, 320px')}</li>`).join('')}</ul>
+    </div>
+    <details class="s2-more"><summary><span>Specification sheets</span><span class="s2-more-i" aria-hidden="true"></span></summary><div class="spec-cards">${synsilSpecs.map(specCard).join('')}</div></details>
+    <details class="s2-more"><summary><span>Documentation and compliance</span><span class="s2-more-i" aria-hidden="true"></span></summary>
+      <div class="s2-docs">${[tub, hos, gsk, cus].map((p) => `<div><h4>${esc(p.title)}</h4><ul>${clean(p.documentation).map((d) => `<li>${esc(d)}</li>`).join('')}</ul></div>`).join('')}</div>
+      <p class="s2-fine">Compliance statements apply to specific materials and products. Ask us which documents cover the product you are considering.</p>
+    </details>
+  </div>
+</section>`;
+};
+
+const saniChapter = () => `<section class="s2-ch s2-sani" id="section-b" aria-labelledby="section-b-h">
+  <div class="wrap">
+    <header class="s2-ch-head" data-reveal>
+      <p class="s2-letter" aria-hidden="true">B</p>
+      <div><p class="s2-kicker">Section B · ${esc(sections[1].kicker)}</p><h2 id="section-b-h">${esc(sani.name)}<span class="s2-h-sub">Single-use bioprocessing technologies</span></h2></div>
+      <div class="s2-ch-intro"><p class="s2-partner"><span class="s2-partner-k">Partner range</span>Made by SaniSure, USA. Distributed and supported in India by Synergy Mechanics.</p><p class="s2-lead-dark">${esc(sections[1].short)}</p>${paras(sani.about)}<div class="actions"><a class="btn" href="/solutions/sanisure-usa/">See the SaniSure range</a>${extLink(sani.website, 'btn btn-ghost')}</div></div>
+    </header>
+    ${flowDiagram()}
+    <ul class="s2-sani-grid">${saniItems.map((c) => `<li class="s2-mini"><a class="pframe" href="${c.url}" tabindex="-1" aria-hidden="true">${s2Img(c.image, '', '(max-width: 600px) 46vw, 300px')}</a><div class="s2-mini-body"><h3><a href="${c.url}">${esc(c.menu)}</a></h3><p>${esc(c.lead)}</p><div class="s2-actions"><a class="s2-enq nojs-only" href="/contact/?product=${esc(c.enq)}">Enquire</a>${enqBtn(c.enq, 's2-enq')}</div></div></li>`).join('')}</ul>
+    <details class="s2-more"><summary><span>${esc(saniTubing.spec.title)}: specifications</span><span class="s2-more-i" aria-hidden="true"></span></summary><div class="spec-cards">${specCard(saniTubing.spec)}</div></details>
+  </div>
+</section>`;
+
+const araiChapter = () => {
+  const facts = [['2004', 'Representing Arai in India'], ['90–95%', 'Of pump parts made in India'], ['API 610', 'Design standard'], ['Dombivli', 'Our factory, near Mumbai']];
+  return `<section class="s2-ch s2-arai on-dark" id="section-c" aria-labelledby="section-c-h">
+  <div class="wrap">
+    <header class="s2-ch-head" data-reveal>
+      <p class="s2-letter" aria-hidden="true">C</p>
+      <div><p class="s2-kicker">Section C · Specialised pumping</p><h2 id="section-c-h">${esc(sections[2].name)}<span class="s2-h-sub">Engineered with Arai, Japan</span></h2></div>
+      <div class="s2-ch-intro"><p class="s2-lead-dark">${esc(arai.short)}</p>${paras([arai.about.text[0], arai.partnership.text[0]])}<div class="actions"><a class="btn" href="/solutions/arai-pumps/">See the ARAI range</a><a class="btn btn-ghost" href="/contact/?product=arai-pumps">Ask about ARAI pumps</a></div></div>
+    </header>
+    <ul class="s2-facts">${facts.map(([a, b]) => `<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('')}</ul>
+    <div class="s2-arai-grid">
+      <figure class="s2-arai-fig">${s2Img(arai.about.image.src, arai.about.image.alt, '(max-width: 900px) 92vw, 520px')}<figcaption>${esc(arai.range.heading)} under API 610</figcaption>
+        <table class="s2-table s2-table-dark"><caption class="sr-only">ARAI product range by API 610 category</caption><tbody>${arai.range.rows.map(([a, b]) => `<tr><th scope="row">${esc(a)}</th><td>${esc(b)}</td></tr>`).join('')}</tbody></table>
+      </figure>
+      <ul class="s2-pumps">${araiItems.map((c) => `<li class="s2-pump"><a class="s2-pump-img" href="${c.url}" tabindex="-1" aria-hidden="true">${s2Img(c.image, '', '(max-width: 600px) 30vw, 160px')}</a><div><p class="s2-env">${esc(araiEnvelope[c.id] || '')}</p><h3><a href="${c.url}">${esc(c.menu)}</a></h3><p>${esc(c.lead)}</p>${enqBtn(c.enq, 's2-enq s2-enq-dark')}</div></li>`).join('')}</ul>
+    </div>
+  </div>
+</section>`;
+};
+
+const customSpec = () => {
+  const c = home.custom;
+  return `<section class="s2-custom" id="custom-spec" aria-labelledby="custom-spec-h">
+  <div class="wrap s2-custom-grid">
+    <div data-reveal>
+      <p class="s2-kicker">${esc(c.kicker)}</p>
+      <h2 id="custom-spec-h">${esc(c.heading)}</h2>
+      <p class="s2-lead-dark">${esc(c.text)}</p>
+      <ol class="s2-steps">${c.steps.map((x, i) => `<li><span>0${i + 1}</span><b>${esc(x)}</b></li>`).join('')}</ol>
+      <ul class="s2-chips s2-chips-lg">${c.chips.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+      <p class="s2-fine">${esc(c.note)}</p>
+    </div>
+    <div class="s2-builder" data-builder>
+      <p class="s2-kicker">Sketch your tubing</p>
+      <svg class="bld-svg" viewBox="0 0 520 260" role="img" aria-label="Drawing of the tubing size you set"><g data-bld-draw></g></svg>
+      <div class="bld-fields">
+        <label>Inside diameter <output data-bld-out="id">8 mm</output><input type="range" min="3" max="25" step="0.5" value="8" data-bld="id"></label>
+        <label>Wall thickness <output data-bld-out="wall">2 mm</output><input type="range" min="1" max="6" step="0.5" value="2" data-bld="wall"></label>
+        <label>Cut length <output data-bld-out="len">1 m</output><input type="range" min="0.1" max="30" step="0.1" value="1" data-bld="len"></label>
+      </div>
+      <p class="bld-sum" data-bld-sum aria-live="polite"></p>
+      <div class="s2-cta"><p><b>Have a specific requirement?</b> Let's engineer the right solution.</p><a class="btn" href="#enquire" data-bld-use>Discuss your project</a></div>
+    </div>
+  </div>
+</section>`;
+};
+
+const enquireSection = () => `<section class="s2-enquire on-dark" id="enquire" aria-labelledby="enquire-h">
+  <div class="wrap s2-enq-grid">
+    <div class="s2-enq-copy">
+      <p class="s2-kicker">Enquiry</p>
+      <h2 id="enquire-h">${esc(home.cta.heading)}</h2>
+      <p class="s2-lead">${esc(home.cta.text)}</p>
+      <dl class="s2-contact">
+        <div><dt>Email</dt><dd><a href="mailto:${site.contact.email}">${esc(site.contact.email)}</a></dd></div>
+        <div><dt>Phone</dt><dd>${site.contact.phones.map((p) => `<a href="tel:${p.tel}">${esc(p.label)}</a>`).join('<br>')}</dd></div>
+        <div><dt>${esc(site.contact.head.name)}</dt><dd><a href="${s2Map(site.contact.head.lines)}" rel="noopener">${site.contact.head.lines.map(esc).join(', ')}</a></dd></div>
+        <div><dt>${esc(site.contact.factory.name)}</dt><dd><a href="${s2Map(site.contact.factory.lines)}" rel="noopener">${site.contact.factory.lines.map(esc).join(', ')}</a></dd></div>
+      </dl>
+    </div>
+    <div class="s2-enq-form">${enquiryForm({ cls: 'form-dark' })}</div>
+  </div>
+</section>`;
+
 add('/solutions/', layout({
   path: '/solutions/',
   title: sol.title,
   description: sol.metaDescription,
   current: '/solutions/',
   body: `
-<section class="page-head">
-  <div class="wrap">
-    <h1>${esc(sol.title)}</h1>
-    <p class="lead">${esc(sol.lead)}</p>
-    <nav class="sec-jump" aria-label="Sections">${sections.map((x) => `<a href="#${x.id}"><span>Section ${x.letter}</span>${esc(x.name)}</a>`).join('')}</nav>
-  </div>
-</section>
-<div class="sol">
-  <section class="sol-sec section" id="${synsilSec.id}" aria-labelledby="${synsilSec.id}-h">
-    <div class="wrap">
-      <div class="sec-head"><p class="kicker">Section ${synsilSec.letter}</p><h2 id="${synsilSec.id}-h">${esc(synsilSec.name)}</h2><p class="lead">${esc(synsilSec.short)}</p></div>
-      <div class="sol-about">${paras(synsilSec.about)}</div>
-      <ul class="sec-items">${synsilItems.map(secCard).join('')}</ul>
-      ${synsilSec.pump ? pumpPanel(synsilSec.pump) : ''}
-      <ul class="team-strip" aria-label="SynSil™ production">${(synsilSec.photos || []).map((ph) => `<li>${photoFig(ph, 'pfig-team', '(max-width: 600px) 92vw, (max-width: 1000px) 45vw, 320px')}</li>`).join('')}</ul>
-      <div class="spec-cards">${synsilSpecs.map(specCard).join('')}</div>
-    </div>
-  </section>
-
-  <section class="sol-sec section" id="section-b" aria-labelledby="section-b-h">
-    <div class="wrap">
-      <div class="sec-head"><p class="kicker">Section B</p><h2 id="section-b-h">${esc(sani.name)}</h2><p class="lead">${esc(sections[1].short)}</p></div>
-      <div class="sol-about">${paras(sani.about)}<div class="actions"><a class="btn" href="/solutions/sanisure-usa/">See the SaniSure range</a>${extLink(sani.website, 'btn btn-ghost')}</div></div>
-      <ul class="sec-items sec-items-3">${saniItems.map(secCard).join('')}</ul>
-      <div class="spec-cards">${specCard(saniTubing.spec)}</div>
-    </div>
-  </section>
-
-  <section class="sol-sec section" id="section-c" aria-labelledby="section-c-h">
-    <div class="wrap">
-      <div class="sec-head"><p class="kicker">Section C</p><h2 id="section-c-h">${esc(sections[2].name)}</h2><p class="lead">${esc(arai.short)}</p></div>
-      <div class="sol-about">${paras([arai.about.text[0], arai.partnership.text[0]])}<div class="actions"><a class="btn" href="/solutions/arai-pumps/">See the ARAI range</a><a class="btn btn-ghost" href="/contact/?product=arai-pumps">Ask about ARAI pumps</a></div></div>
-      <ul class="sec-items sec-items-3">${araiItems.map(secCard).join('')}</ul>
-    </div>
-  </section>
-  <div class="wrap"><p class="brand-note">Looking for something that is not listed? <a href="/contact/">Contact us</a>.</p></div>
+${solHero()}
+<div class="s2">
+${synsilChapter()}
+${saniChapter()}
+${araiChapter()}
+<div class="wrap"><p class="brand-note">Looking for something that is not listed? <a href="#enquire">Ask us</a>. The portfolio is wider than any one page.</p></div>
 </div>
 ${pendingBlock(brandData.pending)}
-${customSection(true)}
-${cta(home.cta)}`
+${customSpec()}
+${enquireSection()}`
 }));
 
 // ARAI: one page for Section C
@@ -881,34 +1157,7 @@ add('/contact/', layout({
 <section class="wrap" style="padding-bottom:var(--section)">
   <div class="contact-grid">
     <div>
-      <div id="form-ok" class="status status-ok" role="status" tabindex="-1" hidden>
-        <h2>Enquiry sent</h2>
-        <p>Thank you. Your message has been delivered to our team, and we will reply to the email address you gave.</p>
-      </div>
-      <div id="form-error" class="status status-error" role="alert" tabindex="-1" hidden>
-        <h2>Enquiry not sent</h2>
-        <p></p>
-      </div>
-      <form id="inquiry-form" class="form" method="post" action="${site.formEndpoint}" novalidate data-fallback="${esc(fallbackText)}">
-        <div class="form-row">
-          <div class="field"><label for="f-name">Full name <span class="hint">(required)</span></label><input id="f-name" name="name" type="text" autocomplete="name" required maxlength="120"><p class="error" id="f-name-error" hidden></p></div>
-          <div class="field"><label for="f-company">Company</label><input id="f-company" name="company" type="text" autocomplete="organization" maxlength="160"></div>
-        </div>
-        <div class="form-row">
-          <div class="field"><label for="f-email">Email <span class="hint">(required)</span></label><input id="f-email" name="email" type="email" autocomplete="email" required maxlength="200"><p class="error" id="f-email-error" hidden></p></div>
-          <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="40"></div>
-        </div>
-        <fieldset id="enquiry-list" class="enq-box" data-titles="${esc(JSON.stringify(enqTitles))}" hidden>
-          <legend>Products in your enquiry</legend>
-          <ul data-enq-items></ul>
-          <p class="enq-box-foot"><a href="/solutions/">Add more products</a> <button type="button" class="linklike" data-enq-clear>Clear list</button></p>
-        </fieldset>
-        <div class="field"><label for="f-interest">What are you interested in?</label><select id="f-interest" name="interest"><option value="">Choose one (optional)</option>${interestOptions}</select></div>
-        <div class="field"><label for="f-message">Your message <span class="hint">(required). Include the application, fluid and quantities if you can.</span></label><textarea id="f-message" name="message" required maxlength="5000"></textarea><p class="error" id="f-message-error" hidden></p></div>
-        <div class="hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="hp_field" tabindex="-1" autocomplete="off"></label></div>
-        ${site.turnstileSiteKey ? `<div class="cf-turnstile" data-sitekey="${esc(site.turnstileSiteKey)}"></div>` : ''}
-        <div><button class="btn" type="submit">Send enquiry</button></div>
-      </form>
+${enquiryForm()}
     </div>
     <aside class="details" aria-label="Contact details">
       <h2>Email</h2>
