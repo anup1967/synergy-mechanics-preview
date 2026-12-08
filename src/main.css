@@ -3635,3 +3635,13 @@ html.js .tube-step.is-on { opacity: 1; }
 @media (max-width: 900px) { .s2-hero .bg-s2::after { background: linear-gradient(180deg, rgba(11,31,49,.55) 0%, rgba(11,31,49,.7) 40%, rgba(11,31,49,.95) 70%) !important; } }
 .s2-hero .bg-s2 video, .s2-hero .bg-s2 video.is-ready { opacity: .42 !important; }
 @media (max-width: 900px) { .s2-hero .bg-s2::after { background: linear-gradient(180deg, rgba(11,31,49,.72) 0%, rgba(11,31,49,.8) 45%, rgba(11,31,49,.95) 75%) !important; } }
+/* Scrolled header: a little taller so it does not feel cramped */
+@media (min-width: 1001px) {
+  .site-header.is-scrolled .header-row { min-height: 5rem !important; }
+  .site-header.is-scrolled .brand .logo-svg { height: 4.3rem !important; }
+}
+@media (min-width: 1001px) and (max-width: 1240px) { .site-header.is-scrolled .brand .logo-svg { height: 3.9rem !important; } }
+@media (max-width: 1000px) {
+  .site-header.is-scrolled .header-row { min-height: 4.6rem !important; }
+  .site-header.is-scrolled .brand .logo-svg { height: 3.7rem !important; }
+}
