@@ -80,7 +80,7 @@ function layout({ path, title, description, body, noindex = false, ogTitle, extr
   const fullTitle = path === '/' ? `${site.name} | ${site.tagline}` : `${title} | ${site.name}`;
   const robots = PREVIEW || noindex ? '<meta name="robots" content="noindex,nofollow">' : '';
   // Solutions mega-menu: sections (left) · products of the active section (middle) · preview (right)
-  const mmItem = (c) => `<li><a class="mm-item" href="${c.url}" data-pv-img="${c.image.replace(/\.webp$/, '-480.webp')}" data-pv-line="${esc(c.lead)}"><b>${esc(c.menu)}</b></a></li>`;
+  const mmItem = (c) => `<li><a class="mm-item" href="${c.url}" data-pv-img="${ver(c.image.replace(/\.webp$/, '-480.webp'))}" data-pv-line="${esc(c.lead)}"><b>${esc(c.menu)}</b></a></li>`;
   const mmPanel = (sec, i) => {
     const its = sectionItems(sec);
     return `<div class="mm-panel${i === 0 ? ' is-active' : ''}" id="mm-p-${sec.id}" data-panel="${sec.id}" role="region" aria-label="${esc(sec.name)}"${i === 0 ? '' : ' hidden'}>
@@ -93,7 +93,7 @@ function layout({ path, title, description, body, noindex = false, ogTitle, extr
         <div class="mm-inner">
           <ul class="mm-secs">${sections.map((sec, i) => `<li><a class="mm-sec${i === 0 ? ' is-active' : ''}" href="/solutions/#${sec.id}" data-sec="${sec.id}" aria-controls="mm-p-${sec.id}"${i === 0 ? ' aria-current="true"' : ''}><span class="mm-letter">Section ${sec.letter}</span><b>${esc(sec.name)}</b><small>${esc(sec.kicker || '')}</small></a><button class="mm-acc" type="button" aria-expanded="false" aria-controls="mm-p-${sec.id}" aria-label="Show ${esc(sec.name)} products"><span aria-hidden="true"></span></button></li>`).join('')}<li class="mm-allsol"><a href="/solutions/">All solutions <span aria-hidden="true">→</span></a></li></ul>
           <div class="mm-panels">${sections.map(mmPanel).join('')}</div>
-          <div class="mm-preview" aria-hidden="true"><div class="mm-pv-frame pframe"><img alt="" src="${synsilItems[0].image.replace(/\.webp$/, '-480.webp')}" width="480" height="360" decoding="async"></div><p class="mm-pv-title">${esc(synsilItems[0].menu)}</p><p class="mm-pv-line">${esc(synsilItems[0].lead)}</p></div>
+          <div class="mm-preview" aria-hidden="true"><div class="mm-pv-frame pframe"><img alt="" src="${ver(synsilItems[0].image.replace(/\.webp$/, '-480.webp'))}" width="480" height="360" decoding="async"></div><p class="mm-pv-title">${esc(synsilItems[0].menu)}</p><p class="mm-pv-line">${esc(synsilItems[0].lead)}</p></div>
         </div>
       </div>`;
   const nav = site.nav
@@ -252,6 +252,17 @@ const webpWidth = (src) => {
   } catch (e) { /* not a webp on disk */ }
   return 1200;
 };
+// Content hash in the URL, so a replaced picture is never served from a stale browser cache
+const verCache = new Map();
+const ver = (src) => {
+  if (!src || !src.startsWith('/images/')) return src;
+  if (!verCache.has(src)) {
+    let h = '';
+    try { h = createHash('md5').update(readFileSync(diskPath(src))).digest('hex').slice(0, 8); } catch (e) { /* missing file */ }
+    verCache.set(src, h ? `${src}?v=${h}` : src);
+  }
+  return verCache.get(src);
+};
 const imgAttrs = (src, sizes) => {
   const m = /^(.*)\.webp$/.exec(src || '');
   if (m) {
@@ -259,11 +270,11 @@ const imgAttrs = (src, sizes) => {
       const small = `${m[1]}-${w}.webp`;
       if (existsSync(diskPath(small))) {
         const full = webpWidth(src);
-        return `src="${esc(src)}" srcset="${esc(small)} ${w}w, ${esc(src)} ${full}w" sizes="${sizes}"`;
+        return `src="${esc(ver(src))}" srcset="${esc(ver(small))} ${w}w, ${esc(ver(src))} ${full}w" sizes="${sizes}"`;
       }
     }
   }
-  return `src="${esc(src)}"`;
+  return `src="${esc(ver(src))}"`;
 };
 const productPhoto = (p) => `
 <figure class="pframe pframe-hero"><img ${imgAttrs(p.card, '(max-width: 1000px) 92vw, 560px')} alt="${esc(p.title)}" loading="eager" decoding="async" fetchpriority="high"><figcaption class="sr-only">Photograph of ${esc(p.title)}</figcaption></figure>`;
@@ -393,7 +404,7 @@ const statsBand = () => `<section class="stats" aria-label="Synergy Mechanics at
 const clientLogo = (c) => { for (const ext of ['svg', 'png', 'webp', 'jpg']) if (existsSync(join(ROOT, `public/images/clients/${c.file}.${ext}`))) return `/images/clients/${c.file}.${ext}`; return ''; };
 const trustedSection = () => { const t = home.trusted; const list = t.names.map((c) => ({ name: c.name, src: clientLogo(c) }));
   return `<section class="trusted section" aria-labelledby="trusted-h"><div class="wrap"><div class="sec-head"><p class="kicker">Our customers</p><h2 id="trusted-h">${esc(t.heading)}</h2></div>
-  ${(() => { const tile = (c, dup) => { const d = c.src && c.src.endsWith('.png') ? pngSize(join(ROOT, 'public', c.src)) : null; return `<li class="${c.src ? 'has-logo' : 'logo-text'}"${dup ? ' aria-hidden="true"' : ''}>${c.src ? `<img src="${c.src}" alt="${dup ? '' : esc(c.name)}"${d ? ` width="${d[0]}" height="${d[1]}" style="--lh:${Math.round(Math.min(56, Math.max(30, 44 * Math.pow(2.2 / (d[0] / d[1]), 0.4))))}px"` : ''} loading="lazy" decoding="async">` : `<span>${esc(c.name)}</span>`}</li>`; };
+  ${(() => { const tile = (c, dup) => { const d = c.src && c.src.endsWith('.png') ? pngSize(join(ROOT, 'public', c.src)) : null; return `<li class="${c.src ? 'has-logo' : 'logo-text'}"${dup ? ' aria-hidden="true"' : ''}>${c.src ? `<img src="${ver(c.src)}" alt="${dup ? '' : esc(c.name)}"${d ? ` width="${d[0]}" height="${d[1]}" style="--lh:${Math.round(Math.min(56, Math.max(30, 44 * Math.pow(2.2 / (d[0] / d[1]), 0.4))))}px"` : ''} loading="lazy" decoding="async">` : `<span>${esc(c.name)}</span>`}</li>`; };
     return `<div class="logo-marquee"><ul class="logos logos-track" aria-label="Our customers">${list.map((c) => tile(c, false)).join('')}${list.map((c) => tile(c, true)).join('')}</ul></div>`; })()}</div></section>`; };
 function pngSize(f) { const b = readFileSync(f); return [b.readUInt32BE(16), b.readUInt32BE(20)]; }
 const missionVision = () => `<div class="mv"><article><h3>${esc(home.mission.title)}</h3><p>${esc(home.mission.text)}</p></article><article><h3>${esc(home.vision.title)}</h3><p>${esc(home.vision.text)}</p></article></div>`;
