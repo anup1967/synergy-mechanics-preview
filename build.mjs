@@ -74,6 +74,8 @@ const pendingIn = (sections) => sections.flatMap((s) => (s.items || []).filter(i
 const url = (path) => `${site.domain}${path}`;
 const phonesText = site.contact.phones.map((p) => `${p.label} (${p.name})`).join(' or ');
 /* A phone link with the person's name in front: "Joachim Fernandez: +91 …" */
+const liIcon = '<svg class="li-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>';
+const liLink = (label = 'LinkedIn') => `<a class="li-link" href="${site.social.linkedin}" target="_blank" rel="noopener noreferrer">${liIcon}<span>${label}</span><span class="sr-only"> (opens in a new tab)</span></a>`;
 const phoneLink = (p) => `<span class="ph-name">${esc(p.name)}</span> <a href="tel:${p.tel}">${esc(p.label)}</a>`;
 const fallbackText = `email ${site.contact.email} or call ${phonesText}.`;
 
@@ -200,6 +202,7 @@ ${body}
         <ul style="margin-top:.75rem">
           ${site.contact.phones.map((p) => `<li>${phoneLink(p)}</li>`).join('')}
           <li><a href="mailto:${site.contact.email}">${esc(site.contact.email)}</a></li>
+          <li>${liLink('Follow us on LinkedIn')}</li>
         </ul>
       </div>
     </div>
@@ -441,6 +444,7 @@ const orgLd = () => ({
         { '@type': 'Place', name: 'Factory', address: addr(site.contact.factory.lines, 'Dombivli (East)', '421203') },
       ],
       areaServed: 'IN',
+      sameAs: [site.social.linkedin],
       contactPoint: [{ '@type': 'ContactPoint', contactType: 'sales', email: site.contact.email, telephone: site.contact.phones[0].tel, areaServed: 'IN' }],
     },
     { '@type': 'WebSite', '@id': `${site.domain}/#website`, url: site.domain, name: site.name, publisher: { '@id': `${site.domain}/#organization` }, inLanguage: 'en-IN' },
@@ -1194,6 +1198,10 @@ ${enquiryForm()}
       <p><a href="mailto:${site.contact.email}">${esc(site.contact.email)}</a></p>
       <h2>Phone</h2>
       <p>${site.contact.phones.map(phoneLink).join('<br>')}</p>
+      <h2>LinkedIn</h2>
+      <p>${liLink('Synergy Mechanics Private Limited')}</p>
+      <h2>Quotations</h2>
+      <p>Valid for 30 days. Freight and packaging extra. <a href="/terms/#quotations">Quotation terms</a></p>
       <h2>${esc(site.contact.head.name)}</h2>
       <address>${site.contact.head.lines.map(esc).join('<br>')}</address>
       <p><a href="${mapQ(site.contact.head.lines)}" rel="noopener">Open head office in Google Maps</a></p>
@@ -1288,7 +1296,7 @@ add('/search/', layout({
 
 // Legal pages (content/pages.json: privacy and terms; facts from the company's requirements, Dec 2026)
 const pc = site.privacyContact;
-const legalSection = (sec) => `<section class="legal-sec"><h2>${esc(sec.heading)}</h2>${(sec.paragraphs || []).map((x) => `<p>${esc(x)}</p>`).join('')}${sec.list ? `<ul>${sec.list.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${(sec.after || []).map((x) => `<p>${esc(x)}</p>`).join('')}${sec.contact ? `<address class="legal-contact"><strong>${esc(pc.name)}</strong>, ${esc(pc.role)}<br>${esc(site.legalName.text)}<br>${site.contact.head.lines.map(esc).join('<br>')}<br>Email: <a href="mailto:${pc.email}">${esc(pc.email)}</a></address>` : ''}${sec.email ? `<p><a href="mailto:${site.contact.email}">${esc(site.contact.email)}</a></p>` : ''}</section>`;
+const legalSection = (sec) => `<section class="legal-sec"${sec.id ? ` id="${sec.id}"` : ''}><h2>${esc(sec.heading)}</h2>${(sec.paragraphs || []).map((x) => `<p>${esc(x)}</p>`).join('')}${sec.list ? `<${sec.ordered ? 'ol' : 'ul'}>${sec.list.map((x) => `<li>${esc(x)}</li>`).join('')}</${sec.ordered ? 'ol' : 'ul'}>` : ''}${(sec.after || []).map((x) => `<p>${esc(x)}</p>`).join('')}${sec.contact ? `<address class="legal-contact"><strong>${esc(pc.name)}</strong>, ${esc(pc.role)}<br>${esc(site.legalName.text)}<br>${site.contact.head.lines.map(esc).join('<br>')}<br>Email: <a href="mailto:${pc.email}">${esc(pc.email)}</a></address>` : ''}${sec.email ? `<p><a href="mailto:${site.contact.email}">${esc(site.contact.email)}</a></p>` : ''}</section>`;
 for (const key of ['privacy', 'terms']) {
   const l = pages[key];
   const other = key === 'privacy' ? { href: '/terms/', label: 'Terms and conditions' } : { href: '/privacy/', label: 'Privacy policy' };

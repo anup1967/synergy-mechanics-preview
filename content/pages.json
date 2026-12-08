@@ -317,7 +317,7 @@
   },
   "terms": {
     "title": "Terms and conditions",
-    "metaDescription": "Terms and conditions for using the Synergy Mechanics Private Limited website. Governed by the laws of India, with the courts at Thane.",
+    "metaDescription": "Terms and conditions for the Synergy Mechanics Private Limited website, including our quotation terms. Governed by the laws of India, with the courts at Thane.",
     "updated": "9 December 2026",
     "intro": "These terms apply to your use of www.synergymechanics.com, the website of Synergy Mechanics Private Limited (\"we\", \"us\"). By using the website you accept them.",
     "sections": [
@@ -328,9 +328,20 @@
         ]
       },
       {
-        "heading": "Quotations and orders",
+        "id": "quotations",
+        "heading": "Quotation terms",
         "paragraphs": [
-          "These terms cover the website only. Quotations, orders, supply, warranty and returns are governed by what is agreed in the quotation or contract for each order."
+          "Our quotations are given on these terms:"
+        ],
+        "ordered": true,
+        "list": [
+          "Quotations are valid for 30 days.",
+          "Freight charges are extra, at actuals.",
+          "Packaging and forwarding is extra, at 0% to 3%.",
+          "Quotations include GST, except for custom assemblies and molded products."
+        ],
+        "after": [
+          "These website terms do not cover supply, warranty or returns. Those are governed by what is agreed for each order."
         ]
       },
       {
