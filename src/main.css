@@ -3723,3 +3723,13 @@ html.js .tube-step.is-on { opacity: 1; }
 .legal-sec ol { padding-left: 1.4rem; margin: .5rem 0; }
 .legal-sec ol li + li { margin-top: .4rem; }
 .site-footer ul li a.li-link, .details a.li-link { display: inline-flex !important; align-items: center; gap: .45rem; }
+
+/* Logo: no glow or halo behind it, anywhere */
+.brand, .site-header .brand, .brand .logo-svg, .logo-svg, .logo-svg .rings, .footer-logo, .footer-logo-svg { filter: none !important; }
+/* Background videos: once the video plays, the still poster behind it is hidden, so the two never show through each other */
+.bg-video::before { transition: opacity 1s ease; }
+.bg-video.has-video::before { opacity: 0; }
+/* Solutions hero: one continuous clip (no cross-fades), shown fully opaque under the same overlay */
+.s2-hero .bg-s2 video, .s2-hero .bg-s2 video.is-ready { opacity: 1 !important; }
+.s2-hero .bg-s2::after { background: linear-gradient(rgba(11,31,49,.28), rgba(11,31,49,.28)), linear-gradient(90deg, rgba(11,31,49,.94) 0%, rgba(11,31,49,.8) 42%, rgba(11,31,49,.55) 75%, rgba(11,31,49,.7) 100%), linear-gradient(180deg, rgba(11,31,49,.35) 0%, rgba(11,31,49,0) 30%, rgba(11,31,49,.85) 100%) !important; }
+@media (max-width: 900px) { .s2-hero .bg-s2::after { background: linear-gradient(180deg, rgba(11,31,49,.72) 0%, rgba(11,31,49,.8) 45%, rgba(11,31,49,.95) 75%) !important; } }

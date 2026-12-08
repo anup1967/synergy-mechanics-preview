@@ -697,7 +697,7 @@ const solHero = () => {
   const counts = { A: synsilItems.length, B: saniItems.length, C: araiItems.length };
   const doorImg = { A: '/images/cards/synsil-hoses.webp', B: '/images/cards/sanisure-one2fill.webp', C: '/images/arai/molten-sulphur.webp' };
   const doorKick = { A: 'Our own range', B: 'Partner range', C: 'Specialised pumps' };
-  return `<section class="s2-hero on-dark" aria-labelledby="s2-h">${bgVideo('material', 'bg-s2')}
+  return `<section class="s2-hero on-dark" aria-labelledby="s2-h">${bgVideo('flow', 'bg-s2')}
   <svg class="s2-lines" viewBox="0 0 1440 760" preserveAspectRatio="none" aria-hidden="true" focusable="false">
     <path d="M-40 520 C 260 420, 420 640, 720 520 S 1180 360, 1500 460"/><path d="M-40 600 C 300 520, 460 700, 760 600 S 1200 470, 1500 560"/><path d="M-40 440 C 220 360, 420 540, 700 440 S 1160 280, 1500 360"/>
   </svg>

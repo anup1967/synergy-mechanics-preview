@@ -366,7 +366,7 @@ var smRank = (function () {
       return d.src;
     }
     function fail(v) { if (v.parentNode) v.parentNode.classList.add('no-video'); }
-    function ready(v) { v.classList.add('is-ready'); if (v.parentNode) v.parentNode.classList.remove('no-video'); }
+    function ready(v) { v.classList.add('is-ready'); if (v.parentNode) { v.parentNode.classList.remove('no-video'); v.parentNode.classList.add('has-video'); } }
     /* If the first frame has not arrived in a few seconds, drop to the light version; if that
        also stalls, keep the still frame (it drifts slowly, so the section never looks broken). */
     function watch(v) {
