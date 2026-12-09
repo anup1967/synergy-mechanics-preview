@@ -3838,3 +3838,20 @@ html.js .tube-step:not(.is-on) { opacity: .18; }
 }
 /* Company name in the logo's lettering (Inter Display SemiBold, slanted), per client */
 .sm-name, h1 .sm-name, h2 .sm-name, h3 .sm-name { font-family: "Inter Display", "Inter", sans-serif !important; font-weight: 600 !important; font-style: italic !important; }
+
+/* ===== Website final changes (client notes, Dec 9) ===== */
+/* SYNERGY in capitals, in the logo's lettering */
+.sm-syn { text-transform: uppercase; letter-spacing: .01em; }
+/* SynSil™ always set the same way: Inter Display SemiBold, never re-cased */
+.ss { font-family: "Inter Display", "Inter", sans-serif !important; font-weight: 600; font-style: normal; text-transform: none !important; letter-spacing: 0 !important; }
+.kicker .ss, .s2-kicker .ss, .eyebrow .ss { letter-spacing: .02em !important; }
+/* Sizing tool link band between Sections A and B */
+.s2-sizing { background: linear-gradient(120deg, #0f2a44, #143a5e); color: #e8f5f7; padding: clamp(2.2rem, 5vw, 3.4rem) 0; }
+.s2-sizing-in { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem 3rem; flex-wrap: wrap; }
+.s2-sizing h2 { margin: .3rem 0 .5rem; font: 400 clamp(1.7rem, 3.2vw, 2.4rem)/1.15 var(--font-heading); color: #fff; }
+.s2-sizing p:not(.s2-kicker) { margin: 0; max-width: 36rem; color: rgba(232,245,247,.82); }
+.s2-sizing .s2-kicker { color: #7fe0e1; }
+/* Sizing tool page */
+.page-head + .s2 .s2-custom { margin-top: 0; }
+/* Customer names without a logo file: set as clean word tiles */
+.logos li.logo-text { font: 600 1.05rem/1.2 var(--font-display); color: var(--ink); letter-spacing: .01em; }

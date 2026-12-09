@@ -1,7 +1,7 @@
 {
   "slug": "gaskets-fittings",
-  "title": "Gaskets and fittings",
-  "short": "Gaskets and fittings",
+  "title": "Sanitary gaskets and fittings",
+  "short": "Sanitary gaskets and fittings",
   "art": "fittings",
   "metaDescription": "SynSil sanitary collared TC gaskets, O-rings and silicone washers in platinum-cured silicone. Other materials available on enquiry.",
   "lead": "Sanitary collared TC gaskets, O-rings and silicone washers in platinum-cured silicone.",
@@ -43,10 +43,10 @@
     "Quantity",
     "Documentation your quality team needs"
   ],
-  "menuLabel": "Gaskets & Fittings",
+  "menuLabel": "Sanitary Gaskets & Fittings",
   "cat": "fittings",
   "spec": {
-    "title": "Gaskets and fittings",
+    "title": "Sanitary gaskets and fittings",
     "intro": "Sanitary gaskets and O-rings with lot certification to support compliance.",
     "list": [
       "Sanitary collared TC gaskets",
@@ -64,9 +64,14 @@
   ],
   "extraCard": [
     {
-      "src": "/images/cards/gaskets-set.webp",
-      "alt": "SynSil silicone gaskets and O-rings in assorted sizes",
-      "caption": "SynSil™ gaskets and O-rings in assorted sizes."
+      "src": "/images/cards/o-rings.webp",
+      "alt": "Silicone O-rings in assorted sizes, with two O-rings in another material",
+      "caption": "O-rings in silicone and other materials."
+    },
+    {
+      "src": "/images/cards/washers.webp",
+      "alt": "Translucent sanitary silicone washers",
+      "caption": "Sanitary silicone washers."
     },
     {
       "src": "/images/cards/fittings-set.webp",

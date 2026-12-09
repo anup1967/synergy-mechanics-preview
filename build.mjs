@@ -72,11 +72,11 @@ const clean = (arr) => (arr || []).filter((i) => !isPending(i)).map(textOf);
 const pendingIn = (sections) => sections.flatMap((s) => (s.items || []).filter(isPending));
 
 const url = (path) => `${site.domain}${path}`;
-const phonesText = site.contact.phones.map((p) => `${p.label} (${p.name})`).join(' or ');
+const phonesText = site.contact.phones.map((p) => p.name ? `${p.label} (${p.name})` : p.label).join(' or ');
 /* A phone link with the person's name in front: "Joachim Fernandez: +91 …" */
 const liIcon = '<svg class="li-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>';
 const liLink = (label = 'LinkedIn') => `<a class="li-link" href="${site.social.linkedin}" target="_blank" rel="noopener noreferrer">${liIcon}<span>${label}</span><span class="sr-only"> (opens in a new tab)</span></a>`;
-const phoneLink = (p) => `<span class="ph-name">${esc(p.name)}</span> <a href="tel:${p.tel}">${esc(p.label)}</a>`;
+const phoneLink = (p) => `${p.name ? `<span class="ph-name">${esc(p.name)}</span> ` : ''}<a href="tel:${p.tel}">${esc(p.label)}</a>`;
 const fallbackText = `email ${site.contact.email} or call ${phonesText}.`;
 
 /* ---------- layout ---------- */
@@ -416,7 +416,7 @@ const trustedSection = () => { const t = home.trusted; const list = t.names.map(
 function pngSize(f) { const b = readFileSync(f); return [b.readUInt32BE(16), b.readUInt32BE(20)]; }
 const missionVision = () => `<div class="mv"><article><h3>${esc(home.mission.title)}</h3><p>${esc(home.mission.text)}</p></article><article><h3>${esc(home.vision.title)}</h3><p>${esc(home.vision.text)}</p></article></div>`;
 
-const enqTitles = Object.fromEntries(catalog.map((c) => [c.enq, c.title.replace(/[™®]/g, '')]));
+const enqTitles = Object.fromEntries(catalog.filter((c) => c.range !== 'arai').map((c) => [c.enq, c.title.replace(/[™®]/g, '')]));
 const enqBtn = (slug, cls = '') => `<button type="button" class="enq-btn js-only ${cls}" data-enq-add="${esc(slug)}" aria-pressed="false"><span class="enq-plus" aria-hidden="true">+</span><span class="enq-label">Add to enquiry</span></button>`;
 const faqSection = () => `<section class="faq section" id="faq" aria-labelledby="faq-h"><div class="wrap faq-grid">
   <div class="why-head" data-reveal><p class="kicker">FAQ</p><h2 id="faq-h">Questions, answered</h2><p class="lead">${esc(faq.intro)}</p></div>
@@ -530,9 +530,9 @@ ${productFinder()}
 </section>
 ${customSection()}
 ${whySection()}
-${homeInclusion()}
 ${aboutCompact()}
 ${faqSection()}
+${homeInclusion()}
 <section class="cta section">${bgVideo('coil', 'bg-cta')}<div class="wrap cta-row"><div><h2>${esc(home.cta.heading)}</h2><p>${esc(home.cta.text)}</p></div><div class="actions"><a class="btn" href="/contact/">${esc(home.cta.button)}</a></div></div></section>`
 }));
 
@@ -718,7 +718,7 @@ const solHero = () => {
   </div>
 </section>
 <nav class="s2-nav" aria-label="On this page" data-s2-nav>
-  <div class="wrap s2-nav-in">${[['section-a', 'A', 'SynSil'], ['section-b', 'B', 'SaniSure'], ['section-c', 'C', 'ARAI Pumps'], ['custom-spec', '', 'Custom orders'], ['enquire', '', 'Enquire']].map(([id, l, n]) => `<a href="#${id}" data-s2-link="${id}">${l ? `<span>${l}</span>` : ''}${esc(n)}</a>`).join('')}</div>
+  <div class="wrap s2-nav-in">${[['section-a', 'A', 'SynSil'], ['section-b', 'B', 'SaniSure'], ['section-c', 'C', 'ARAI Pumps'], ['sizing-tool', '', 'Sizing tool'], ['enquire', '', 'Enquire']].map(([id, l, n]) => `<a href="#${id}" data-s2-link="${id}">${l ? `<span>${l}</span>` : ''}${esc(n)}</a>`).join('')}</div>
   <span class="s2-progress" aria-hidden="true"><span data-s2-bar></span></span>
 </nav>`;
 };
@@ -801,12 +801,16 @@ const araiChapter = () => {
       <figure class="s2-arai-fig">${s2Img(arai.about.image.src, arai.about.image.alt, '(max-width: 900px) 92vw, 520px')}<figcaption>${esc(arai.range.heading)} under API 610</figcaption>
         <table class="s2-table s2-table-dark"><caption class="sr-only">ARAI product range by API 610 category</caption><tbody>${arai.range.rows.map(([a, b]) => `<tr><th scope="row">${esc(a)}</th><td>${esc(b)}</td></tr>`).join('')}</tbody></table>
       </figure>
-      <ul class="s2-pumps">${araiItems.map((c) => `<li class="s2-pump"><a class="s2-pump-img" href="${c.url}" tabindex="-1" aria-hidden="true">${s2Img(c.image, '', '(max-width: 600px) 30vw, 160px')}</a><div><p class="s2-env">${esc(araiEnvelope[c.id] || '')}</p><h3><a href="${c.url}">${esc(c.menu)}</a></h3><p>${esc(c.lead)}</p>${enqBtn(c.enq, 's2-enq s2-enq-dark')}</div></li>`).join('')}</ul>
+      <ul class="s2-pumps">${araiItems.map((c) => `<li class="s2-pump"><a class="s2-pump-img" href="${c.url}" tabindex="-1" aria-hidden="true">${s2Img(c.image, '', '(max-width: 600px) 30vw, 160px')}</a><div><p class="s2-env">${esc(araiEnvelope[c.id] || '')}</p><h3><a href="${c.url}">${esc(c.menu)}</a></h3><p>${esc(c.lead)}</p></div></li>`).join('')}</ul>
     </div>
   </div>
 </section>`;
 };
 
+const sizingLink = () => `<section class="s2-sizing" id="sizing-tool" aria-labelledby="sizing-h"><div class="wrap s2-sizing-in">
+  <div><p class="s2-kicker">Sizing tool</p><h2 id="sizing-h">Choose your tubing size using the tool</h2><p>Set the inside diameter, wall thickness and cut length, see the tubing drawn to scale, and send it to us with your enquiry.</p></div>
+  <a class="btn" href="/sizing-tool/">Open the sizing tool <span aria-hidden="true">→</span></a>
+</div></section>`;
 const customSpec = () => {
   const c = home.custom;
   return `<section class="s2-custom" id="custom-spec" aria-labelledby="custom-spec-h">
@@ -861,14 +865,25 @@ ${solHero()}
 <div class="s2">
 ${synsilChapter()}
 ${tubeInterlude()}
+${sizingLink()}
 ${saniChapter()}
 ${araiChapter()}
 <div class="wrap"><p class="brand-note">Looking for something that is not listed? <a href="#enquire">Ask us</a>. The portfolio is wider than any one page.</p></div>
 </div>
 ${pendingBlock(brandData.pending)}
-${customSpec()}
 ${enquireSection()}`
 }));
+add('/sizing-tool/', layout({
+  path: '/sizing-tool/',
+  title: 'Tubing sizing tool',
+  description: 'Choose your SynSil silicone tubing size: set the inside diameter, wall thickness and cut length, see it drawn to scale, and send it with your enquiry.',
+  current: '/solutions/',
+  body: `
+<section class="page-head"><div class="wrap"><p class="kicker">SynSil™ silicone tubing</p><h1>Choose your tubing size using the tool</h1><p class="lead">Set the inside diameter, wall thickness and cut length. The drawing updates as you go, and one click adds the size to your enquiry.</p></div></section>
+<div class="s2">${customSpec()}</div>
+${enquireSection()}`
+}));
+
 
 // ARAI: one page for Section C
 add('/solutions/arai-pumps/', layout({
@@ -882,7 +897,7 @@ add('/solutions/arai-pumps/', layout({
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/solutions/">Solutions</a> / <a href="/solutions/#section-c">Section C</a> / <span aria-current="page">${esc(arai.name)}</span></nav>
     <h1>${esc(arai.name)}</h1>
     <p class="lead">${esc(arai.lead)}</p>
-    <div class="actions"><a class="btn" href="/contact/?product=arai-pumps">${esc(site.ctaLabel)}</a><a class="btn btn-ghost" href="#applications">Special applications</a></div>
+    <div class="actions"><a class="btn" href="/contact/">${esc(site.ctaLabel)}</a><a class="btn btn-ghost" href="#applications">Special applications</a></div>
   </div>
 </section>
 <section class="section arai-intro">
@@ -895,7 +910,7 @@ add('/solutions/arai-pumps/', layout({
 <section class="section arai-apps" id="applications" aria-labelledby="apps-h">
   <div class="wrap">
     <div class="sec-head"><p class="kicker">Special applications</p><h2 id="apps-h">Pumps for demanding service</h2></div>
-    <ul class="arai-grid">${arai.items.map((i) => `<li class="arai-card" id="${i.id}"><div class="pframe"><img ${imgAttrs(i.card, '(max-width: 600px) 92vw, (max-width: 1000px) 45vw, 380px')} alt="${esc(i.alt)}" loading="lazy" decoding="async"></div><div class="arai-card-body"><h3>${esc(i.name)}</h3><p>${esc(i.tagline)}</p><div class="actions"><a class="btn nojs-only" href="/contact/?product=arai-${esc(i.id)}">Enquire</a>${enqBtn(`arai-${i.id}`, 'enq-solid')}</div></div></li>`).join('')}</ul>
+    <ul class="arai-grid">${arai.items.map((i) => `<li class="arai-card" id="${i.id}"><div class="pframe"><img ${imgAttrs(i.card, '(max-width: 600px) 92vw, (max-width: 1000px) 45vw, 380px')} alt="${esc(i.alt)}" loading="lazy" decoding="async"></div><div class="arai-card-body"><h3>${esc(i.name)}</h3><p>${esc(i.tagline)}</p></div></li>`).join('')}</ul>
   </div>
 </section>
 <section class="section on-dark arai-made" aria-labelledby="made-h">
@@ -1352,7 +1367,8 @@ function withTm(html) {
       }
       if (skip) return chunk;
       const t2 = chunk.replace(TM, '$1™').replace(REG, 'SaniSure®');
-      return plain ? t2 : t2.replace(/Synergy Mechanics™( Private Limited)?/g, (m, legal) => legal ? '<span class="sm-name sm-legal"><span class="sm-nw">Synergy Mechanics™</span> Private Limited</span>' : '<span class="sm-name">Synergy Mechanics™</span>');
+      const SMN = '<span class="sm-syn">Synergy</span> Mechanics™';
+      return plain ? t2 : t2.replace(/Synergy Mechanics™( Private Limited)?/g, (m, legal) => legal ? `<span class="sm-name sm-legal"><span class="sm-nw">${SMN}</span> Private Limited</span>` : `<span class="sm-name">${SMN}</span>`).replace(/SynSil™/g, '<span class="ss">SynSil™</span>');
     })
     .join('');
 }

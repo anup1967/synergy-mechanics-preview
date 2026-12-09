@@ -145,10 +145,6 @@
         "file": "biocon"
       },
       {
-        "name": "CN Water",
-        "file": "cn-water"
-      },
-      {
         "name": "Aurobindo",
         "file": "aurobindo"
       },
@@ -167,6 +163,18 @@
       {
         "name": "Kashiv Biosciences",
         "file": "kashiv"
+      },
+      {
+        "name": "Intas",
+        "file": "intas"
+      },
+      {
+        "name": "Lupin",
+        "file": "lupin"
+      },
+      {
+        "name": "Ciron Pharma",
+        "file": "ciron"
       }
     ]
   },

@@ -21,9 +21,8 @@
         ],
         "items": [],
         "photo": {
-          "src": "/images/team/team-12-team-discussion.webp",
-          "alt": "Two team members in cleanroom clothing talking in the cleanroom corridor",
-          "caption": "Our team in the cleanroom."
+          "src": "/images/team/team-06-zone1.webp",
+          "alt": "Team member in full cleanroom clothing holding silicone tubing in Zone 1 of the cleanroom"
         },
         "links": [
           {
@@ -144,20 +143,14 @@
         "Certificates of analysis (CoAs)",
         "Lot traceability records",
         "Compliance test documentation"
-      ],
-      "photo": {
-        "src": "/images/team/team-10-inspection-light-table.webp",
-        "alt": "Team member inspecting silicone tubing on a light table in the cleanroom",
-        "caption": "Inspecting tubing on a light table."
-      }
+      ]
     },
     "handling": {
       "heading": "Handled in the cleanroom",
       "text": "Finished tubing moves between rooms through a pass box, so it stays in a controlled environment until it is packed.",
       "photo": {
         "src": "/images/team/team-09-tubing-at-pass-box.webp",
-        "alt": "Two team members in cleanroom clothing passing silicone tubing through a cleanroom pass box",
-        "caption": "Passing tubing through a cleanroom pass box."
+        "alt": "Two team members in cleanroom clothing passing silicone tubing through a cleanroom pass box"
       }
     },
     "certifications": {
@@ -220,7 +213,7 @@
       },
       {
         "value": "gaskets-fittings",
-        "label": "Gaskets and fittings"
+        "label": "Sanitary gaskets and fittings"
       },
       {
         "value": "custom-assemblies",
@@ -233,10 +226,6 @@
       {
         "value": "sanisure-systems",
         "label": "SaniSure single-use systems"
-      },
-      {
-        "value": "arai-pumps",
-        "label": "ARAI pumps"
       },
       {
         "value": "other",

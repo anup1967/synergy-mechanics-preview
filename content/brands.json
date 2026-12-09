@@ -25,23 +25,19 @@
       "photos": [
         {
           "src": "/images/team/team-05-zone1-holding-tubing.webp",
-          "alt": "Team member in cleanroom clothing holding a length of silicone tubing in production zone 1",
-          "caption": "SynSil™ tubing in production zone 1."
+          "alt": "Team member in cleanroom clothing holding a length of silicone tubing in production zone 1"
         },
         {
           "src": "/images/team/team-11-cleanroom-packing.webp",
-          "alt": "Team member laying out silicone tubing on a packing table in the cleanroom",
-          "caption": "Packing tubing in the cleanroom."
+          "alt": "Team member laying out silicone tubing on a packing table in the cleanroom"
         },
         {
           "src": "/images/team/team-08-tubing-flushing.webp",
-          "alt": "Team member flushing a length of silicone tubing at a stainless steel sink",
-          "caption": "Flushing tubing before it is packed."
+          "alt": "Team member flushing a length of silicone tubing at a stainless steel sink"
         },
         {
           "src": "/images/team/team-01-tubing-handling-table.webp",
-          "alt": "Two team members handling silicone tubing at a stainless steel table in the cleanroom",
-          "caption": "Handling tubing at the cleanroom table."
+          "alt": "Two team members handling silicone tubing at a stainless steel table in the cleanroom"
         }
       ],
       "pump": {
