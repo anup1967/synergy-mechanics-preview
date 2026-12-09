@@ -3,10 +3,10 @@
   "title": "Gaskets and fittings",
   "short": "Gaskets and fittings",
   "art": "fittings",
-  "metaDescription": "SynSil collared TC gaskets, sanitary TC gaskets and O-rings in platinum-cured silicone. Other materials available on enquiry.",
-  "lead": "Collared TC gaskets, sanitary TC gaskets and O-rings in platinum-cured silicone.",
+  "metaDescription": "SynSil sanitary collared TC gaskets, O-rings and silicone washers in platinum-cured silicone. Other materials available on enquiry.",
+  "lead": "Sanitary collared TC gaskets, O-rings and silicone washers in platinum-cured silicone.",
   "what": [
-    "Our gaskets and O-rings seal the connections in a sanitary fluid path. They are molded from high-purity platinum-cured silicone for leak-proof sealing of sterile lines, work from -20 to 220 °C, and suit SIP and CIP cleaning.",
+    "Our gaskets and O-rings seal the connections in a sanitary fluid path. They are molded from high-purity platinum-cured silicone for leak-proof sealing of sterile lines, work from -20 to 200 °C, and suit SIP and CIP cleaning.",
     "Other materials are available on enquiry."
   ],
   "applications": [
@@ -19,10 +19,10 @@
     "Other materials available on enquiry."
   ],
   "options": [
-    "Collared TC gaskets",
-    "Sanitary TC gaskets",
+    "Sanitary collared TC gaskets",
     "O-rings",
-    "Working range -20 to 220 °C"
+    "Silicone washers",
+    "Working range -20 to 200 °C"
   ],
   "documentation": [
     {
@@ -36,7 +36,7 @@
     }
   ],
   "inquire": [
-    "Gasket type: collared TC, sanitary TC or O-ring",
+    "Item: sanitary collared TC gasket, O-ring or washer",
     "Connection size",
     "Fluid, temperature and pressure",
     "Cleaning or sterilisation method",
@@ -49,18 +49,18 @@
     "title": "Gaskets and fittings",
     "intro": "Sanitary gaskets and O-rings with lot certification to support compliance.",
     "list": [
-      "Collared TC gaskets",
-      "Sanitary TC gaskets",
+      "Sanitary collared TC gaskets",
       "O-rings",
+      "Silicone washers",
       "Platinum-cured silicone",
       "Other materials available on enquiry."
     ]
   },
   "card": "/images/cards/gaskets.webp",
   "items": [
-    "Collared TC gaskets",
-    "Sanitary TC gaskets",
-    "O-rings"
+    "Sanitary collared TC gaskets",
+    "O-rings",
+    "Silicone washers"
   ],
   "extraCard": [
     {

@@ -3836,3 +3836,5 @@ html.js .tube-step:not(.is-on) { opacity: .18; }
   .tube-step:last-child { min-height: 60vh !important; }
   html.js .tube-step:not(.is-on) { opacity: 0; }
 }
+/* Company name in the logo's lettering (Inter Display SemiBold, slanted), per client */
+.sm-name, h1 .sm-name, h2 .sm-name, h3 .sm-name { font-family: "Inter Display", "Inter", sans-serif !important; font-weight: 600 !important; font-style: italic !important; }
