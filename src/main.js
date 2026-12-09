@@ -1051,18 +1051,43 @@ var smRank = (function () {
   }
 
   var stage = document.querySelector('[data-tube-stage]');
-  if (stage && 'IntersectionObserver' in window) {
+  if (stage) {
+    /* The tube plays every step in order, even when the page is scrolled quickly:
+       the scroll position sets the target step, and the stage walks to it one step at a time. */
     var steps = Array.prototype.slice.call(document.querySelectorAll('[data-tube-step]'));
-    var sio = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        var n = e.target.getAttribute('data-tube-step');
-        stage.setAttribute('data-step', n);
-        steps.forEach(function (s) { s.classList.toggle('is-on', s === e.target); });
-      });
-    }, { rootMargin: window.matchMedia('(max-width: 900px)').matches ? '-68% 0px -22% 0px' : '-45% 0px -45% 0px' });
-    steps.forEach(function (s) { sio.observe(s); });
+    var shown = 1, target = 1, timer = null, last = 0;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    function dwell() { return reduce.matches ? 80 : 700; }   /* minimum time each step stays on screen */
+    function walk() {
+      timer = null;
+      if (shown === target) { stage.classList.remove('is-catching'); return; }
+      shown += target > shown ? 1 : -1;
+      last = Date.now();
+      stage.classList.toggle('is-catching', shown !== target);
+      stage.setAttribute('data-step', String(shown));
+      schedule();
+    }
+    function schedule() {
+      if (timer || shown === target) { if (shown === target) stage.classList.remove('is-catching'); return; }
+      if (Math.abs(target - shown) > 1) stage.classList.add('is-catching');
+      timer = setTimeout(walk, Math.max(0, last + dwell() - Date.now()));
+    }
+    function pick() {
+      var line = window.innerHeight * (window.matchMedia('(max-width: 900px)').matches ? 0.7 : 0.5);
+      var n = 1;
+      steps.forEach(function (s, i) { if (s.getBoundingClientRect().top <= line) n = i + 1; });
+      if (n !== target) {
+        target = n;
+        steps.forEach(function (s, i) { s.classList.toggle('is-on', i + 1 === n); });
+        schedule();
+      }
+    }
+    var tick = false;
+    window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(function () { tick = false; pick(); }); } }, { passive: true });
+    window.addEventListener('resize', pick);
+    stage.setAttribute('data-step', '1');
     if (steps[0]) steps[0].classList.add('is-on');
+    pick();
   }
 
   var flow = document.querySelector('[data-flow-root]');
