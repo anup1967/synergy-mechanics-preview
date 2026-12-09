@@ -3915,3 +3915,15 @@ html.js .tube-step:not(.is-on) { opacity: .18; }
   .s2-hero .s2-hero-art::before { background: radial-gradient(closest-side, rgba(7,18,38,.55) 0%, rgba(7,18,38,.3) 55%, rgba(7,18,38,0) 100%) !important; }
 }
 @media (max-width: 900px) { .s2-hero .bg-s2::after { background: linear-gradient(180deg, rgba(7,18,38,.35) 0%, rgba(7,18,38,.6) 45%, rgba(7,18,38,.92) 75%) !important; } }
+/* Solutions hero: the products lie on the moving silk and ride its slow waves (12 s, same as the video loop) */
+@media (min-width: 901px) {
+  .s2-hero .s2-hero-art::before { display: none; }
+  .s2-hero .s2-art-group img.hero-satin { transform-origin: 52% 58%; animation: s2-ride 12s ease-in-out infinite; will-change: transform; }
+}
+@keyframes s2-ride {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+  25% { transform: translate3d(-4px, -7px, 0) rotate(-.45deg) scale(1.006); }
+  50% { transform: translate3d(2px, 3px, 0) rotate(.3deg) scale(.998); }
+  75% { transform: translate3d(5px, -4px, 0) rotate(.5deg) scale(1.004); }
+}
+@media (prefers-reduced-motion: reduce) { .s2-hero .s2-art-group img.hero-satin { animation: none; } }
