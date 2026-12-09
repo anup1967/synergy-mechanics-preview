@@ -1057,7 +1057,7 @@ var smRank = (function () {
     var steps = Array.prototype.slice.call(document.querySelectorAll('[data-tube-step]'));
     var shown = 1, target = 1, timer = null, last = 0;
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-    function dwell() { return reduce.matches ? 80 : 700; }   /* minimum time each step stays on screen */
+    function dwell() { return reduce.matches ? 80 : 450; }   /* minimum time each step stays on screen */
     function walk() {
       timer = null;
       if (shown === target) { stage.classList.remove('is-catching'); return; }
@@ -1073,7 +1073,7 @@ var smRank = (function () {
       timer = setTimeout(walk, Math.max(0, last + dwell() - Date.now()));
     }
     function pick() {
-      var line = window.innerHeight * (window.matchMedia('(max-width: 900px)').matches ? 0.7 : 0.5);
+      var line = window.innerHeight * (window.matchMedia('(max-width: 900px)').matches ? 0.62 : 0.5);
       var n = 1;
       steps.forEach(function (s, i) { if (s.getBoundingClientRect().top <= line) n = i + 1; });
       if (n !== target) {

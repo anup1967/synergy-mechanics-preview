@@ -743,12 +743,6 @@ const synsilChapter = () => {
       <div class="s2-ch-intro"><p class="s2-lead-dark">${esc(synsilSec.short)}</p>${paras(synsilSec.about)}</div>
     </header>
   </div>
-  <div class="tube" data-tube>
-    <div class="wrap tube-grid">
-      <div class="tube-stage" data-tube-stage data-step="1">${tubeStage()}<ul class="tube-tags" aria-hidden="true"><li data-on="5">Sizes #15 to #88</li><li data-on="5">10 m &amp; 30 m packs</li></ul></div>
-      <ol class="tube-steps">${tubeSteps(tub)}</ol>
-    </div>
-  </div>
   <div class="wrap">
     <div class="s2-cards">
       ${card(tub, 's2-card-wide', `<dl class="s2-spec"><div><dt>Sizes</dt><dd>${esc(tubeOpt[0] || '')}</dd></div><div><dt>Pump tubing</dt><dd>${esc(tubeOpt[1] || '')}</dd></div><div><dt>Supply</dt><dd>${esc([tubeOpt[2], tubeOpt[3]].filter(Boolean).join('. '))}</dd></div><div><dt>Material</dt><dd>${esc(clean(tub.materials).join('; '))}</dd></div></dl>${chips(tub.applications, 4)}${docs(tub)}`)}
@@ -756,7 +750,6 @@ const synsilChapter = () => {
       ${card(gsk, '', `<dl class="s2-spec"><div><dt>Types</dt><dd>${esc((gsk.items || []).join(' · '))}</dd></div><div><dt>Working range</dt><dd>${esc((clean(gsk.options).find((o) => /°C/.test(o)) || '').replace('Working range ', ''))}</dd></div><div><dt>Material</dt><dd>${esc(clean(gsk.materials).join(' ').replace('silicone Other', 'silicone. Other'))}</dd></div></dl>${chips(gsk.applications, 3)}${docs(gsk)}`, '/images/cards/gaskets-set.webp')}
       ${card(cus, '', `<dl class="s2-spec"><div><dt>Hose assemblies</dt><dd>${esc(cus.hose.list.slice(1, 5).join('. '))}.</dd></div><div><dt>Molded products</dt><dd>${esc(cus.molded.text.split('. ')[0])}.</dd></div></dl>${chips(cus.applications, 3)}${docs(cus)}`)}
     </div>
-    ${synsilSec.pump ? pumpPanel(synsilSec.pump) : ''}
     <div class="s2-made" data-reveal>
       <div class="s2-made-head"><p class="s2-kicker">Made and packed in our cleanroom</p><h3>Where SynSil™ is made</h3></div>
       <ul class="team-strip" aria-label="SynSil™ production">${(synsilSec.photos || []).map((ph) => `<li>${photoFig(ph, 'pfig-team', '(max-width: 600px) 92vw, (max-width: 1000px) 45vw, 320px')}</li>`).join('')}</ul>
@@ -770,6 +763,17 @@ const synsilChapter = () => {
 </section>`;
 };
 
+const tubeInterlude = () => {
+  const tub = bySlug['synsil-silicone-tubing'];
+  return `<section class="s2-interlude" aria-label="SynSil tubing, step by step">
+  <div class="tube" data-tube>
+    <div class="wrap tube-grid">
+      <div class="tube-stage" data-tube-stage data-step="1">${tubeStage()}<ul class="tube-tags" aria-hidden="true"><li data-on="5">Sizes #15 to #88</li><li data-on="5">10 m &amp; 30 m packs</li></ul></div>
+      <ol class="tube-steps">${tubeSteps(tub)}</ol>
+    </div>
+  </div>
+</section>`;
+};
 const saniChapter = () => `<section class="s2-ch s2-sani" id="section-b" aria-labelledby="section-b-h">
   <div class="wrap">
     <header class="s2-ch-head" data-reveal>
@@ -856,6 +860,7 @@ add('/solutions/', layout({
 ${solHero()}
 <div class="s2">
 ${synsilChapter()}
+${tubeInterlude()}
 ${saniChapter()}
 ${araiChapter()}
 <div class="wrap"><p class="brand-note">Looking for something that is not listed? <a href="#enquire">Ask us</a>. The portfolio is wider than any one page.</p></div>

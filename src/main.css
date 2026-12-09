@@ -3807,3 +3807,32 @@ html.js .tube-step.is-on { opacity: 1; }
 .tube-stage.is-catching .tube-svg .tb-water, .tube-stage.is-catching .tube-svg .tb-cap, .tube-stage.is-catching .tube-svg .tb-backcap,
 .tube-stage.is-catching .tube-svg .tb-s, .tube-stage.is-catching .tube-svg .tb-shadow { transition-duration: .6s, .4s; transition-delay: 0s; }
 .tube-stage.is-catching .tube-svg .tb-hi { transition: opacity .25s ease !important; }
+
+/* ===== Dec 9: mobile polish, faster clearer tube story ===== */
+/* Space for the phone call/enquiry bar now sits inside the footer, so nothing light shows below it */
+@media (max-width: 1100px) {
+  body, .js body.has-mbar { padding-bottom: 0 !important; }
+  .site-footer { padding-bottom: calc(1.5rem + 5.2rem) !important; }
+}
+/* Solutions hero on phones: the product photo as a clean rounded card */
+@media (max-width: 900px) {
+  .s2-art-group img[src*="hero-photo"] { -webkit-mask-image: none !important; mask-image: none !important; border-radius: 16px; box-shadow: 0 18px 40px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.1); width: 100%; }
+  .s2-hero .s2-art-group { width: 100% !important; margin-left: 0 !important; }
+}
+/* The tube story now has its own band between Section A and Section B */
+.s2-interlude { padding: 0; }
+.s2-interlude .tube { margin: 0; }
+/* Faster, crisper motion */
+.tube-svg .tb-rig, .tube-svg .tb-body, .tube-svg .tb-bodylines, .tube-svg .tb-water, .tube-svg .tb-cap, .tube-svg .tb-backcap, .tube-svg .tb-s, .tube-svg .tb-shadow { transition-duration: .7s, .45s; }
+[data-step="3"] .tb-hi { transition: opacity .45s ease .3s !important; }
+[data-step="4"] .tb-water { transition-delay: .3s; }
+[data-step="5"] .tb-s1 { transition-delay: .1s; } [data-step="5"] .tb-s2 { transition-delay: .2s; } [data-step="5"] .tb-s3 { transition-delay: .3s; }
+.tube-step { transition: opacity .3s; }
+html.js .tube-step:not(.is-on) { opacity: .18; }
+/* Phones: picture pinned under the tabs, the current step's text directly below it */
+@media (max-width: 900px) {
+  .tube-stage { height: 34vh !important; top: calc(var(--hdr, 4rem) + 3rem) !important; }
+  .tube-step, .tube-step:first-child { min-height: 72vh !important; justify-content: flex-start !important; padding: 1.25rem 0 0 !important; }
+  .tube-step:last-child { min-height: 60vh !important; }
+  html.js .tube-step:not(.is-on) { opacity: 0; }
+}
