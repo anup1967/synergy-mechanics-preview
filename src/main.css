@@ -3855,3 +3855,25 @@ html.js .tube-step:not(.is-on) { opacity: .18; }
 .page-head + .s2 .s2-custom { margin-top: 0; }
 /* Customer names without a logo file: set as clean word tiles */
 .logos li.logo-text { font: 600 1.05rem/1.2 var(--font-display); color: var(--ink); letter-spacing: .01em; }
+/* Solutions hero (desktop): the products stay solid; only the satin around them fades into the dark,
+   like light falling off on cloth. The image carries its own soft edge, so no mask or frame here. */
+@media (min-width: 901px) {
+  .s2-hero-copy { position: relative; z-index: 2; }
+  .s2-hero > .wrap:not(.s2-hero-grid) { position: relative; z-index: 2; }
+  .s2-hero .s2-hero-art { position: relative; z-index: 1; display: block !important; --ov: clamp(0px, calc((100vw - 1160px) / 2 - 50px), 110px); width: calc(100% + var(--ov)) !important; margin-right: calc(-1 * var(--ov)) !important; margin-left: 0 !important; justify-self: start;
+    aspect-ratio: 1344 / 756 !important; height: auto !important; }
+  .s2-hero .s2-art-group { position: absolute !important; inset: 0; width: 100% !important; margin: 0 !important; }
+  .s2-hero .s2-art-group picture { display: contents; }
+  .s2-hero .s2-art-group img.hero-satin { position: absolute; left: -31.25%; top: -34.39%; width: 156.55% !important; max-width: none; height: auto;
+    aspect-ratio: auto !important; object-fit: fill; border-radius: 0 !important; box-shadow: none !important; filter: none !important;
+    -webkit-mask-image: none !important; mask-image: none !important; pointer-events: none; }
+}
+@media (min-width: 901px) {
+  /* calm the factory footage around the satin so the cloth fades into plain night blue */
+  .s2-hero .s2-hero-art::before { content: ""; position: absolute; inset: -42% -34% -46% -30%; z-index: -1; pointer-events: none;
+    background: radial-gradient(closest-side, rgba(11,31,49,.82) 0%, rgba(11,31,49,.6) 55%, rgba(11,31,49,0) 100%); }
+}
+@media (min-width: 901px) {
+  /* the copy column is as wide as the heading needs, the products take the rest */
+  .s2-hero .s2-hero-grid { grid-template-columns: max(min(39.5vw, 570px), 470px) minmax(0, 1fr) !important; }
+}
