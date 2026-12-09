@@ -3906,3 +3906,12 @@ html.js .tube-step:not(.is-on) { opacity: .18; }
 .flow-info-img img { width: 100%; height: 100% !important; object-fit: contain !important; }
 .s2-mini .pframe { aspect-ratio: 4 / 3 !important; }
 .s2-mini .pframe img { object-fit: contain !important; }
+/* Solutions hero: moving royal-blue silk behind the products (replaces the factory clip) */
+.s2-hero .bg-s2::after { background:
+  linear-gradient(90deg, rgba(7,18,38,.88) 0%, rgba(7,18,38,.66) 34%, rgba(7,18,38,.18) 62%, rgba(7,18,38,.08) 100%),
+  linear-gradient(180deg, rgba(7,18,38,.35) 0%, rgba(7,18,38,0) 22%, rgba(7,18,38,0) 70%, rgba(7,18,38,.7) 100%) !important; }
+.s2-hero { background: #07142a !important; }
+@media (min-width: 901px) {
+  .s2-hero .s2-hero-art::before { background: radial-gradient(closest-side, rgba(7,18,38,.55) 0%, rgba(7,18,38,.3) 55%, rgba(7,18,38,0) 100%) !important; }
+}
+@media (max-width: 900px) { .s2-hero .bg-s2::after { background: linear-gradient(180deg, rgba(7,18,38,.35) 0%, rgba(7,18,38,.6) 45%, rgba(7,18,38,.92) 75%) !important; } }
