@@ -718,7 +718,7 @@ const solHero = () => {
   </div>
 </section>
 <nav class="s2-nav" aria-label="On this page" data-s2-nav>
-  <div class="wrap s2-nav-in">${[['section-a', 'A', 'SynSil'], ['section-b', 'B', 'SaniSure'], ['section-c', 'C', 'ARAI Pumps'], ['sizing-tool', '', 'Sizing tool'], ['enquire', '', 'Enquire']].map(([id, l, n]) => `<a href="#${id}" data-s2-link="${id}">${l ? `<span>${l}</span>` : ''}${esc(n)}</a>`).join('')}</div>
+  <div class="wrap s2-nav-in">${[['section-a', 'A', 'SynSil'], ['section-b', 'B', 'SaniSure'], ['section-c', 'C', 'ARAI Pumps'], ['sizing-tool', '', 'Sizing tool'], ['enquire', '', 'Enquire']].map(([id, l, n]) => `<a href="#${id}" data-s2-link="${id}">${l ? `<span class="s2-nav-l" aria-hidden="true">${l}</span>` : ''}<span class="s2-nav-t">${esc(n)}</span></a>`).join('')}</div>
   <span class="s2-progress" aria-hidden="true"><span data-s2-bar></span></span>
 </nav>`;
 };
@@ -746,7 +746,7 @@ const synsilChapter = () => {
   <div class="wrap">
     <div class="s2-cards">
       ${card(tub, 's2-card-wide', `<dl class="s2-spec"><div><dt>Sizes</dt><dd>${esc(tubeOpt[0] || '')}</dd></div><div><dt>Pump tubing</dt><dd>${esc(tubeOpt[1] || '')}</dd></div><div><dt>Supply</dt><dd>${esc([tubeOpt[2], tubeOpt[3]].filter(Boolean).join('. '))}</dd></div><div><dt>Material</dt><dd>${esc(clean(tub.materials).join('; '))}</dd></div></dl>${chips(tub.applications, 4)}${docs(tub)}`)}
-      ${card(hos, 's2-card-wide s2-card-flip', `${hoseTable}<p class="s2-fine">${esc(hoseNote.join('. '))}.</p>${chips(hos.applications, 4)}${docs(hos)}`, '/images/cards/hoses-trio-tall.webp')}
+      ${card(hos, 's2-card-wide s2-card-flip', `${hoseTable}<p class="s2-fine">${esc(hoseNote.join('. '))}.</p>${chips(hos.applications, 4)}${docs(hos)}`, '/images/cards/synsil-hoses.webp')}
       ${card(gsk, '', `<dl class="s2-spec"><div><dt>Types</dt><dd>${esc((gsk.items || []).join(' · '))}</dd></div><div><dt>Working range</dt><dd>${esc((clean(gsk.options).find((o) => /°C/.test(o)) || '').replace('Working range ', ''))}</dd></div><div><dt>Material</dt><dd>${esc(clean(gsk.materials).join(' ').replace('silicone Other', 'silicone. Other'))}</dd></div></dl>${chips(gsk.applications, 3)}${docs(gsk)}`, '/images/cards/gaskets-set.webp')}
       ${card(cus, '', `<dl class="s2-spec"><div><dt>Hose assemblies</dt><dd>${esc(cus.hose.list.slice(1, 5).join('. '))}.</dd></div><div><dt>Molded products</dt><dd>${esc(cus.molded.text.split('. ')[0])}.</dd></div></dl>${chips(cus.applications, 3)}${docs(cus)}`)}
     </div>

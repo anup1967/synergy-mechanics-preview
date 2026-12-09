@@ -3877,8 +3877,32 @@ html.js .tube-step:not(.is-on) { opacity: .18; }
   /* the copy column is as wide as the heading needs, the products take the rest */
   .s2-hero .s2-hero-grid { grid-template-columns: max(min(39.5vw, 570px), 470px) minmax(0, 1fr) !important; }
 }
-/* Hoses card: the coiled-hose photo fills its whole panel */
+/* Wide product cards: the photo keeps its own 4:3 shape, inset in the card, so no product is ever cut off */
 @media (min-width: 761px) {
-  .s2-card-wide .s2-card-img { position: relative; overflow: hidden; }
-  .s2-card-wide .s2-card-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+  .s2-card-wide { align-items: center; }
+  .s2-card-wide .s2-card-img { align-self: center; aspect-ratio: 4 / 3 !important; min-height: 0 !important; height: auto; margin: clamp(1rem, 2vw, 1.6rem); border-radius: 14px; overflow: hidden; }
+  .s2-card-wide .s2-card-img img { width: 100%; height: 100%; object-fit: contain; }
 }
+/* Section bar on the Solutions page */
+.s2-nav { background: rgba(249,251,252,.95); box-shadow: 0 6px 18px -14px rgba(15,42,68,.35); }
+.s2-nav-in { gap: .35rem; padding-block: .45rem; align-items: center; }
+.s2-nav a { gap: .55rem; padding: .55rem .95rem .55rem .6rem; border-radius: 999px; border: 1px solid transparent; border-bottom-width: 1px; font: 600 .88rem/1 var(--font-ui); }
+.s2-nav a:not(:has(.s2-nav-l)) { padding-left: .95rem; }
+.s2-nav a span { all: unset; }
+.s2-nav a .s2-nav-l { display: inline-grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: #e6edf6; color: #0f2a44; font: 700 .72rem/1 var(--font-ui); transition: background .2s, color .2s; }
+.s2-nav a .s2-nav-t, .s2-nav a .s2-nav-t * { font: inherit; color: inherit; letter-spacing: 0; }
+.s2-nav a .s2-nav-t .ss { font-family: "Inter Display", "Inter", sans-serif !important; font-weight: 600; }
+.s2-nav a .s2-nav-t sup, .s2-nav a .s2-nav-t .tm { font-size: .62em; vertical-align: .55em; line-height: 0; }
+.s2-nav a:hover { background: #eef3f9; color: var(--s2-ink); }
+.s2-nav a.is-on { background: #0f2a44; color: #fff; border-color: #0f2a44; }
+.s2-nav a.is-on .s2-nav-l { background: #22c1c4; color: #0f2a44; }
+.s2-nav a[href="#sizing-tool"] { margin-left: auto; }
+.s2-nav a[href="#enquire"] { border-color: #c9a96a; color: #5a4413; }
+.s2-nav a[href="#enquire"]:hover, .s2-nav a[href="#enquire"].is-on { background: linear-gradient(180deg, #ecd9ad, #d8b878); color: #2b2108; border-color: #c9a96a; }
+/* No product photo is cut off by its frame: frames take the photos' own 4:3 shape */
+.s2-door-img { aspect-ratio: 4 / 3 !important; height: auto !important; width: 88px; }
+.s2-door-img img { width: 100%; height: 100%; object-fit: contain !important; }
+.flow-info-img { aspect-ratio: 4 / 3 !important; height: auto !important; }
+.flow-info-img img { width: 100%; height: 100% !important; object-fit: contain !important; }
+.s2-mini .pframe { aspect-ratio: 4 / 3 !important; }
+.s2-mini .pframe img { object-fit: contain !important; }
