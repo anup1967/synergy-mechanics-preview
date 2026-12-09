@@ -707,7 +707,7 @@ const solHero = () => {
       <div class="actions"><a class="btn" href="#enquire">Discuss a project</a><a class="btn btn-ghost" href="#section-a">Explore the range</a></div>
     </div>
     <div class="s2-hero-art">
-      <div class="s2-art s2-art-group" data-par="0.04"><picture><source media="(min-width: 901px)" srcset="${ver('/images/solutions/hero-cut-1200.webp')} 1200w, ${ver('/images/solutions/hero-cut.webp')} 2104w" sizes="(min-width: 1300px) 940px, 75vw">${s2Img('/images/solutions/hero-photo.webp', 'SynSil reinforced hoses, gaskets, molded parts and SS316L fittings on blue satin', '(max-width: 900px) 92vw, 720px', 'hero-satin', true)}</picture></div>
+      <div class="s2-art s2-art-group" data-par="0.04"><picture><source media="(min-width: 901px)" srcset="${ver('/images/solutions/hero-cut-1200.webp')} 1200w, ${ver('/images/solutions/hero-cut-1600.webp')} 1600w, ${ver('/images/solutions/hero-cut.webp')} 2104w" sizes="(min-width: 1440px) 1000px, 70vw">${s2Img('/images/solutions/hero-photo.webp', 'SynSil reinforced hoses, gaskets, molded parts and SS316L fittings on blue satin', '(max-width: 900px) 92vw, 720px', 'hero-satin', true)}</picture></div>
     </div>
   </div>
   <div class="wrap">
