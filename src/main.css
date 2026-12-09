@@ -3927,3 +3927,11 @@ html.js .tube-step:not(.is-on) { opacity: .18; }
   75% { transform: translate3d(5px, -4px, 0) rotate(.5deg) scale(1.004); }
 }
 @media (prefers-reduced-motion: reduce) { .s2-hero .s2-art-group img.hero-satin { animation: none; } }
+/* Solutions hero, client's reference look: brighter royal blue, a soft diagonal light sweep on the right */
+.s2-hero { background: #0a1f4d !important; }
+.s2-hero .bg-s2::after { background:
+  linear-gradient(118deg, rgba(0,0,0,0) 50%, rgba(70,150,255,.16) 64%, rgba(110,185,255,.34) 76%, rgba(80,160,255,.18) 86%, rgba(0,0,0,0) 96%),
+  linear-gradient(90deg, rgba(6,17,44,.84) 0%, rgba(6,17,44,.6) 34%, rgba(6,17,44,.12) 56%, rgba(6,17,44,0) 70%),
+  linear-gradient(180deg, rgba(6,17,44,.25) 0%, rgba(6,17,44,0) 20%, rgba(6,17,44,0) 78%, rgba(6,17,44,.55) 100%) !important; }
+.s2-hero .bg-s2 video, .s2-hero .bg-s2 video.is-ready { opacity: .92 !important; filter: saturate(1.15) brightness(1.12); }
+@media (max-width: 900px) { .s2-hero .bg-s2::after { background: linear-gradient(180deg, rgba(6,17,44,.3) 0%, rgba(6,17,44,.55) 45%, rgba(6,17,44,.9) 78%) !important; } }
