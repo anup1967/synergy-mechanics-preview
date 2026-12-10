@@ -4246,3 +4246,12 @@ html[data-motion="paused"] .fp-ring { animation-play-state: paused; }
   .fp-side { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: .9rem 0 0; border-left: 0; border-top: 1px solid rgba(201,238,240,.18); }
   .fp-nav { min-width: 16rem; }
 }
+/* Solutions hero: product line-up on glass */
+.s2-art-glass { position: relative; width: 100%; }
+.s2-art-glass img.hero-glass { display: block; width: 100%; height: auto; aspect-ratio: 1280 / 792; border-radius: 18px;
+  box-shadow: 0 40px 80px -30px rgba(0,0,0,.65), 0 0 0 1px rgba(255,255,255,.12);
+  animation: s2-glass-float 9s ease-in-out infinite; }
+@keyframes s2-glass-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@media (min-width: 901px) { .s2-hero .s2-art-glass { width: 108%; margin-left: -4%; } }
+@media (prefers-reduced-motion: reduce) { .s2-art-glass img.hero-glass { animation: none; } }
+html[data-motion="paused"] .s2-art-glass img.hero-glass { animation-play-state: paused; }
