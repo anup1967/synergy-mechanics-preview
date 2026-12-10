@@ -312,10 +312,8 @@ function pathDiagram() {
   const steps = home.path.steps;
   const nodes = steps.map((st, i) => `<li class="fp-step" data-art="${st.art}"><a class="fp-link" href="${st.href}" data-fp-i="${i}"><span class="fp-node"><span class="fp-ring" aria-hidden="true"></span><span class="fp-ring fp-ring-2" aria-hidden="true"></span>${icons[st.art] || ''}</span><span class="fp-label"><span class="fp-num" aria-hidden="true">0${i + 1}</span>${esc(st.label)}</span></a></li>`).join('');
   const items = steps.map((st, i) => {
-    const img = st.image, small = img.replace(/\.webp$/, '-480.webp');
-    const bleed = { 'synsil-silicone-tubing': 'r', 'pharma-grade-tubing': 'rt', 'hose-assemblies': 'rt' }[img.replace(/^.*\/|-cutout\.webp$/g, '')] || '';
     return `<div class="fp-item${i === 0 ? ' is-on' : ''}" data-fp-item="${i}" id="fp-item-${i}"${i === 0 ? '' : ' aria-hidden="true"'}>
-      <figure class="fp-fig"${bleed ? ` data-bleed="${bleed}"` : ''}><img src="${ver(small)}" srcset="${ver(small)} 480w, ${ver(img)} 960w" sizes="(max-width: 720px) 70vw, 240px" alt="" loading="lazy" decoding="async" width="480" height="360"><figcaption>Illustration</figcaption></figure>
+      <figure class="fp-fig fp-photo"><img ${imgAttrs(st.image, '(max-width: 720px) 80vw, 272px')} alt="" loading="lazy" decoding="async"></figure>
       <div class="fp-body"><p class="fp-kick"><span class="fp-kick-n">0${i + 1}</span>${esc(st.label)}</p><h3>${esc(st.title)}</h3>${st.title.includes(st.brand.replace(/[™®]/g, '')) ? '' : `<p class="fp-brand">${esc(st.brand)}</p>`}<p class="fp-text">${esc(st.text)}</p><a class="btn fp-cta" href="${st.href}"${i === 0 ? '' : ' tabindex="-1"'}>${esc(st.cta)}<span class="sr-only">: ${esc(st.title)}</span> <span aria-hidden="true">→</span></a></div>
       <div class="fp-side">
         <p class="fp-count">Step <b>0${i + 1}</b> of 0${steps.length}</p>

@@ -18,7 +18,7 @@
         "brand": "SaniSure®",
         "title": "Mixed4Sure™",
         "text": "Small-volume single-use mixing platform, built into ready-to-use bottles and carboys.",
-        "image": "/images/products/mixing-cutout.webp",
+        "image": "/images/cards/sanisure-mixed4sure.webp",
         "cta": "View specs"
       },
       {
@@ -28,7 +28,7 @@
         "brand": "SynSil™",
         "title": "SynSil™ silicone tubing",
         "text": "Platinum-cured silicone tubing, made and packed in a cleanroom, for BioPharma fluid handling.",
-        "image": "/images/products/synsil-silicone-tubing-cutout.webp",
+        "image": "/images/cards/synsil-tubing-2.webp",
         "cta": "View specs"
       },
       {
@@ -38,7 +38,7 @@
         "brand": "SaniSure®",
         "title": "SaniSure® pharma-grade tubing",
         "text": "Pharma-grade tubing for aseptic fluid transfer and pumping.",
-        "image": "/images/products/pharma-grade-tubing-cutout.webp",
+        "image": "/images/cards/sanisure-tubing.webp",
         "cta": "View specs"
       },
       {
@@ -48,7 +48,7 @@
         "brand": "SynSil™",
         "title": "Sanitary gaskets and fittings",
         "text": "Sanitary collared and non-collared TC gaskets, O-rings and silicone washers in platinum-cured silicone.",
-        "image": "/images/products/gaskets-fittings-cutout.webp",
+        "image": "/images/cards/gaskets-set.webp",
         "cta": "View specs"
       },
       {
@@ -58,7 +58,7 @@
         "brand": "SynSil™",
         "title": "Hose assemblies",
         "text": "Hose assemblies built to your specification and crimped in our cleanroom.",
-        "image": "/images/products/hose-assemblies-cutout.webp",
+        "image": "/images/cards/hose-assembly.webp",
         "cta": "View specs"
       }
     ]

@@ -1,3 +1,14 @@
+/* Older Safari (iOS 13 and earlier): media query lists only had addListener */
+(function () {
+  try {
+    var m = window.matchMedia && window.matchMedia('all');
+    if (m && !m.addEventListener && m.addListener) {
+      var P = Object.getPrototypeOf(m);
+      P.addEventListener = function (t, f) { if (t === 'change') this.addListener(f); };
+      P.removeEventListener = function (t, f) { if (t === 'change') this.removeListener(f); };
+    }
+  } catch (e) {}
+})();
 /* Synergy Mechanics site script. No dependencies. The site works without it:
    the menu is a plain list and the form posts to the same endpoint. */
 /* Search ranking shared by the header search, the search page and the product finder.
