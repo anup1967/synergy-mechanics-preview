@@ -4079,3 +4079,4 @@ html[data-motion="paused"] .fp-ring { animation-play-state: paused; }
   .rail-body:has(> .rail-photo + .rail-photo) > .rail-photo { margin: 0; max-width: none; width: 100%; }
   .rail-body:has(> .rail-photo + .rail-photo) > .rail-photo figcaption { font-size: .8rem; }
 }
+.sm-name .sm-syn, .sm-syn { text-transform: none !important; letter-spacing: 0 !important; }
