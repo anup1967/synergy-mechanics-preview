@@ -666,6 +666,7 @@ const flowDiagram = () => {
       <rect x="712" y="282" width="96" height="96" rx="16"/><path d="M732 312 v40 M760 312 v40 M788 312 v40"/>
       <rect x="862" y="162" width="96" height="96" rx="16"/><path d="M890 190 h40 v40 h-40 z"/>
     </g>
+    <g class="fl-nums">${[[70, 150], [290, 280], [470, 176], [612, 52], [712, 282], [862, 162]].map(([x, y], i) => `<g data-fl-num="${flowStops[i].id}"><circle cx="${x}" cy="${y}" r="27"/><text x="${x}" y="${y + 9}" text-anchor="middle">${i + 1}</text></g>`).join('')}</g>
   </svg>`;
   const dots = flowStops.map((s, i) => {
     const it = by[s.id];

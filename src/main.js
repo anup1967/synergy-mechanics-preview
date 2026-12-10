@@ -1098,8 +1098,10 @@ var smRank = (function () {
         var id = b.getAttribute('data-flow');
         dots.forEach(function (d) { d.setAttribute('aria-pressed', d === b ? 'true' : 'false'); });
         flow.querySelectorAll('[data-flow-panel]').forEach(function (p) { p.hidden = p.getAttribute('data-flow-panel') !== id; });
+        flow.querySelectorAll('[data-fl-num]').forEach(function (g) { g.classList.toggle('is-on', g.getAttribute('data-fl-num') === id); });
       });
     });
+    var first = flow.querySelector('[data-fl-num]'); if (first) first.classList.add('is-on');
   }
 
   var bld = document.querySelector('[data-builder]');

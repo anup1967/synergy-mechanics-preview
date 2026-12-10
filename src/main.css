@@ -3935,3 +3935,22 @@ html.js .tube-step:not(.is-on) { opacity: .18; }
   linear-gradient(180deg, rgba(6,17,44,.25) 0%, rgba(6,17,44,0) 20%, rgba(6,17,44,0) 78%, rgba(6,17,44,.55) 100%) !important; }
 .s2-hero .bg-s2 video, .s2-hero .bg-s2 video.is-ready { opacity: .92 !important; filter: saturate(1.15) brightness(1.12); }
 @media (max-width: 900px) { .s2-hero .bg-s2::after { background: linear-gradient(180deg, rgba(6,17,44,.3) 0%, rgba(6,17,44,.55) 45%, rgba(6,17,44,.9) 78%) !important; } }
+/* SaniSure process map on phones: the picture keeps numbered stages; the stages themselves become a labelled list underneath */
+.fl-nums { display: none; }
+@media (max-width: 760px) {
+  .fl-nums { display: inline; }
+  .fl-nums circle { fill: #def7f8; stroke: #22c1c4; stroke-width: 2.5; }
+  .fl-nums text { font: 700 28px/1 var(--font-ui); fill: #0f7f82; }
+  .fl-nums g.is-on circle { fill: #0b1f31; stroke: #22c1c4; }
+  .fl-nums g.is-on text { fill: #22c1c4; }
+  .flow { grid-template-columns: minmax(0, 1fr); }
+  .flow-stage { padding: 4% 3% !important; }
+  .flow-stops { position: static !important; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; margin-top: .9rem !important; }
+  .flow-stop { position: static !important; transform: none !important; }
+  .flow-dot { display: flex !important; width: 100%; min-height: 2.75rem; padding: .4rem .7rem .4rem .4rem !important; white-space: normal; text-align: left; line-height: 1.2; font-size: .84rem; border-radius: 12px; }
+  .flow-dot-l { display: inline !important; }
+  .flow-dot-n { flex: none; }
+  .flow-dot[aria-pressed="true"]::after { border-radius: 14px; inset: -4px; }
+  .flow-info-img { max-width: 22rem; }
+}
+@media (max-width: 760px) { .flow-svg { margin-bottom: -10%; } }
