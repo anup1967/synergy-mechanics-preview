@@ -1159,3 +1159,281 @@ var smRank = (function () {
     window.addEventListener('scroll', function () { if (!pt) { pt = true; requestAnimationFrame(par); } }, { passive: true });
   }
 })();
+
+/* Fluid path: translucent tube with flowing fluid, bubbles and chevrons; nodes open a glass product card */
+(function () {
+  var root = document.querySelector('[data-fp]');
+  if (!root || !window.HTMLCanvasElement) return;
+  var track = root.querySelector('.fp-track'), canvas = root.querySelector('.fp-canvas'), ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  var links = [].slice.call(root.querySelectorAll('.fp-link')), steps = links.map(function (a) { return a.parentNode; });
+  var pop = root.querySelector('.fp-pop'), items = [].slice.call(root.querySelectorAll('.fp-item'));
+  var html = document.documentElement;
+  var mqMob = window.matchMedia('(max-width: 720px)'), mqRed = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var still = function () { return mqRed.matches || html.getAttribute('data-motion') === 'paused'; };
+  var stat = document.createElement('canvas'), sx = stat.getContext('2d'), tmp = document.createElement('canvas'), tx = tmp.getContext('2d');
+  var dpr = 1, W = 0, H = 0, X = [], Y = [], NX = [], NY = [], TX = [], TY = [], N = 0, STEP = 1.5, L = 0, nodeS = [], nodeC = [], nodeR = 30, tw = 34, wi = 22, mob = false;
+  var sel = 0, lit = 0, litFrom = 0, litTo = 0, litT0 = -1, LIT_MS = 1200, parts = [], phase = 0, rot = 0, clock = 0, last = 0, running = false, inView = false, raf = 0, built = false;
+  var pumpI = steps.findIndex ? steps.findIndex(function (li) { return li.getAttribute('data-art') === 'pump'; }) : 1;
+
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function centres() {
+    return links.map(function (a) { var n = a.querySelector('.fp-node'); return [n.offsetLeft + n.offsetWidth / 2, n.offsetTop + n.offsetHeight / 2]; });
+  }
+  /* centripetal Catmull-Rom through the key points, then resampled at an even arc step */
+  function spline(pts) {
+    var out = [], i, t, n = pts.length;
+    function tj(ti, a, b) { var d = Math.hypot(b[0] - a[0], b[1] - a[1]); return ti + Math.sqrt(d || 1e-3); }
+    for (i = 0; i < n - 1; i++) {
+      var p0 = pts[i - 1] || [2 * pts[i][0] - pts[i + 1][0], 2 * pts[i][1] - pts[i + 1][1]], p1 = pts[i], p2 = pts[i + 1];
+      var p3 = pts[i + 2] || [2 * p2[0] - p1[0], 2 * p2[1] - p1[1]];
+      var t0 = 0, t1 = tj(t0, p0, p1), t2 = tj(t1, p1, p2), t3 = tj(t2, p2, p3);
+      var segs = Math.max(8, Math.ceil(Math.hypot(p2[0] - p1[0], p2[1] - p1[1]) / 2));
+      for (var k = 0; k < segs; k++) {
+        t = t1 + (t2 - t1) * k / segs;
+        var pt = [0, 0];
+        for (var c = 0; c < 2; c++) {
+          var a1 = (t1 - t) / (t1 - t0) * p0[c] + (t - t0) / (t1 - t0) * p1[c];
+          var a2 = (t2 - t) / (t2 - t1) * p1[c] + (t - t1) / (t2 - t1) * p2[c];
+          var a3 = (t3 - t) / (t3 - t2) * p2[c] + (t - t2) / (t3 - t2) * p3[c];
+          var b1 = (t2 - t) / (t2 - t0) * a1 + (t - t0) / (t2 - t0) * a2;
+          var b2 = (t3 - t) / (t3 - t1) * a2 + (t - t1) / (t3 - t1) * a3;
+          pt[c] = (t2 - t) / (t2 - t1) * b1 + (t - t1) / (t2 - t1) * b2;
+        }
+        out.push(pt);
+      }
+    }
+    out.push(pts[n - 1]);
+    /* resample */
+    X = []; Y = []; var acc = 0, target = 0, j;
+    X.push(out[0][0]); Y.push(out[0][1]);
+    for (j = 1; j < out.length; j++) {
+      var dx = out[j][0] - out[j - 1][0], dy = out[j][1] - out[j - 1][1], d = Math.hypot(dx, dy);
+      while (acc + d >= target + STEP) { target += STEP; var f = (target - acc) / d; X.push(out[j - 1][0] + dx * f); Y.push(out[j - 1][1] + dy * f); }
+      acc += d;
+    }
+    N = X.length; L = (N - 1) * STEP; TX = []; TY = []; NX = []; NY = [];
+    var lx = -0.42, ly = -0.91;
+    for (j = 0; j < N; j++) {
+      var a = Math.max(0, j - 2), b = Math.min(N - 1, j + 2), ex = X[b] - X[a], ey = Y[b] - Y[a], m = Math.hypot(ex, ey) || 1;
+      ex /= m; ey /= m; TX.push(ex); TY.push(ey);
+      var nx = -ey, ny = ex; if (nx * lx + ny * ly < 0) { nx = -nx; ny = -ny; }
+      NX.push(nx); NY.push(ny);
+    }
+  }
+  function along(g, off, from, to) {
+    from = clamp(Math.round(from), 0, N - 1); to = clamp(Math.round(to), 0, N - 1);
+    g.beginPath(); g.moveTo(X[from] + NX[from] * off, Y[from] + NY[from] * off);
+    for (var i = from + 1; i <= to; i++) g.lineTo(X[i] + NX[i] * off, Y[i] + NY[i] * off);
+  }
+  function stroke(g, off, w, style, from, to) {
+    along(g, off, from == null ? 0 : from, to == null ? N - 1 : to);
+    g.lineWidth = w; g.strokeStyle = style; g.lineCap = 'round'; g.lineJoin = 'round'; g.stroke();
+  }
+  function ring(outer, inner, style) {
+    tx.setTransform(1, 0, 0, 1, 0, 0); tx.clearRect(0, 0, tmp.width, tmp.height); tx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    tx.globalCompositeOperation = 'source-over'; stroke(tx, 0, outer, style);
+    tx.globalCompositeOperation = 'destination-out'; stroke(tx, 0, inner, '#000');
+    tx.globalCompositeOperation = 'source-over';
+    sx.setTransform(1, 0, 0, 1, 0, 0); sx.drawImage(tmp, 0, 0); sx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function paintStatic() {
+    sx.setTransform(1, 0, 0, 1, 0, 0); sx.clearRect(0, 0, stat.width, stat.height); sx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    /* soft cast shadow (drawn off-canvas so only the shadow lands) */
+    sx.save(); sx.shadowColor = 'rgba(0,8,18,.6)'; sx.shadowBlur = 16 * dpr; sx.shadowOffsetX = 4000 * dpr + (mob ? 7 : 0) * dpr; sx.shadowOffsetY = (mob ? 4 : 13) * dpr;
+    sx.translate(-4000, 0); stroke(sx, 0, tw * .92, 'rgba(0,8,18,.9)'); sx.restore();
+    /* fluid core: concentric strokes give a rounded cross-section that follows the bends */
+    stroke(sx, 0, wi, 'rgba(6,52,98,.62)');
+    stroke(sx, 0, wi * .8, 'rgba(14,104,164,.42)');
+    stroke(sx, 0, wi * .56, 'rgba(36,160,206,.34)');
+    stroke(sx, 0, wi * .3, 'rgba(120,218,238,.26)');
+    stroke(sx, wi * .24, 1.1, 'rgba(255,255,255,.32)');
+    /* silicone wall: milky band, crisp outer rims, a faint inner bore line */
+    ring(tw, wi, 'rgba(214,240,250,.17)');
+    ring(tw, tw - 3.2, 'rgba(226,249,255,.6)');
+    ring(wi + 1.8, wi, 'rgba(226,249,255,.3)');
+    /* light: a sharp specular line on the lit side, a soft sheen and a cool caustic underneath */
+    sx.save(); sx.shadowColor = 'rgba(255,255,255,.9)'; sx.shadowBlur = 5 * dpr; stroke(sx, tw * .4, Math.max(1.4, tw * .065), 'rgba(255,255,255,.82)'); sx.restore();
+    stroke(sx, tw * .22, tw * .2, 'rgba(255,255,255,.07)');
+    stroke(sx, -tw * .38, 1.2, 'rgba(127,224,225,.5)');
+  }
+  function seed() {
+    parts = []; var count = Math.round(L / (mob ? 12 : 14));
+    for (var i = 0; i < count; i++) {
+      var big = Math.random() < .42, u = (Math.random() * 2 - 1); u = Math.sign(u) * Math.pow(Math.abs(u), .8);
+      parts.push({ s: Math.random() * L, u: u, r: big ? (mob ? 1.2 : 1.5) + Math.pow(Math.random(), 2) * (mob ? 1.8 : 2.4) : .55 + Math.random() * .6, b: big, k: .82 + Math.random() * .36, w: 1 + Math.random() * 2, p: Math.random() * 6.3 });
+    }
+  }
+  function build() {
+    var w = track.clientWidth, h = track.clientHeight; if (!w || !h) return;
+    mob = mqMob.matches; dpr = Math.min(window.devicePixelRatio || 1, 2); W = w; H = h;
+    [canvas, stat, tmp].forEach(function (c) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); });
+    tw = parseFloat(getComputedStyle(root).getPropertyValue('--tube')) || 34; wi = tw * .64;
+    nodeC = centres(); nodeR = links[0].querySelector('.fp-node').offsetWidth / 2;
+    var pts = [], A = mob ? 7 : Math.min(24, nodeR * .62), i, sgn = 1;
+    if (!mob) {
+      var y0 = nodeC[0][1];
+      pts.push([-30, y0]); pts.push([nodeC[0][0] * .5, y0 - A * .8]);
+      for (i = 0; i < nodeC.length; i++) {
+        pts.push(nodeC[i]);
+        if (i < nodeC.length - 1) { pts.push([(nodeC[i][0] + nodeC[i + 1][0]) / 2, (nodeC[i][1] + nodeC[i + 1][1]) / 2 + A * sgn]); sgn = -sgn; }
+      }
+      var xe = nodeC[nodeC.length - 1][0]; pts.push([(xe + w) / 2, y0 + A * sgn * .8]); pts.push([w + 30, y0]);
+    } else {
+      var x0 = nodeC[0][0];
+      pts.push([x0, -20]);
+      for (i = 0; i < nodeC.length; i++) {
+        pts.push(nodeC[i]);
+        if (i < nodeC.length - 1) { pts.push([x0 + A * sgn, (nodeC[i][1] + nodeC[i + 1][1]) / 2]); sgn = -sgn; }
+      }
+      pts.push([x0, h + 20]);
+    }
+    var oldL = L;
+    spline(pts);
+    nodeS = nodeC.map(function (c) { var best = 0, bd = 1e9; for (var j = 0; j < N; j++) { var d = (X[j] - c[0]) * (X[j] - c[0]) + (Y[j] - c[1]) * (Y[j] - c[1]); if (d < bd) { bd = d; best = j; } } return best * STEP; });
+    if (!built || Math.abs(oldL - L) > 40) seed(); else parts.forEach(function (p) { p.s = p.s / (oldL || L) * L; });
+    if (litT0 < 0) { lit = litTo = built ? nodeS[sel] : lit; } else { litTo = nodeS[sel]; }
+    built = true;
+    paintStatic(); draw();
+  }
+  function idx(s) { return clamp(Math.round(s / STEP), 0, N - 1); }
+  function pumpDrive() { return .5 + .5 * Math.pow(.5 + .5 * Math.sin(clock * 5.2), 1.6); }
+  function draw() {
+    if (!N) return;
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.drawImage(stat, 0, 0); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var i, fadeE = mob ? 20 : 50;
+    /* the fluid that has reached the selected step glows */
+    if (lit > 1) {
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.save(); ctx.shadowColor = 'rgba(34,193,196,.9)'; ctx.shadowBlur = 14 * dpr; stroke(ctx, 0, wi * .7, 'rgba(34,193,196,.2)', 0, idx(lit)); ctx.restore();
+      stroke(ctx, 0, wi * .34, 'rgba(160,240,245,.2)', 0, idx(lit));
+      ctx.globalCompositeOperation = 'source-over';
+    }
+    /* laminar streaks: centre lane faster than the lanes near the wall */
+    ctx.globalCompositeOperation = 'lighter';
+    var lanes = [[-.5, .62, [10, 38]], [0, 1, [22, 44]], [.5, .62, [12, 40]]];
+    for (i = 0; i < lanes.length; i++) {
+      ctx.setLineDash(lanes[i][2]); ctx.lineDashOffset = -phase * lanes[i][1];
+      stroke(ctx, lanes[i][0] * wi * .5, i === 1 ? 1.8 : 1.1, i === 1 ? 'rgba(220,252,255,.24)' : 'rgba(200,245,255,.16)');
+    }
+    ctx.setLineDash([]); ctx.globalCompositeOperation = 'source-over';
+    /* direction chevrons */
+    var gap = mob ? 70 : 96, a = wi * .17, off = (phase * .55) % gap;
+    ctx.lineWidth = 1.6; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    for (var s = off; s < L; s += gap) {
+      var near = false; for (i = 0; i < nodeS.length; i++) if (Math.abs(s - nodeS[i]) < nodeR + 10) near = true;
+      if (near) continue;
+      var k = idx(s), al = clamp(Math.min(s, L - s) / fadeE, 0, 1) * (s < lit ? .62 : .34);
+      ctx.save(); ctx.translate(X[k], Y[k]); ctx.rotate(Math.atan2(TY[k], TX[k]));
+      ctx.strokeStyle = 'rgba(255,255,255,' + al.toFixed(3) + ')';
+      ctx.beginPath(); ctx.moveTo(-a * .9, -a * 1.15); ctx.lineTo(a * .5, 0); ctx.lineTo(-a * .9, a * 1.15); ctx.stroke();
+      ctx.restore();
+    }
+    /* bubbles and suspended particles */
+    for (i = 0; i < parts.length; i++) {
+      var p = parts[i], j = idx(p.s), room = wi * .5 - p.r - 1.2, lat = p.u * room + Math.sin(clock * p.w + p.p) * .7;
+      var x = X[j] + NX[j] * lat, y = Y[j] + NY[j] * lat, fa = clamp(Math.min(p.s, L - p.s) / fadeE, 0, 1);
+      if (fa <= 0) continue;
+      if (p.b) {
+        ctx.globalAlpha = fa;
+        ctx.beginPath(); ctx.arc(x, y, p.r, 0, 6.2832); ctx.fillStyle = 'rgba(225,250,255,.12)'; ctx.fill();
+        ctx.lineWidth = .8; ctx.strokeStyle = 'rgba(235,252,255,.78)'; ctx.stroke();
+        ctx.beginPath(); ctx.arc(x - p.r * .36, y - p.r * .36, Math.max(.45, p.r * .3), 0, 6.2832); ctx.fillStyle = 'rgba(255,255,255,.95)'; ctx.fill();
+      } else {
+        ctx.globalAlpha = fa * .6; ctx.beginPath(); ctx.arc(x, y, p.r, 0, 6.2832); ctx.fillStyle = '#c4f4fa'; ctx.fill();
+      }
+    }
+    ctx.globalAlpha = 1;
+    /* peristaltic rollers turning round the pump step */
+    if (pumpI >= 0 && nodeC[pumpI]) {
+      var c = nodeC[pumpI], R = nodeR + (mob ? 8 : 11), rr = mob ? 4 : 5.2;
+      ctx.beginPath(); ctx.arc(c[0], c[1], R, 0, 6.2832); ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(201,238,240,.22)'; ctx.stroke();
+      for (i = 0; i < 3; i++) {
+        var ang = rot + i * 2.0944, rx = c[0] + Math.cos(ang) * R, ry = c[1] + Math.sin(ang) * R;
+        var gr = ctx.createRadialGradient(rx - rr * .35, ry - rr * .4, rr * .1, rx, ry, rr);
+        gr.addColorStop(0, '#ffffff'); gr.addColorStop(.45, '#cfdbe3'); gr.addColorStop(1, '#5d7182');
+        ctx.beginPath(); ctx.arc(rx, ry, rr, 0, 6.2832); ctx.fillStyle = gr; ctx.fill();
+        ctx.lineWidth = .8; ctx.strokeStyle = 'rgba(8,24,40,.6)'; ctx.stroke();
+      }
+    }
+    /* travelling pulse head */
+    if (litT0 >= 0) {
+      var h = idx(lit), hx = X[h], hy = Y[h], rg = ctx.createRadialGradient(hx, hy, 0, hx, hy, wi * 1.9);
+      rg.addColorStop(0, 'rgba(255,255,255,.95)'); rg.addColorStop(.25, 'rgba(160,245,250,.7)'); rg.addColorStop(1, 'rgba(34,193,196,0)');
+      ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(hx, hy, wi * 1.9, 0, 6.2832); ctx.fill(); ctx.globalCompositeOperation = 'source-over';
+    }
+  }
+  function tick(now) {
+    if (!running) return;
+    var dt = Math.min(.05, (now - (last || now)) / 1000); last = now; clock += dt;
+    var drive = pumpDrive(), v = mob ? 40 : 54;
+    phase += dt * v * drive; rot += dt * 2.4 * drive;
+    for (var i = 0; i < parts.length; i++) { var p = parts[i]; p.s += dt * v * drive * p.k * (1.08 - .78 * p.u * p.u); if (p.s > L) p.s -= L; }
+    if (litT0 >= 0) {
+      var t = clamp((now - litT0) / LIT_MS, 0, 1), e = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      lit = litFrom + (litTo - litFrom) * e; if (t >= 1) { litT0 = -1; lit = litTo; }
+    }
+    draw();
+    raf = requestAnimationFrame(tick);
+  }
+  function sync() {
+    var go = inView && !document.hidden && !still() && built;
+    if (go && !running) { running = true; last = 0; raf = requestAnimationFrame(tick); }
+    else if (!go && running) { running = false; cancelAnimationFrame(raf); }
+    if (!go && built) { if (litT0 >= 0) { litT0 = -1; lit = litTo; } draw(); }
+  }
+  function place() {
+    if (mqMob.matches) {
+      if (pop.parentNode !== steps[sel]) steps[sel].appendChild(pop);
+      pop.style.removeProperty('--cx'); pop.style.removeProperty('--sx');
+      return;
+    }
+    if (pop.parentNode !== root) root.appendChild(pop);
+    var n = links[sel].querySelector('.fp-node'), x = n.offsetLeft + n.offsetWidth / 2, pw = pop.offsetWidth, rw = root.clientWidth;
+    var cx = clamp(x - pw / 2, 0, Math.max(0, rw - pw));
+    pop.style.setProperty('--cx', cx + 'px'); pop.style.setProperty('--sx', clamp(x - cx, 28, pw - 28) + 'px');
+  }
+  function select(i, pulse) {
+    sel = i;
+    steps.forEach(function (li, k) { li.classList.toggle('is-on', k === i); links[k].setAttribute('aria-expanded', k === i ? 'true' : 'false'); });
+    items.forEach(function (it, k) {
+      var on = k === i, cta = it.querySelector('.fp-cta');
+      it.classList.toggle('is-on', on);
+      if (on) { it.removeAttribute('aria-hidden'); cta.removeAttribute('tabindex'); } else { it.setAttribute('aria-hidden', 'true'); cta.setAttribute('tabindex', '-1'); }
+    });
+    place();
+    if (mqMob.matches) build();
+    litFrom = lit; litTo = nodeS[i] || 0;
+    if (pulse && running) litT0 = performance.now(); else { litT0 = -1; lit = litTo; draw(); }
+  }
+  links.forEach(function (a, i) {
+    a.setAttribute('aria-controls', 'fp-item-' + i); a.setAttribute('aria-expanded', 'false');
+    a.addEventListener('click', function (e) {
+      if (sel === i && steps[i].classList.contains('is-on')) return;
+      e.preventDefault(); select(i, true);
+    });
+    a.addEventListener('keydown', function (e) {
+      var k = e.key, j = -1;
+      if (k === 'ArrowRight' || k === 'ArrowDown') j = Math.min(links.length - 1, i + 1);
+      else if (k === 'ArrowLeft' || k === 'ArrowUp') j = Math.max(0, i - 1);
+      else if (k === 'Home') j = 0; else if (k === 'End') j = links.length - 1;
+      if (j < 0) return;
+      e.preventDefault(); links[j].focus(); select(j, true);
+    });
+  });
+  var firstView = true;
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) {
+      inView = en[0].isIntersecting; sync();
+      if (inView && firstView) { firstView = false; lit = 0; select(sel, true); }
+    }, { rootMargin: '80px 0px' }).observe(root);
+  } else { inView = true; }
+  document.addEventListener('visibilitychange', sync);
+  new MutationObserver(sync).observe(html, { attributes: true, attributeFilter: ['data-motion'] });
+  if (mqRed.addEventListener) mqRed.addEventListener('change', sync);
+  var rq = 0, relayout = function () { cancelAnimationFrame(rq); rq = requestAnimationFrame(function () { place(); build(); }); };
+  if ('ResizeObserver' in window) new ResizeObserver(relayout).observe(track); else window.addEventListener('resize', relayout);
+  if (mqMob.addEventListener) mqMob.addEventListener('change', relayout);
+  steps[0].classList.add('is-on'); links[0].setAttribute('aria-expanded', 'true');
+  place(); build(); sync();
+})();

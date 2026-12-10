@@ -14,27 +14,52 @@
       {
         "label": "Mixing Solutions",
         "art": "mixing",
-        "href": "/solutions/sanisure-usa/#mixed4sure"
+        "href": "/solutions/sanisure-usa/#mixed4sure",
+        "brand": "SaniSure®",
+        "title": "Mixed4Sure™",
+        "text": "Small-volume single-use mixing platform, built into ready-to-use bottles and carboys.",
+        "image": "/images/products/mixing-cutout.webp",
+        "cta": "View specs"
       },
       {
         "label": "Pump Application Tubing",
         "art": "pump",
-        "href": "/solutions/synsil-silicone-tubing/"
+        "href": "/solutions/synsil-silicone-tubing/",
+        "brand": "SynSil™",
+        "title": "SynSil™ silicone tubing",
+        "text": "Platinum-cured silicone tubing, made and packed in a cleanroom, for BioPharma fluid handling.",
+        "image": "/images/products/synsil-silicone-tubing-cutout.webp",
+        "cta": "View specs"
       },
       {
         "label": "Fluid Transfer Application",
         "art": "tubing",
-        "href": "/solutions/sanisure-usa/#tubing"
+        "href": "/solutions/sanisure-usa/#tubing",
+        "brand": "SaniSure®",
+        "title": "SaniSure® pharma-grade tubing",
+        "text": "Pharma-grade tubing for aseptic fluid transfer and pumping.",
+        "image": "/images/products/pharma-grade-tubing-cutout.webp",
+        "cta": "View specs"
       },
       {
         "label": "Gaskets & Fittings",
         "art": "fittings",
-        "href": "/solutions/gaskets-fittings/"
+        "href": "/solutions/gaskets-fittings/",
+        "brand": "SynSil™",
+        "title": "Sanitary gaskets and fittings",
+        "text": "Sanitary collared and non-collared TC gaskets, O-rings and silicone washers in platinum-cured silicone.",
+        "image": "/images/products/gaskets-fittings-cutout.webp",
+        "cta": "View specs"
       },
       {
         "label": "Hose Assemblies",
         "art": "hose",
-        "href": "/solutions/custom-assemblies/#hose-assemblies"
+        "href": "/solutions/custom-assemblies/#hose-assemblies",
+        "brand": "SynSil™",
+        "title": "Hose assemblies",
+        "text": "Hose assemblies built to your specification and crimped in our cleanroom.",
+        "image": "/images/products/hose-assemblies-cutout.webp",
+        "cta": "View specs"
       }
     ]
   },
