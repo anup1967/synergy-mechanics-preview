@@ -4255,3 +4255,6 @@ html[data-motion="paused"] .fp-ring { animation-play-state: paused; }
 @media (min-width: 901px) { .s2-hero .s2-art-glass { width: 108%; margin-left: -4%; } }
 @media (prefers-reduced-motion: reduce) { .s2-art-glass img.hero-glass { animation: none; } }
 html[data-motion="paused"] .s2-art-glass img.hero-glass { animation-play-state: paused; }
+/* only the glass plate: no card frame, just its own shadow on the silk */
+.s2-art-glass img.hero-glass { aspect-ratio: 1870 / 1028; border-radius: 0; box-shadow: none; background: none;
+  filter: drop-shadow(0 34px 38px rgba(0, 6, 20, .55)) drop-shadow(0 6px 10px rgba(0, 6, 20, .35)); }

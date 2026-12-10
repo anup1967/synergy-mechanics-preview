@@ -717,7 +717,7 @@ const solHero = () => {
       <div class="actions"><a class="btn" href="#enquire">Discuss a project</a><a class="btn btn-ghost" href="#section-a">Explore the range</a></div>
     </div>
     <div class="s2-hero-art">
-      <div class="s2-art s2-art-glass"><img ${imgAttrs('/images/solutions/hero-glass.webp', '(max-width: 900px) 92vw, 760px')} class="hero-glass" alt="SynSil reinforced hoses, braided hose assembly, molded silicone parts, gaskets and SS316L fittings laid out on a glass plate" fetchpriority="high" decoding="async"></div>
+      <div class="s2-art s2-art-glass"><img ${imgAttrs('/images/solutions/hero-plate.webp', '(max-width: 900px) 92vw, 780px')} class="hero-glass" alt="SynSil reinforced hoses, braided hose assembly, molded silicone parts, gaskets and SS316L fittings laid out on a glass plate" fetchpriority="high" decoding="async"></div>
     </div>
   </div>
   <div class="wrap">
