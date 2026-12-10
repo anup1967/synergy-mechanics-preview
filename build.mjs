@@ -485,10 +485,21 @@ const homeInclusion = () => {
   </div>
 </section>`;
 };
-const aboutCompact = () => `<section class="about-compact section" aria-labelledby="about-h"><div class="wrap ac-grid">
-  <div data-reveal><p class="kicker">About us</p><h2 id="about-h">${esc(home.about.heading)}</h2><div class="actions"><a class="btn btn-ghost" href="/about/">${esc(home.about.link)}</a></div></div>
-  ${missionVision()}
-</div></section>`;
+const habIcons = {
+  Mission: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg>',
+  Vision: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+  Values: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8-4.3-4.1 5.9-.8z"/></svg>'
+};
+const aboutCompact = () => { const cards = [home.mission, home.vision, { title: pages.about.values[2].heading, text: pages.about.values[2].text }];
+  return `<section class="about-compact section hab" aria-labelledby="about-h"><div class="wrap">
+  <div class="hab-top">
+    <div class="hab-head" data-reveal><p class="kicker">About us</p><h2 id="about-h">${esc(home.about.heading)}</h2></div>
+    <div class="hab-intro" data-reveal><p>${esc(home.about.text)}</p>
+      <ul class="hab-facts"><li><b>${esc(String(site.founded))}</b><span>Founded</span></li><li><b>ISO 9001:2015</b><span>Certified</span></li><li><b>GMP</b><span>Certificate of compliance</span></li><li><b>ISO Class 7</b><span>Cleanroom</span></li></ul>
+      <a class="btn btn-ghost" href="/about/">${esc(home.about.link)} <span aria-hidden="true">→</span></a></div>
+  </div>
+  <ul class="hab-cards">${cards.map((c, i) => `<li data-reveal style="--i:${i}"><span class="hab-ico" aria-hidden="true">${habIcons[c.title] || ''}</span><span class="hab-n" aria-hidden="true">0${i + 1}</span><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p></li>`).join('')}</ul>
+</div></section>`; };
 
 // Home
 add('/', layout({
