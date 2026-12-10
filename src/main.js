@@ -1177,8 +1177,10 @@ var smRank = (function () {
   var pumpI = steps.findIndex ? steps.findIndex(function (li) { return li.getAttribute('data-art') === 'pump'; }) : 1;
 
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  var offX = 0;
   function centres() {
-    return links.map(function (a) { var n = a.querySelector('.fp-node'); return [n.offsetLeft + n.offsetWidth / 2, n.offsetTop + n.offsetHeight / 2]; });
+    offX = track.getBoundingClientRect().left - canvas.getBoundingClientRect().left;
+    return links.map(function (a) { var n = a.querySelector('.fp-node'); return [n.offsetLeft + n.offsetWidth / 2 + offX, n.offsetTop + n.offsetHeight / 2]; });
   }
   /* centripetal Catmull-Rom through the key points, then resampled at an even arc step */
   function spline(pts) {
@@ -1265,7 +1267,7 @@ var smRank = (function () {
     }
   }
   function build() {
-    var w = track.clientWidth, h = track.clientHeight; if (!w || !h) return;
+    var w = canvas.clientWidth || track.clientWidth, h = track.clientHeight; if (!w || !h) return;
     mob = mqMob.matches; dpr = Math.min(window.devicePixelRatio || 1, 2); W = w; H = h;
     [canvas, stat, tmp].forEach(function (c) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); });
     tw = parseFloat(getComputedStyle(root).getPropertyValue('--tube')) || 34; wi = tw * .64;
@@ -1392,20 +1394,29 @@ var smRank = (function () {
     var n = links[sel].querySelector('.fp-node'), x = n.offsetLeft + n.offsetWidth / 2, pw = pop.offsetWidth, rw = root.clientWidth;
     var cx = clamp(x - pw / 2, 0, Math.max(0, rw - pw));
     pop.style.setProperty('--cx', cx + 'px'); pop.style.setProperty('--sx', clamp(x - cx, 28, pw - 28) + 'px');
+    var lb = links[sel].querySelector('.fp-label').getBoundingClientRect(), gap = pop.getBoundingClientRect().top - lb.bottom - 8;
+    pop.style.setProperty('--sh', Math.max(10, gap) + 'px');
   }
   function select(i, pulse) {
     sel = i;
     steps.forEach(function (li, k) { li.classList.toggle('is-on', k === i); links[k].setAttribute('aria-expanded', k === i ? 'true' : 'false'); });
     items.forEach(function (it, k) {
-      var on = k === i, cta = it.querySelector('.fp-cta');
+      var on = k === i, foc = it.querySelectorAll('a, button');
       it.classList.toggle('is-on', on);
-      if (on) { it.removeAttribute('aria-hidden'); cta.removeAttribute('tabindex'); } else { it.setAttribute('aria-hidden', 'true'); cta.setAttribute('tabindex', '-1'); }
+      if (on) it.removeAttribute('aria-hidden'); else it.setAttribute('aria-hidden', 'true');
+      for (var f = 0; f < foc.length; f++) { if (on) foc[f].removeAttribute('tabindex'); else foc[f].setAttribute('tabindex', '-1'); }
     });
     place();
     if (mqMob.matches) build();
     litFrom = lit; litTo = nodeS[i] || 0;
     if (pulse && running) litT0 = performance.now(); else { litT0 = -1; lit = litTo; draw(); }
   }
+  root.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-fp-go]');
+    if (!b || b.disabled) return;
+    var j = +b.getAttribute('data-fp-go'); select(j, true);
+    var nb = items[j].querySelector(b.classList.contains('fp-prev') && j > 0 ? '.fp-prev' : '.fp-next'); if (nb) nb.focus({ preventScroll: true });
+  });
   links.forEach(function (a, i) {
     a.setAttribute('aria-controls', 'fp-item-' + i); a.setAttribute('aria-expanded', 'false');
     a.addEventListener('click', function (e) {

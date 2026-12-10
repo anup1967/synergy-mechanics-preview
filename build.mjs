@@ -317,6 +317,14 @@ function pathDiagram() {
     return `<div class="fp-item${i === 0 ? ' is-on' : ''}" data-fp-item="${i}" id="fp-item-${i}"${i === 0 ? '' : ' aria-hidden="true"'}>
       <figure class="fp-fig"${bleed ? ` data-bleed="${bleed}"` : ''}><img src="${ver(small)}" srcset="${ver(small)} 480w, ${ver(img)} 960w" sizes="(max-width: 720px) 70vw, 240px" alt="" loading="lazy" decoding="async" width="480" height="360"><figcaption>Illustration</figcaption></figure>
       <div class="fp-body"><p class="fp-kick"><span class="fp-kick-n">0${i + 1}</span>${esc(st.label)}</p><h3>${esc(st.title)}</h3>${st.title.includes(st.brand.replace(/[™®]/g, '')) ? '' : `<p class="fp-brand">${esc(st.brand)}</p>`}<p class="fp-text">${esc(st.text)}</p><a class="btn fp-cta" href="${st.href}"${i === 0 ? '' : ' tabindex="-1"'}>${esc(st.cta)}<span class="sr-only">: ${esc(st.title)}</span> <span aria-hidden="true">→</span></a></div>
+      <div class="fp-side">
+        <p class="fp-count">Step <b>0${i + 1}</b> of 0${steps.length}</p>
+        <div class="fp-dots" aria-hidden="true">${steps.map((_, k) => `<span${k === i ? ' class="on"' : ''}></span>`).join('')}</div>
+        <div class="fp-nav">
+          <button type="button" class="fp-prev" data-fp-go="${i - 1}"${i === 0 ? ' disabled' : ''}${i === 0 ? '' : ` aria-label="Previous step: ${esc(steps[i - 1].label)}"`}${i === 0 ? '' : ' tabindex="-1"'}><span aria-hidden="true">←</span></button>
+          <button type="button" class="fp-next" data-fp-go="${(i + 1) % steps.length}"${i === 0 ? '' : ' tabindex="-1"'}>${i + 1 < steps.length ? `<span class="fp-next-k">Next</span> ${esc(steps[i + 1].label)}` : '<span class="fp-next-k">Back to</span> the start'} <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
     </div>`;
   }).join('');
   return `<div class="fp" data-fp>
