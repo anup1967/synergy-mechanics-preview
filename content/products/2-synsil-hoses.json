@@ -69,25 +69,25 @@
     },
     {
       "code": "WRH",
-      "reinforcement": "Stainless steel helical wire",
+      "reinforcement": "SS 304 helical wire",
       "list": [
         "1 to 2.5 in inside diameter",
         "30 to 60 PSI working pressure",
         "Vacuum resistant, up to 200 °C"
       ],
       "card": "/images/cards/hose-wrh.webp",
-      "alt": "SynSil WRH hose: platinum-cured silicone hose with a stainless steel helical wire"
+      "alt": "SynSil WRH hose: platinum-cured silicone hose with an SS 304 helical wire"
     },
     {
       "code": "WFH",
-      "reinforcement": "Fabric and stainless steel wire",
+      "reinforcement": "Polyester fabric and SS 304 helical wire reinforced",
       "list": [
         "0.5 to 2.5 in inside diameter",
         "80 to 180 PSI working pressure",
         "Up to 200 °C"
       ],
       "card": "/images/cards/hose-wfh.webp",
-      "alt": "SynSil WFH hose: platinum-cured silicone hose reinforced with fabric and stainless steel wire"
+      "alt": "SynSil WFH hose: platinum-cured silicone hose reinforced with polyester fabric and SS 304 helical wire"
     }
   ]
 }

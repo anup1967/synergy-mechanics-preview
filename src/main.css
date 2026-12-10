@@ -3972,3 +3972,14 @@ html.js .tube-step:not(.is-on) { opacity: .18; }
     background: linear-gradient(180deg, rgba(11,31,49,.85) 0%, rgba(11,31,49,.55) 22%, rgba(11,31,49,.55) 78%, rgba(11,31,49,.88) 100%) !important; }
 }
 .s2-hero .bg-s2::before { transition: opacity 1.2s ease; }
+/* Company name: bold italic Arial everywhere, no mark (the ® lives only on the logo) */
+.sm-name, .sm-name *, h1 .sm-name, h2 .sm-name, h3 .sm-name, .kicker .sm-name, .eyebrow .sm-name {
+  font-family: Arial, "Helvetica Neue", Helvetica, "Liberation Sans", sans-serif !important; font-weight: 700 !important; font-style: italic !important; letter-spacing: 0 !important; }
+.sm-name { text-transform: none !important; }
+.sm-name .sm-syn { text-transform: uppercase !important; }
+/* Brand names keep their own capitals even inside uppercase labels: SynSil, SaniSure (as SaniSure writes it) */
+.ss, .sn { text-transform: none !important; }
+.kicker .sn, .s2-kicker .sn, .eyebrow .sn { letter-spacing: .02em; }
+/* About: the cleanroom and quality bands share one photograph, top half and bottom half, so they read as one scene */
+#cleanroom .bg-photo img { object-position: 50% 0% !important; }
+#quality .bg-photo img { object-position: 50% 100% !important; }

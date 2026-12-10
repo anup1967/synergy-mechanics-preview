@@ -1057,7 +1057,7 @@ add('/about/', layout({
   description: ab.metaDescription,
   current: '/about/',
   body: `
-<section class="page-head photo-head">${bgImg('/images/team/team-07-team-at-line.webp')}<div class="wrap"><h1>${esc(ab.title)}</h1><p class="lead">${esc(ab.lead)}</p></div></section>
+<section class="page-head photo-head">${bgImg('/images/team/about-head.webp')}<div class="wrap"><h1>${esc(ab.title)}</h1><p class="lead">${esc(ab.lead)}</p></div></section>
 ${storySplit(st['who-we-are'], false, photoFig(st['who-we-are'].photo, 'split-media', '(max-width: 900px) 92vw, 560px'))}
 ${storySplit(st['what-we-make'], true, frameFig(st['what-we-make'].photo, 'split-media', '(max-width: 900px) 92vw, 560px'))}
 <div class="story-duo">${storyBand(st.cleanroom)}${storyBand(st.quality)}</div>
@@ -1351,7 +1351,7 @@ rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 /* Trademark mark after every SynSil and Synergy Mechanics, and the registered mark after every SaniSure in visible text, alt text and labels.
    Tags, URLs, scripts and styles are left alone. Already-marked names are skipped. */
-const TM = /\b(SynSil|Synergy Mechanics)(?!™)/g;
+const TM = /\b(SynSil)(?!™)/g;
 const REG = /\bSaniSure(?![®™])/g;
 const ATTR = /\b(alt|aria-label|title|content|placeholder|data-titles)="([^"]*)"/g;
 function withTm(html) {
@@ -1368,8 +1368,11 @@ function withTm(html) {
       }
       if (skip) return chunk;
       const t2 = chunk.replace(TM, '$1™').replace(REG, 'SaniSure®');
-      const SMN = '<span class="sm-syn">Synergy</span> Mechanics™';
-      return plain ? t2 : t2.replace(/Synergy Mechanics™( Private Limited)?/g, (m, legal) => legal ? `<span class="sm-name sm-legal"><span class="sm-nw">${SMN}</span> Private Limited</span>` : `<span class="sm-name">${SMN}</span>`).replace(/SynSil™/g, '<span class="ss">SynSil™</span>');
+      const SMN = '<span class="sm-syn">Synergy</span> Mechanics';
+      return plain ? t2 : t2
+        .replace(/Synergy Mechanics™?( Private Limited| Pvt\.? Ltd\.?)?/g, (m, legal) => legal ? `<span class="sm-name sm-legal"><span class="sm-nw">${SMN}</span>${legal}</span>` : `<span class="sm-name">${SMN}</span>`)
+        .replace(/SynSil™/g, '<span class="ss">SynSil™</span>')
+        .replace(/SaniSure®/g, '<span class="sn">SaniSure®</span>');
     })
     .join('');
 }

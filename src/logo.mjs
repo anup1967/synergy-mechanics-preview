@@ -18,6 +18,6 @@ export const logoSvg = (cls = 'logo-svg', id = 'lg') => {
 <g id="${id}-wm"><text transform="skewX(-12)" x="87.9" y="69.6" font-family="Inter Display, Inter, sans-serif" font-weight="600" font-size="24.8" textLength="121" lengthAdjust="spacingAndGlyphs">SYNERGY</text><text transform="skewX(-12)" x="128.6" y="84" font-family="Inter, sans-serif" font-weight="500" font-size="13.8" textLength="78" lengthAdjust="spacingAndGlyphs">Mechanics</text></g>
 ${mask(1, ['b', 'v'])}${mask(2, ['v'])}${mask(3, [])}</defs>
 <g class="rings"><g mask="url(#${id}-m1)">${ring('m')}</g><g mask="url(#${id}-m2)">${ring('b')}</g><g mask="url(#${id}-m3)">${ring('v')}</g></g>
-<g class="wordmark"><use href="#${id}-wm" stroke="currentColor" stroke-width=".18" stroke-linejoin="round"/><text class="tm" x="196.5" y="56" font-family="Inter, sans-serif" font-weight="600" font-size="22">®</text></g>
+<g class="wordmark"><use href="#${id}-wm" stroke="currentColor" stroke-width=".18" stroke-linejoin="round"/><g class="tm" aria-hidden="true"><circle cx="205" cy="47.5" r="7.4" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="205" y="51.4" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="10.6" fill="currentColor" stroke="none">R</text></g></g>
 </svg>`;
 };

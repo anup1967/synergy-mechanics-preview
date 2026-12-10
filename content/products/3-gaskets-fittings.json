@@ -3,8 +3,8 @@
   "title": "Sanitary gaskets and fittings",
   "short": "Sanitary gaskets and fittings",
   "art": "fittings",
-  "metaDescription": "SynSil sanitary collared TC gaskets, O-rings and silicone washers in platinum-cured silicone. Other materials available on enquiry.",
-  "lead": "Sanitary collared TC gaskets, O-rings and silicone washers in platinum-cured silicone.",
+  "metaDescription": "SynSil sanitary collared and non-collared TC gaskets, O-rings and silicone washers in platinum-cured silicone. Other materials available on enquiry.",
+  "lead": "Sanitary collared and non-collared TC gaskets, O-rings and silicone washers in platinum-cured silicone.",
   "what": [
     "Our gaskets and O-rings seal the connections in a sanitary fluid path. They are molded from high-purity platinum-cured silicone for leak-proof sealing of sterile lines, work from -20 to 200 °C, and suit SIP and CIP cleaning.",
     "Other materials are available on enquiry."
@@ -19,7 +19,7 @@
     "Other materials available on enquiry."
   ],
   "options": [
-    "Sanitary collared TC gaskets",
+    "Sanitary collared and non-collared TC gaskets",
     "O-rings",
     "Silicone washers",
     "Working range -20 to 200 °C"
@@ -36,7 +36,7 @@
     }
   ],
   "inquire": [
-    "Item: sanitary collared TC gasket, O-ring or washer",
+    "Item: sanitary collared or non-collared TC gasket, O-ring or washer",
     "Connection size",
     "Fluid, temperature and pressure",
     "Cleaning or sterilisation method",
@@ -49,7 +49,7 @@
     "title": "Sanitary gaskets and fittings",
     "intro": "Sanitary gaskets and O-rings with lot certification to support compliance.",
     "list": [
-      "Sanitary collared TC gaskets",
+      "Sanitary collared and non-collared TC gaskets",
       "O-rings",
       "Silicone washers",
       "Platinum-cured silicone",
@@ -58,7 +58,7 @@
   },
   "card": "/images/cards/gaskets.webp",
   "items": [
-    "Sanitary collared TC gaskets",
+    "Sanitary collared and non-collared TC gaskets",
     "O-rings",
     "Silicone washers"
   ],
