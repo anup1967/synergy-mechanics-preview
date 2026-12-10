@@ -3954,3 +3954,21 @@ html.js .tube-step:not(.is-on) { opacity: .18; }
   .flow-info-img { max-width: 22rem; }
 }
 @media (max-width: 760px) { .flow-svg { margin-bottom: -10%; } }
+/* logo: wider box for the registered mark beside the Y */
+.brand .logo-svg { aspect-ratio: 192 / 116 !important; }
+.logo-svg .tm { fill: currentColor; }
+
+/* One treatment for every background video: the same fade-in, the same scrim, and the same soft fade
+   into the section at its top and bottom edges. */
+.bg-video video { transition: opacity 1.2s ease !important; filter: none !important; }
+.bg-video::before { transition: opacity 1.2s ease; }
+.bg-video.has-video::before { opacity: 0; }
+.bg-hero::after, .bg-path::after, .bg-cta::after, .video-head .bg-video::after, .bg-head::after {
+  background:
+    linear-gradient(180deg, rgba(11,31,49,.85) 0%, rgba(11,31,49,0) 16%, rgba(11,31,49,0) 84%, rgba(11,31,49,.85) 100%),
+    linear-gradient(90deg, rgba(11,31,49,.9) 0%, rgba(11,31,49,.68) 38%, rgba(11,31,49,.52) 70%, rgba(11,31,49,.46) 100%) !important; }
+@media (max-width: 900px) {
+  .bg-hero::after, .bg-path::after, .bg-cta::after, .video-head .bg-video::after, .bg-head::after {
+    background: linear-gradient(180deg, rgba(11,31,49,.85) 0%, rgba(11,31,49,.55) 22%, rgba(11,31,49,.55) 78%, rgba(11,31,49,.88) 100%) !important; }
+}
+.s2-hero .bg-s2::before { transition: opacity 1.2s ease; }

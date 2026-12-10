@@ -519,7 +519,7 @@ ${statsBand()}
 ${trustedSection()}
 ${productFinder()}
 <section class="on-dark path-section section">
-  ${bgVideo('material', 'bg-path')}
+  ${bgVideo('fluid', 'bg-path')}
   <div class="wrap">
     <div class="path-head">
       <h2>${esc(home.path.heading)}</h2>
@@ -1094,7 +1094,7 @@ add('/quality-support/', layout({
   description: q.metaDescription,
   current: '/quality-support/',
   body: `
-<section class="page-head photo-head video-head">${bgVideo('material', 'bg-head')}<div class="wrap"><h1>${esc(q.title)}</h1><p class="lead">${esc(q.lead)}</p></div></section>
+<section class="page-head photo-head video-head">${bgVideo('fluid', 'bg-head')}<div class="wrap"><h1>${esc(q.title)}</h1><p class="lead">${esc(q.lead)}</p></div></section>
 <section class="wrap" style="padding-bottom:var(--section)">
   <h2 class="sr-only">How we support you</h2>
   <div class="pairs">${q.services.map((s) => `<div><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div>`).join('')}</div>
