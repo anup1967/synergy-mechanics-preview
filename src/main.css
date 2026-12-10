@@ -4071,3 +4071,11 @@ html[data-motion="paused"] .fp-ring { animation-play-state: paused; }
 .fp-item { grid-template-columns: 16.5rem minmax(0, 1fr); }
 @media (max-width: 720px) { .fp-pop { width: auto; } .fp-item { grid-template-columns: 1fr; } }
 .fp .fp-body h3 + .fp-text { margin-top: .6rem; }
+@media (prefers-reduced-motion: reduce) and (min-width: 1001px) { .logo-marquee .logos-track { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+/* rail sections with several photos: lay them side by side instead of a tall stack */
+@media (min-width: 761px) {
+  .rail-body:has(> .rail-photo + .rail-photo) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem 1.1rem; align-items: start; }
+  .rail-body:has(> .rail-photo + .rail-photo) > :not(.rail-photo) { grid-column: 1 / -1; }
+  .rail-body:has(> .rail-photo + .rail-photo) > .rail-photo { margin: 0; max-width: none; width: 100%; }
+  .rail-body:has(> .rail-photo + .rail-photo) > .rail-photo figcaption { font-size: .8rem; }
+}
