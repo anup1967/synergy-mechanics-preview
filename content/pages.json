@@ -61,7 +61,7 @@
         "kicker": "Cleanroom and people",
         "heading": "Made and packed in our own cleanroom",
         "text": "Our production team works in cleanroom clothing and follows the same handling routine for every batch, from extrusion to packing.",
-        "bg": "/images/team/band-cleanroom-quality.webp"
+        "bg": "/images/team/team-04-extrusion-line.webp"
       },
       {
         "id": "quality",
@@ -72,7 +72,7 @@
           "href": "/quality-support/",
           "label": "Quality and support"
         },
-        "bg": "/images/team/band-cleanroom-quality.webp"
+        "bg": "/images/team/team-02-control-panel.webp"
       },
       {
         "id": "inclusion",

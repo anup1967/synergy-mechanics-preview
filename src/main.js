@@ -1437,3 +1437,253 @@ var smRank = (function () {
   steps[0].classList.add('is-on'); links[0].setAttribute('aria-expanded', 'true');
   place(); build(); sync();
 })();
+
+/* Solutions tubing story: a translucent silicone tube rendered in 3D, driven by the stage's data-step */
+(function () {
+  var stage = document.querySelector('[data-tube-stage]');
+  if (!stage) return;
+  var cv = stage.querySelector('.tube-3d');
+  var ctx = cv && cv.getContext && cv.getContext('2d');
+  if (!ctx) return;
+  stage.classList.add('is-3d');
+  var html = document.documentElement, red = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var still = function () { return red.matches || html.getAttribute('data-motion') === 'paused'; };
+  var font = (getComputedStyle(html).getPropertyValue('--font-ui') || 'Inter, sans-serif').trim();
+  /* camera targets for each step */
+  var STEPS = {
+    1: { yaw: .52, pitch: .40, sc: 1, ox: 0, oy: 0, fluid: 0, glow: 0, lab: 0, small: 0 },
+    2: { yaw: 1.5708, pitch: 0, sc: 1.9, ox: 0, oy: 0, fluid: 0, glow: 0, lab: 0, small: 0 },
+    3: { yaw: 1.5708, pitch: 0, sc: 1.6, ox: -20, oy: 0, fluid: 0, glow: 1, lab: 1, small: 0 },
+    4: { yaw: .2, pitch: .08, sc: 1, ox: 0, oy: 0, fluid: 1, glow: 0, lab: 0, small: 0 },
+    5: { yaw: .34, pitch: .09, sc: .52, ox: -150, oy: -18, fluid: 1, glow: 0, lab: 0, small: 1 }
+  };
+  var KEYS = ['yaw', 'pitch', 'sc', 'ox', 'oy', 'glow', 'lab', 'small'];
+  var cur = {}, from = {}, to = STEPS[1], t0 = 0, DUR = 1150, fluid = 0, fluidTo = 0;
+  KEYS.forEach(function (k) { cur[k] = to[k]; });
+  var W = 0, H = 0, dpr = 1, unit = 1, clock = 0, last = 0, running = false, inView = false, raf = 0, bubbles = [];
+  for (var i = 0; i < 30; i++) bubbles.push({ t: Math.random(), a: Math.random() * 6.283, rr: Math.sqrt(Math.random()) * .78, sz: .9 + Math.random() * 1.9, v: .05 + Math.random() * .06 });
+  var MAIN = { R: 62, r: 40, L: 440 }, SMALL = [{ R: 44, r: 27, L: 210 }, { R: 31, r: 18, L: 160 }, { R: 21, r: 11, L: 120 }];
+  var F = 1500;
+
+  function v3(x, y, z) { return [x, y, z]; }
+  function add(a, b, k) { return [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k]; }
+  function cross(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }
+  function norm(a) { var m = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / m, a[1] / m, a[2] / m]; }
+  function proj(p) { var k = F / (F - p[2]) * unit; return [W / 2 + p[0] * k, H / 2 - p[1] * k, k]; }
+  function ring(E, rad, d, n) {
+    var a = Math.abs(d[1]) < .9 ? [0, 1, 0] : [1, 0, 0], u = norm(cross(d, a)), w = cross(d, u), out = [];
+    for (var j = 0; j < n; j++) { var th = j / n * 6.2832, c = Math.cos(th), s = Math.sin(th); out.push(proj([E[0] + rad * (u[0] * c + w[0] * s), E[1] + rad * (u[1] * c + w[1] * s), E[2] + rad * (u[2] * c + w[2] * s)])); }
+    return out;
+  }
+  function hull(pts) {
+    var p = pts.slice().sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }), lo = [], up = [], i;
+    function cr(o, a, b) { return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]); }
+    for (i = 0; i < p.length; i++) { while (lo.length > 1 && cr(lo[lo.length - 2], lo[lo.length - 1], p[i]) <= 0) lo.pop(); lo.push(p[i]); }
+    for (i = p.length - 1; i >= 0; i--) { while (up.length > 1 && cr(up[up.length - 2], up[up.length - 1], p[i]) <= 0) up.pop(); up.push(p[i]); }
+    up.pop(); lo.pop(); return lo.concat(up);
+  }
+  function poly(pts, rev) {
+    if (!rev) { ctx.moveTo(pts[0][0], pts[0][1]); for (var i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]); }
+    else { ctx.moveTo(pts[pts.length - 1][0], pts[pts.length - 1][1]); for (var j = pts.length - 2; j >= 0; j--) ctx.lineTo(pts[j][0], pts[j][1]); }
+    ctx.closePath();
+  }
+  function rgba(c, a) { return 'rgba(' + c + ',' + a.toFixed(3) + ')'; }
+
+  function drawTube(T) {
+    var d = T.d, A = add(T.c, d, -T.L / 2), B = add(T.c, d, T.L / 2), alpha = T.alpha;
+    var near = B[2] >= A[2] ? B : A, far = near === B ? A : B, sgn = near === B ? 1 : -1;
+    var N = 72;
+    var oN = ring(near, T.R, d, N), iN = ring(near, T.r, d, N), oF = ring(far, T.R, d, N), iF = ring(far, T.r, d, N);
+    var pA = proj(A), pB = proj(B), ax = pB[0] - pA[0], ay = pB[1] - pA[1], al = Math.hypot(ax, ay);
+    var mid = [(pA[0] + pB[0]) / 2, (pA[1] + pB[1]) / 2], Rs = T.R * (pA[2] + pB[2]) / 2;
+    var nx = 0, ny = -1;
+    if (al > .5) { nx = -ay / al; ny = ax / al; if (nx * -.45 + ny * -.89 < 0) { nx = -nx; ny = -ny; } }
+    var side = Math.min(1, al / (Rs * 1.2)); /* 0 when end-on */
+    ctx.save(); ctx.globalAlpha = alpha;
+
+    /* soft floor shadow */
+    var hb = hull(oN.concat(oF)), minx = 1e9, maxx = -1e9, maxy = -1e9;
+    hb.forEach(function (p) { if (p[0] < minx) minx = p[0]; if (p[0] > maxx) maxx = p[0]; if (p[1] > maxy) maxy = p[1]; });
+    var sw = (maxx - minx) * .5, sy = maxy + 34 * unit * T.k;
+    ctx.save(); ctx.translate((minx + maxx) / 2, sy); ctx.scale(1, .12);
+    var sg = ctx.createRadialGradient(0, 0, 0, 0, 0, sw); sg.addColorStop(0, 'rgba(0,6,14,.55)'); sg.addColorStop(1, 'rgba(0,6,14,0)');
+    ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(0, 0, sw, 0, 6.2832); ctx.fill(); ctx.restore();
+
+    /* far end face, seen through the wall */
+    ctx.beginPath(); poly(oF); poly(iF, true); ctx.fillStyle = 'rgba(200,226,236,' + (.28 * side).toFixed(3) + ')'; ctx.fill();
+
+    /* bore volume (seen through the wall) and the fluid in it */
+    var ih = hull(iN.concat(iF));
+    var g = side > .02 ? ctx.createLinearGradient(mid[0] - nx * Rs, mid[1] - ny * Rs, mid[0] + nx * Rs, mid[1] + ny * Rs) : null;
+    ctx.beginPath(); poly(ih); ctx.fillStyle = 'rgba(6,24,40,' + (.38 * side).toFixed(3) + ')'; ctx.fill();
+    if (T.fluid > .002 && side > .02) {
+      var fA = sgn > 0 ? A : B, fE = add(fA, d, sgn * T.L * T.fluid);
+      var fh = hull(ring(fA, T.r * .97, d, 48).concat(ring(fE, T.r * .97, d, 48)));
+      var fg = ctx.createLinearGradient(mid[0] - nx * Rs, mid[1] - ny * Rs, mid[0] + nx * Rs, mid[1] + ny * Rs);
+      fg.addColorStop(0, 'rgba(10,92,140,.85)'); fg.addColorStop(.3, 'rgba(26,150,196,.7)'); fg.addColorStop(.62, 'rgba(70,206,226,.6)'); fg.addColorStop(.85, 'rgba(160,238,246,.62)'); fg.addColorStop(1, 'rgba(60,170,210,.75)');
+      ctx.save(); ctx.beginPath(); poly(fh); ctx.clip();
+      ctx.fillStyle = fg; ctx.fillRect(0, 0, W, H);
+      /* flow streaks */
+      ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
+      for (var l = -2; l <= 2; l++) {
+        var off = l * T.r * .3, a1 = [nx * off * pA[2], ny * off * pA[2]];
+        ctx.setLineDash([26 * unit, 54 * unit]); ctx.lineDashOffset = -(clock * (70 - Math.abs(l) * 14) * unit) * sgn;
+        ctx.beginPath(); ctx.moveTo(pA[0] + a1[0], pA[1] + a1[1]); ctx.lineTo(pB[0] + a1[0], pB[1] + a1[1]);
+        ctx.strokeStyle = 'rgba(220,252,255,' + (l === 0 ? .26 : .14) + ')'; ctx.lineWidth = (l === 0 ? 2.2 : 1.4) * unit; ctx.stroke();
+      }
+      ctx.setLineDash([]);
+      /* bubbles: real 3D points inside the bore, faster at the centre */
+      var a0 = Math.abs(d[1]) < .9 ? [0, 1, 0] : [1, 0, 0], u = norm(cross(d, a0)), w = cross(d, u);
+      bubbles.forEach(function (b) {
+        if (b.t > T.fluid) return;
+        var along = add(fA, d, sgn * T.L * b.t), rr = b.rr * T.r * .9;
+        var p = proj(add(add(along, u, Math.cos(b.a) * rr), w, Math.sin(b.a) * rr)), rad = b.sz * unit * T.k;
+        ctx.beginPath(); ctx.arc(p[0], p[1], rad, 0, 6.2832); ctx.fillStyle = 'rgba(235,252,255,.16)'; ctx.fill();
+        ctx.lineWidth = .9 * unit; ctx.strokeStyle = 'rgba(240,253,255,.75)'; ctx.stroke();
+        ctx.beginPath(); ctx.arc(p[0] - rad * .35, p[1] - rad * .35, rad * .32, 0, 6.2832); ctx.fillStyle = 'rgba(255,255,255,.95)'; ctx.fill();
+      });
+      ctx.restore();
+      /* meniscus where the fluid ends */
+      if (T.fluid < .995) { ctx.beginPath(); poly(ring(fE, T.r * .97, d, 48)); ctx.fillStyle = 'rgba(170,240,248,.55)'; ctx.fill(); }
+    }
+    /* bore wall lines through the silicone */
+    ctx.beginPath(); poly(ih); ctx.strokeStyle = 'rgba(214,240,248,' + (.32 * side).toFixed(3) + ')'; ctx.lineWidth = 1.2 * unit; ctx.stroke();
+
+    /* outer wall: translucent, brighter at the edges, with a sheen on the lit side */
+    if (side > .02) {
+      g.addColorStop(0, 'rgba(176,210,224,.58)'); g.addColorStop(.1, 'rgba(204,230,240,.34)'); g.addColorStop(.45, 'rgba(196,226,238,.1)');
+      g.addColorStop(.7, 'rgba(222,242,248,.2)'); g.addColorStop(.86, 'rgba(255,255,255,.5)'); g.addColorStop(.93, 'rgba(240,250,253,.32)'); g.addColorStop(1, 'rgba(232,247,252,.72)');
+      ctx.beginPath(); poly(hb); ctx.fillStyle = g; ctx.fill();
+      ctx.strokeStyle = 'rgba(236,250,255,.55)'; ctx.lineWidth = 1.2 * unit; ctx.stroke();
+      /* specular line along the tube */
+      var o1 = .64 * Rs, inset = .06;
+      ctx.save(); ctx.globalAlpha = alpha * side; ctx.lineCap = 'round'; ctx.shadowColor = 'rgba(255,255,255,.9)'; ctx.shadowBlur = 8 * unit * dpr;
+      ctx.beginPath(); ctx.moveTo(pA[0] + ax * inset + nx * o1, pA[1] + ay * inset + ny * o1); ctx.lineTo(pB[0] - ax * inset + nx * o1, pB[1] - ay * inset + ny * o1);
+      ctx.strokeStyle = 'rgba(255,255,255,.8)'; ctx.lineWidth = Math.max(1.5, Rs * .06); ctx.stroke(); ctx.restore();
+      /* travelling glint */
+      var gp = (clock * .18) % 1.6 - .3;
+      if (gp > 0 && gp < 1) {
+        var gx = pA[0] + ax * gp + nx * o1, gy = pA[1] + ay * gp + ny * o1, gr = ctx.createRadialGradient(gx, gy, 0, gx, gy, Rs * .9);
+        gr.addColorStop(0, 'rgba(255,255,255,' + (.35 * side).toFixed(3) + ')'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.save(); ctx.beginPath(); poly(hb); ctx.clip(); ctx.fillStyle = gr; ctx.fillRect(gx - Rs, gy - Rs, Rs * 2, Rs * 2); ctx.restore();
+      }
+    }
+
+    /* near end: the cut face of the wall, and a look down the bore */
+    var nc = proj(near), fc = proj(far);
+    ctx.save(); ctx.beginPath(); poly(iN); ctx.clip();
+    var deep = ctx.createRadialGradient(fc[0], fc[1], T.r * fc[2] * .9, nc[0], nc[1], T.r * nc[2] * 1.02);
+    if (T.fluid > .99) { deep.addColorStop(0, 'rgba(18,120,170,.95)'); deep.addColorStop(1, 'rgba(110,220,238,.9)'); }
+    else { deep.addColorStop(0, '#04111d'); deep.addColorStop(.55, '#0d2c45'); deep.addColorStop(1, '#3f7590'); }
+    ctx.fillStyle = deep; ctx.fillRect(0, 0, W, H);
+    if (T.fluid <= .99) {
+      ctx.beginPath(); poly(iF);
+      var lt = ctx.createRadialGradient(fc[0], fc[1], 0, fc[0], fc[1], T.r * fc[2]);
+      lt.addColorStop(0, 'rgba(46,104,140,.95)'); lt.addColorStop(1, 'rgba(22,62,92,.95)');
+      ctx.fillStyle = lt; ctx.fill();
+      ctx.strokeStyle = 'rgba(170,215,232,.35)'; ctx.lineWidth = 1 * unit; ctx.stroke();
+    }
+    ctx.restore();
+    var bx = [1e9, -1e9, 1e9, -1e9]; oN.forEach(function (p) { bx[0] = Math.min(bx[0], p[0]); bx[1] = Math.max(bx[1], p[0]); bx[2] = Math.min(bx[2], p[1]); bx[3] = Math.max(bx[3], p[1]); });
+    var cg = ctx.createLinearGradient(bx[0], bx[2], bx[1], bx[3]);
+    cg.addColorStop(0, 'rgba(252,254,255,.97)'); cg.addColorStop(.45, 'rgba(214,234,241,.93)'); cg.addColorStop(1, 'rgba(150,188,204,.92)');
+    ctx.beginPath(); poly(oN); poly(iN, true); ctx.fillStyle = cg; ctx.fill('evenodd');
+    ctx.beginPath(); poly(oN); ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 1.4 * unit; ctx.stroke();
+    ctx.beginPath(); poly(iN); ctx.strokeStyle = 'rgba(96,150,174,.9)'; ctx.lineWidth = 1.3 * unit; ctx.stroke();
+
+    /* surfaces highlighted */
+    if (T.glow > .01) {
+      ctx.save(); ctx.globalAlpha = alpha * T.glow; ctx.shadowBlur = 20 * unit * dpr;
+      ctx.shadowColor = 'rgba(34,193,196,1)'; ctx.beginPath(); poly(iN); ctx.strokeStyle = '#5fe3e6'; ctx.lineWidth = 5 * unit; ctx.stroke();
+      ctx.shadowColor = 'rgba(224,197,143,1)'; ctx.beginPath(); poly(ring(near, T.R * 1.06, d, N)); ctx.strokeStyle = '#e0c58f'; ctx.lineWidth = 3 * unit; ctx.stroke();
+      ctx.restore();
+    }
+    ctx.restore();
+    return { iN: iN, oN: ring(near, T.R * 1.06, d, N) };
+  }
+
+  function label(pt, dx, dy, len, col, l1, l2, a) {
+    var x1 = pt[0] + dx, y1 = pt[1] + dy, x2 = x1 + len;
+    if (x2 < 6) x2 = 6; if (x2 > W - 6) x2 = W - 6;
+    ctx.save(); ctx.globalAlpha = a;
+    ctx.strokeStyle = col; ctx.lineWidth = 1.4 * unit;
+    ctx.beginPath(); ctx.moveTo(pt[0], pt[1]); ctx.lineTo(x1, y1); ctx.lineTo(x2, y1); ctx.stroke();
+    ctx.fillStyle = col; ctx.beginPath(); ctx.arc(pt[0], pt[1], 4.5 * unit, 0, 6.2832); ctx.fill();
+    var left = len < 0, tx = left ? x2 : x1 + 6 * unit;
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.font = '600 ' + Math.round(19 * unit) + 'px ' + font; ctx.fillStyle = col === '#e0c58f' ? '#e0c58f' : '#fff';
+    ctx.fillText(l1, tx, y1 - 8 * unit);
+    ctx.font = '400 ' + Math.round(17 * unit) + 'px ' + font; ctx.fillStyle = 'rgba(232,245,247,.82)';
+    ctx.fillText(l2, tx, y1 + 22 * unit);
+    ctx.restore();
+  }
+
+  function frame() {
+    if (!W) return;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    var idle = still() ? 0 : 1;
+    var yaw = cur.yaw + idle * .05 * Math.sin(clock * .45), pitch = cur.pitch + idle * .035 * Math.sin(clock * .33 + 1);
+    var d = norm([Math.cos(pitch) * Math.cos(yaw), Math.sin(pitch), Math.cos(pitch) * Math.sin(yaw)]);
+    var bob = idle * 5 * Math.sin(clock * .7);
+    var k = cur.sc * Math.min(1, .2 * H / (MAIN.R * cur.sc * unit)), c = [cur.ox, cur.oy + bob, 0];
+    var tubes = [{ c: c, d: d, R: MAIN.R * k, r: MAIN.r * k, L: MAIN.L * k, fluid: fluid, glow: cur.glow, alpha: 1, k: k, main: true }];
+    if (cur.small > .005) {
+      var tip = add(c, d, MAIN.L * k / 2), gap = 26 * k;
+      SMALL.forEach(function (s, i) {
+        var e = Math.max(0, Math.min(1, cur.small * 1.6 - i * .3)), ee = e * e * (3 - 2 * e);
+        tip = add(tip, d, gap + s.L * k / 2);
+        var start = add(c, d, MAIN.L * k * .2);
+        tubes.push({ c: [start[0] + (tip[0] - start[0]) * ee, start[1] + (tip[1] - start[1]) * ee, start[2] + (tip[2] - start[2]) * ee], d: d, R: s.R * k, r: s.r * k, L: s.L * k, fluid: fluid, glow: 0, alpha: ee, k: k });
+        tip = add(tip, d, s.L * k / 2);
+      });
+    }
+    tubes.sort(function (a, b) { return a.c[2] - b.c[2]; });
+    var info = null;
+    tubes.forEach(function (t) { if (t.alpha > .01) { var r = drawTube(t); if (t.main) info = r; } });
+    if (cur.lab > .01 && info) {
+      var best = info.iN[0], bo = info.oN[0];
+      info.iN.forEach(function (p) { if (p[0] - p[1] > best[0] - best[1]) best = p; });
+      info.oN.forEach(function (p) { if (p[1] - p[0] > bo[1] - bo[0]) bo = p; });
+      label(best, 70 * unit, -70 * unit, 150 * unit, '#5fe3e6', 'Ultra-smooth', 'inner surface', cur.lab);
+      label(bo, -60 * unit, 70 * unit, -150 * unit, '#e0c58f', 'Clean outer', 'surface', cur.lab);
+    }
+  }
+  function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function tick(now) {
+    if (!running) return;
+    var dt = Math.min(.05, (now - (last || now)) / 1000); last = now; clock += dt;
+    var p = still() ? 1 : Math.min(1, (now - t0) / DUR), e = ease(p);
+    KEYS.forEach(function (k) { cur[k] = from[k] + (to[k] - from[k]) * e; });
+    /* fluid pours in once the tube has turned */
+    var fs = dt / 1.5; if (fluid < fluidTo && p > .45) fluid = Math.min(fluidTo, fluid + fs); else if (fluid > fluidTo) fluid = Math.max(fluidTo, fluid - dt / .5);
+    if (still()) fluid = fluidTo;
+    bubbles.forEach(function (b) { b.t += dt * b.v * (1.15 - b.rr * b.rr * .8); if (b.t > 1) b.t -= 1; });
+    frame();
+    if (still() && p >= 1) { running = false; return; }
+    raf = requestAnimationFrame(tick);
+  }
+  function go(step) {
+    var target = STEPS[step] || STEPS[1];
+    KEYS.forEach(function (k) { from[k] = cur[k]; });
+    to = target; t0 = performance.now(); fluidTo = target.fluid;
+    if (still()) { KEYS.forEach(function (k) { cur[k] = to[k]; }); fluid = fluidTo; frame(); }
+    kick();
+  }
+  function kick() { if (inView && !document.hidden && !running) { running = true; last = 0; raf = requestAnimationFrame(tick); } }
+  function size() {
+    var r = stage.getBoundingClientRect(); W = r.width; H = r.height; if (!W || !H) return;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    unit = Math.min(W / 800, H / 600) * 1.25;
+    frame();
+  }
+  new MutationObserver(function () { go(+stage.getAttribute('data-step')); }).observe(stage, { attributes: true, attributeFilter: ['data-step'] });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { inView = en[0].isIntersecting; if (inView) kick(); else { running = false; cancelAnimationFrame(raf); } }).observe(stage);
+  else inView = true;
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) kick(); });
+  new MutationObserver(function () { kick(); frame(); }).observe(html, { attributes: true, attributeFilter: ['data-motion'] });
+  if ('ResizeObserver' in window) new ResizeObserver(size).observe(stage); else window.addEventListener('resize', size);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(frame);
+  size();
+  go(+stage.getAttribute('data-step') || 1);
+})();

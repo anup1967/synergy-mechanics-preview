@@ -761,7 +761,7 @@ const tubeInterlude = () => {
   return `<section class="s2-interlude" aria-label="SynSil tubing, step by step">
   <div class="tube" data-tube>
     <div class="wrap tube-grid">
-      <div class="tube-stage" data-tube-stage data-step="1">${tubeStage()}<ul class="tube-tags" aria-hidden="true"><li data-on="5">Sizes #15 to #88</li><li data-on="5">10 m &amp; 30 m packs</li></ul></div>
+      <div class="tube-stage" data-tube-stage data-step="1"><canvas class="tube-3d" role="img" aria-label="A silicone tube turns end-on to show its bore and surfaces, fills with fluid, then is shown beside smaller sizes"></canvas>${tubeStage()}<ul class="tube-tags" aria-hidden="true"><li data-on="5">Sizes #15 to #88</li><li data-on="5">10 m &amp; 30 m packs</li></ul></div>
       <ol class="tube-steps">${tubeSteps(tub)}</ol>
     </div>
   </div>
@@ -1050,29 +1050,53 @@ add('/about/', layout({
   current: '/about/',
   body: `
 <section class="page-head photo-head">${bgImg('/images/team/about-head.webp')}<div class="wrap"><h1>${esc(ab.title)}</h1><p class="lead">${esc(ab.lead)}</p></div></section>
+<section class="ab-facts" aria-label="Company at a glance"><div class="wrap"><ul class="ab-facts-list">
+  <li><strong>${esc(String(site.founded))}</strong><span>Founded</span></li>
+  <li><strong>ISO 9001:2015</strong><span>Certified management system</span></li>
+  <li><strong>GMP</strong><span>Certificate of compliance for our factory</span></li>
+  <li><strong>ISO Class 7</strong><span>Cleanroom plant in Dombivli</span></li>
+</ul></div></section>
 ${storySplit(st['who-we-are'], false, photoFig(st['who-we-are'].photo, 'split-media', '(max-width: 900px) 92vw, 560px'))}
 ${storySplit(st['what-we-make'], true, frameFig(st['what-we-make'].photo, 'split-media', '(max-width: 900px) 92vw, 560px'))}
+<section class="section ab-plant" aria-labelledby="plant-h"><div class="wrap ab-plant-grid">
+  <div class="ab-plant-copy" data-reveal>
+    <p class="kicker">Inside our plant</p>
+    <h2 id="plant-h">Made, inspected and packed by one team</h2>
+    <p>Every SynSil™ length is made, checked and packed in our cleanroom plant in Dombivli, by people who work in cleanroom clothing throughout.</p>
+    <ol class="ab-steps">
+      <li><span>01</span><div><h3>Extrusion and curing</h3><p>Extruded and infrared-cured on an automated, PLC-controlled line.</p></div></li>
+      <li><span>02</span><div><h3>Inspection</h3><p>Tubing is checked on a lit inspection table.</p></div></li>
+      <li><span>03</span><div><h3>Cleanroom packing</h3><p>Packed in the cleanroom, with every batch traceable.</p></div></li>
+    </ol>
+  </div>
+  <figure class="ab-plant-ph ab-plant-ph-1" data-reveal><img ${imgAttrs('/images/team/team-10-inspection-light-table.webp', '(max-width: 900px) 46vw, 300px')} alt="Team member in cleanroom clothing checking a coil of silicone tubing on a lit inspection table" loading="lazy" decoding="async"><figcaption>Inspection on a lit table.</figcaption></figure>
+  <figure class="ab-plant-ph ab-plant-ph-2" data-reveal><img ${imgAttrs('/images/team/team-12-team-discussion.webp', '(max-width: 900px) 46vw, 300px')} alt="Two team members in cleanroom clothing talking beside the production line" loading="lazy" decoding="async"><figcaption>On the production floor.</figcaption></figure>
+</div></section>
 <div class="story-duo">${storyBand(st.cleanroom)}${storyBand(st.quality)}</div>
-<section class="section story story-inclusion" id="inclusion" aria-labelledby="inclusion-h"><div class="wrap"><div class="inc-card" data-reveal><p class="kicker">${esc(st.inclusion.kicker)}</p><h2 id="inclusion-h">${esc(st.inclusion.heading)}</h2><p>${esc(st.inclusion.text)}</p><div class="actions"><a class="btn" href="${st.inclusion.link.href}">${esc(st.inclusion.link.label)} <span aria-hidden="true">→</span></a></div></div></div></section>
-<section class="section values" aria-labelledby="values-h"><div class="wrap">
+<section class="section story story-inclusion" id="inclusion" aria-labelledby="inclusion-h"><div class="wrap"><div class="inc-band" data-reveal>
+  <div class="inc-band-copy"><p class="kicker">${esc(st.inclusion.kicker)}</p><h2 id="inclusion-h">${esc(st.inclusion.heading)}</h2><p>${esc(st.inclusion.text)}</p></div>
+  <a class="btn" href="${st.inclusion.link.href}">${esc(st.inclusion.link.label)} <span aria-hidden="true">→</span></a>
+</div></div></section>
+<section class="section ab-values-sec" aria-labelledby="values-h"><div class="wrap">
   <div class="sec-head"><p class="kicker">What guides us</p><h2 id="values-h">Mission, vision and values</h2></div>
-  <ul class="value-cards">${ab.values.map((v) => `<li data-reveal><h3 class="card-title">${esc(v.heading)}</h3><p>${esc(v.text)}</p></li>`).join('')}</ul>
+  <ul class="ab-values">${ab.values.map((v, i) => `<li data-reveal style="--i:${i}"><span class="ab-v-n" aria-hidden="true">0${i + 1}</span><h3>${esc(v.heading)}</h3><p>${esc(v.text)}</p></li>`).join('')}</ul>
 </div></section>
-<section class="section company-facts" aria-labelledby="company-h"><div class="wrap">
-  <div class="sec-head"><p class="kicker">Company details</p><h2 id="company-h">${esc(site.legalName.text)}</h2></div>
-  <dl class="cf-list">
-    <div><dt>Founded</dt><dd>${esc(String(site.founded))}</dd></div>
-    <div><dt>Directors</dt><dd>${site.directors.map(esc).join('<br>')}</dd></div>
-    <div><dt>Certifications</dt><dd><a href="/quality-support/#certifications">ISO 9001:2015 and GMP</a></dd></div>
-  </dl>
-</div></section>
-<section class="section where" aria-labelledby="where-h"><div class="wrap">
-  <div class="sec-head"><p class="kicker">Where we work</p><h2 id="where-h">Office in Thane, factory in Dombivli</h2></div>
-  <ul class="value-cards value-cards-2">
-    <li><h3 class="card-title">${esc(site.contact.head.name)}</h3><p>${site.contact.head.lines.map(esc).join(', ')}.</p></li>
-    <li><h3 class="card-title">${esc(site.contact.factory.name)}</h3><p>${site.contact.factory.lines.map(esc).join(', ')}.</p></li>
-  </ul>
-  <p><a class="text-link" href="/contact/">See contact details <span aria-hidden="true">→</span></a></p>
+<section class="section ab-company" aria-labelledby="company-h"><div class="wrap ab-company-grid">
+  <div class="ab-company-facts" data-reveal>
+    <p class="kicker">Company details</p><h2 id="company-h">${esc(site.legalName.text)}</h2>
+    <dl class="ab-dl">
+      <div><dt>Founded</dt><dd>${esc(String(site.founded))}</dd></div>
+      <div><dt>Directors</dt><dd>${site.directors.map(esc).join('<br>')}</dd></div>
+      <div><dt>Certifications</dt><dd><a href="/quality-support/#certifications">ISO 9001:2015 and GMP</a></dd></div>
+    </dl>
+  </div>
+  <div class="ab-company-where" data-reveal>
+    <p class="kicker">Where we work</p><h2 id="where-h">Office in Thane, factory in Dombivli</h2>
+    <ul class="ab-locs">
+      ${[site.contact.head, site.contact.factory].map((l) => `<li><span class="ab-pin" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></svg></span><div><h3>${esc(l.name)}</h3><p>${l.lines.map(esc).join(', ')}.</p></div></li>`).join('')}
+    </ul>
+    <p><a class="text-link" href="/contact/">See contact details <span aria-hidden="true">→</span></a></p>
+  </div>
 </div></section>
 ${pendingBlock((st['who-we-are'].items || []).concat([site.legalName]))}
 ${cta(home.cta)}`
