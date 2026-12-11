@@ -1710,7 +1710,7 @@ var smRank = (function () {
   go(+stage.getAttribute('data-step') || 1);
 })();
 
-/* Customer logo slider: continuous auto-scroll (paused on hover/focus), drag or swipe sideways, arrow buttons */
+/* Customer logo slider: continuous auto-scroll (paused on mouse hover / keyboard focus), drag or swipe sideways, arrows at both ends */
 (function () {
   var root = document.querySelector('[data-logo-slider]');
   if (!root) return;
@@ -1720,18 +1720,26 @@ var smRank = (function () {
   root.classList.add('is-live');
   var html = document.documentElement, red = window.matchMedia('(prefers-reduced-motion: reduce)');
   var still = function () { return red.matches || html.getAttribute('data-motion') === 'paused'; };
-  var x = 0, half = 0, step = 0, speed = 32, hover = false, focus = false, drag = null, glide = null, last = 0, raf = 0, inView = true;
+  var x = 0, period = 0, step = 0, speed = 32, hover = false, focus = false, drag = null, glide = null, last = 0, raf = 0, inView = true, lastW = 0;
+  var dpr = window.devicePixelRatio || 1;
   function measure() {
-    half = track.scrollWidth / 2;
-    var li = track.querySelector('li'); var gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap) || 16;
-    step = li ? li.getBoundingClientRect().width + gap : 200;
+    var items = track.children, n = items.length / 2;
+    // one loop = distance from the first logo to its first copy (includes the gap, so the wrap is seamless)
+    period = n >= 1 && items[n] ? items[n].offsetLeft - items[0].offsetLeft : track.scrollWidth / 2;
+    step = items[1] ? items[1].offsetLeft - items[0].offsetLeft : 200;
+    speed = window.innerWidth <= 600 ? 26 : 32;
+    dpr = window.devicePixelRatio || 1;
+    // arrows sit on the strip's own left and right ends (the strip runs edge to edge)
+    var rr = root.getBoundingClientRect(), vr = view.getBoundingClientRect(), cw = html.clientWidth || window.innerWidth;
+    if (prev) prev.style.left = (Math.max(0, vr.left) - rr.left) + 'px';
+    if (next) next.style.right = (rr.right - Math.min(cw, vr.right)) + 'px';
   }
-  function wrap() { if (!half) return; while (x <= -half) x += half; while (x > 0) x -= half; }
-  function paint() { track.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)'; }
+  function wrap() { if (!period) return; while (x <= -period) x += period; while (x > 0) x -= period; }
+  function paint() { track.style.transform = 'translate3d(' + (Math.round(x * dpr) / dpr) + 'px,0,0)'; }
   function tick(now) {
     var dt = Math.min(.05, (now - (last || now)) / 1000); last = now;
     if (glide) {
-      var t = Math.min(1, (now - glide.t0) / 450), e = 1 - Math.pow(1 - t, 3);
+      var t = Math.min(1, (now - glide.t0) / glide.d), e = 1 - Math.pow(1 - t, 3);
       x = glide.from + (glide.to - glide.from) * e; if (t >= 1) glide = null;
     } else if (!drag && !hover && !focus && !still()) {
       x -= speed * dt;
@@ -1740,38 +1748,47 @@ var smRank = (function () {
     raf = inView && !document.hidden ? requestAnimationFrame(tick) : 0;
   }
   function run() { if (!raf && inView && !document.hidden) { last = 0; raf = requestAnimationFrame(tick); } }
-  function go(dir) { measure(); var from = x; if (glide) from = x; glide = { from: from, to: from - dir * step, t0: performance.now() }; run(); }
+  function go(dir) { var from = x, to = glide ? glide.to : x; glide = { from: from, to: to - dir * step, t0: performance.now(), d: 450 }; run(); }
   if (prev) prev.addEventListener('click', function () { go(-1); });
   if (next) next.addEventListener('click', function () { go(1); });
-  view.addEventListener('mouseenter', function () { hover = true; });
-  view.addEventListener('mouseleave', function () { hover = false; });
-  root.addEventListener('focusin', function () { focus = true; });
+  // pause on a real mouse hover only: touch screens fire hover events on tap and never clear them
+  root.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hover = true; });
+  root.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hover = false; });
+  // pause for keyboard focus only (a tapped arrow keeps focus on phones, which must not stop the strip)
+  root.addEventListener('focusin', function (e) { var t = e.target; try { focus = t.matches(':focus-visible'); } catch (err) { focus = false; } });
   root.addEventListener('focusout', function () { focus = false; });
   view.addEventListener('pointerdown', function (e) {
-    if (e.button !== 0) return;
-    drag = { id: e.pointerId, sx: e.clientX, sy: e.clientY, x0: x, moved: false, lx: e.clientX, lt: performance.now(), v: 0 };
-    glide = null;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    drag = { id: e.pointerId, sx: e.clientX, sy: e.clientY, x0: x, moved: false, pts: [[e.clientX, performance.now()]] };
+    if (glide) { glide = null; }
   });
   view.addEventListener('pointermove', function (e) {
     if (!drag || e.pointerId !== drag.id) return;
     var dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
     if (!drag.moved) {
       if (Math.abs(dx) < 6 || Math.abs(dx) < Math.abs(dy)) { if (Math.abs(dy) > 10) drag = null; return; }
-      drag.moved = true; view.classList.add('is-drag'); try { view.setPointerCapture(e.pointerId); } catch (err) {}
+      drag.moved = true; drag.sx = e.clientX; drag.x0 = x; view.classList.add('is-drag'); try { view.setPointerCapture(e.pointerId); } catch (err) {}
+      dx = 0;
     }
-    var now = performance.now(); drag.v = (e.clientX - drag.lx) / Math.max(1, now - drag.lt); drag.lx = e.clientX; drag.lt = now;
-    x = drag.x0 + dx; wrap(); paint();
+    if (e.cancelable) e.preventDefault();
+    var now = performance.now(); drag.pts.push([e.clientX, now]); while (drag.pts.length > 2 && now - drag.pts[0][1] > 100) drag.pts.shift();
+    x = drag.x0 + dx; wrap(); drag.x0 += x - (drag.x0 + dx); paint();
   });
   function end(e) {
     if (!drag || (e && e.pointerId !== drag.id)) return;
-    var moved = drag.moved, v = drag.v; drag = null; view.classList.remove('is-drag');
-    if (moved && Math.abs(v) > .25) { glide = { from: x, to: x + v * 260, t0: performance.now() }; }
+    var moved = drag.moved, p = drag.pts, v = 0;
+    if (p.length > 1) { var a = p[0], b = p[p.length - 1], dt = b[1] - a[1]; if (dt > 0 && performance.now() - b[1] < 80) v = (b[0] - a[0]) / dt; }
+    drag = null; view.classList.remove('is-drag');
+    v = Math.max(-2.5, Math.min(2.5, v));
+    if (moved && Math.abs(v) > .2) glide = { from: x, to: x + v * 320, t0: performance.now(), d: 700 };
     run();
   }
   view.addEventListener('pointerup', end); view.addEventListener('pointercancel', end); view.addEventListener('lostpointercapture', end);
-  view.addEventListener('click', function (e) { if (view.classList.contains('was-drag')) { e.preventDefault(); } }, true);
+  view.addEventListener('dragstart', function (e) { e.preventDefault(); });
   if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { inView = en[0].isIntersecting; if (inView) run(); }).observe(root);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) run(); });
-  window.addEventListener('resize', function () { measure(); wrap(); paint(); });
-  measure(); paint(); run();
+  // phones fire resize when the address bar shows or hides; only re-measure when the width really changes
+  window.addEventListener('resize', function () { var w = window.innerWidth; if (w === lastW) return; lastW = w; measure(); wrap(); paint(); });
+  window.addEventListener('load', function () { measure(); wrap(); paint(); });
+  lastW = window.innerWidth; measure(); paint(); run();
 })();
