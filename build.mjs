@@ -151,8 +151,7 @@ ${PREVIEW ? '<div class="preview-bar">Preview build. Dashed items are waiting fo
   <div class="wrap header-row">
     <a class="brand" href="/" aria-label="Synergy Mechanics home">${logoSvg()}</a>
     <div class="hsearch" data-search>
-      <div class="htools"><a class="htool" href="tel:${site.contact.phones[0].tel}" aria-label="Call ${esc(site.contact.phones[0].label)}" title="Call ${esc(site.contact.phones[0].label)}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></a><a class="htool" href="mailto:${site.contact.email}" aria-label="Email ${esc(site.contact.email)}" title="${esc(site.contact.email)}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6.5 9 6.5 9-6.5"/></svg></a><a class="htool htool-li" href="${site.social.linkedin}" target="_blank" rel="noopener noreferrer" aria-label="Synergy Mechanics on LinkedIn (opens in a new tab)" title="LinkedIn">${liIcon}</a></div>
-      <a class="hsearch-toggle" href="/search/" aria-label="Search the site" aria-expanded="false" aria-controls="hsearch-panel" data-search-toggle><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>
+      <a class="hsearch-toggle hsearch-bar" href="/search/" aria-label="Search the site" aria-expanded="false" aria-controls="hsearch-panel" data-search-toggle><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span class="hsb-text hsb-long" aria-hidden="true">Search products</span><span class="hsb-text hsb-short" aria-hidden="true">Search</span></a>
       <form class="hsearch-panel" id="hsearch-panel" role="search" action="/search/" method="get" hidden>
         <label class="sr-only" for="hsearch-q">Search products and pages</label>
         <input id="hsearch-q" name="q" type="search" placeholder="Search products and pages" autocomplete="off" data-search-q>
@@ -198,7 +197,10 @@ ${body}
       <div>
         <h2>Get in touch</h2>
         <address>
-          ${site.contact.head.lines.map(esc).join('<br>')}
+          <span class="f-addr-k">Registered office</span><br>${site.contact.head.lines.map(esc).join('<br>')}
+        </address>
+        <address class="f-addr2">
+          <span class="f-addr-k">Factory</span><br>${site.contact.factory.lines.map(esc).join('<br>')}
         </address>
         <ul style="margin-top:.75rem">
           ${site.contact.phones.map((p) => `<li>${phoneLink(p)}</li>`).join('')}
@@ -208,7 +210,7 @@ ${body}
       </div>
     </div>
     <div class="footer-base">
-      <span>&copy; ${year} ${esc(site.legalName.text)}. All rights reserved.</span>
+      <span>&copy; ${year} ${esc(site.legalName.text)}. All rights reserved.<span class="f-ids"> CIN: ${esc(site.cin)} · GSTIN: ${esc(site.gstin)}</span></span>
       <ul>
         <li><a href="/privacy/">Privacy policy</a></li>
         <li><a href="/terms/">Terms and conditions</a></li>
@@ -389,9 +391,10 @@ const guideBlock = () => `<div class="guide" data-guide hidden aria-labelledby="
       <p class="guide-foot"><button type="button" class="guide-link" data-guide-restart>Start again</button><a class="guide-link" href="/contact/">Talk to our team</a></p></div>
     <script type="application/json" data-guide-data>${JSON.stringify({ questions: guide.questions.map((q) => q.id), weights: guide.weights, why: guide.why, extra: guide.extra || {} }).replace(/</g, '\\u003c')}</script>
   </div>`;
+const synComply = (cls = '') => `<div class="syn-comply ${cls}"><span class="sc-badge"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>SynSil™ made in our ISO Class 7 cleanroom</span><p class="sc-line"><b>Compliance:</b> USP Class VI | FDA 21 CFR 177.2600 | Phthalate-free | Nitrosamine-free | BSE/TSE-free</p></div>`;
 const productFinder = () => { const f = home.finder; return `<section class="finder section" id="products" aria-labelledby="finder-h">
   <div class="wrap">
-    <div class="why-head" data-reveal><p class="kicker">${esc(f.kicker)}</p><h2 id="finder-h">${esc(f.heading)}</h2><p class="lead">${esc(f.text)}</p></div>
+    <div class="why-head" data-reveal><p class="kicker">${esc(f.kicker)}</p><h2 id="finder-h">${esc(f.heading)}</h2><p class="lead">${esc(f.text)}</p>${synComply('sc-home')}</div>
     ${guideBlock()}
     <div class="finder-tools" data-finder-tools hidden>
       <label class="sr-only" for="finder-q">Search products</label>
@@ -410,7 +413,8 @@ const clientLogo = (c) => { for (const ext of ['svg', 'png', 'webp', 'jpg']) if 
 const trustedSection = () => { const t = home.trusted; const list = t.names.map((c) => ({ name: c.name, src: clientLogo(c) }));
   return `<section class="trusted section" aria-labelledby="trusted-h"><div class="wrap"><div class="sec-head"><p class="kicker">Our customers</p><h2 id="trusted-h">${esc(t.heading)}</h2></div>
   ${(() => { const tile = (c, dup) => { const d = c.src && c.src.endsWith('.png') ? pngSize(join(ROOT, 'public', c.src)) : null; return `<li class="${c.src ? 'has-logo' : 'logo-text'}"${dup ? ' aria-hidden="true"' : ''}>${c.src ? `<img src="${ver(c.src)}" alt="${dup ? '' : esc(c.name)}"${d ? ` width="${d[0]}" height="${d[1]}" style="--lh:${Math.round(Math.min(56, Math.max(30, 44 * Math.pow(2.2 / (d[0] / d[1]), 0.4))))}px"` : ''} loading="lazy" decoding="async">` : `<span>${esc(c.name)}</span>`}</li>`; };
-    return `<div class="logo-marquee"><ul class="logos logos-track" aria-label="Our customers">${list.map((c) => tile(c, false)).join('')}${list.map((c) => tile(c, true)).join('')}</ul></div>`; })()}</div></section>`; };
+    const arrow = (dir) => `<button type="button" class="ls-arrow ls-${dir} js-only" data-ls-${dir} aria-label="${dir === 'prev' ? 'Previous' : 'Next'} customer logos"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="${dir === 'prev' ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'}"/></svg></button>`;
+    return `<div class="logo-slider" data-logo-slider>${arrow('prev')}<div class="logo-marquee"><ul class="logos logos-track" aria-label="Our customers">${list.map((c) => tile(c, false)).join('')}${list.map((c) => tile(c, true)).join('')}</ul></div>${arrow('next')}</div>`; })()}</div></section>`; };
 function pngSize(f) { const b = readFileSync(f); return [b.readUInt32BE(16), b.readUInt32BE(20)]; }
 const missionVision = () => `<div class="mv"><article><h3>${esc(home.mission.title)}</h3><p>${esc(home.mission.text)}</p></article><article><h3>${esc(home.vision.title)}</h3><p>${esc(home.vision.text)}</p></article></div>`;
 
@@ -750,7 +754,7 @@ const synsilChapter = () => {
     <header class="s2-ch-head" data-reveal>
       <p class="s2-letter" aria-hidden="true">A</p>
       <div><p class="s2-kicker">Section A · ${esc(synsilSec.kicker)}</p><h2 id="${synsilSec.id}-h">${esc(synsilSec.name)}<span class="s2-h-sub">Precision silicone solutions</span></h2></div>
-      <div class="s2-ch-intro"><p class="s2-lead-dark">${esc(synsilSec.short)}</p>${paras(synsilSec.about)}</div>
+      <div class="s2-ch-intro"><p class="s2-lead-dark">${esc(synsilSec.short)}</p>${paras(synsilSec.about)}${synComply('sc-sol')}</div>
     </header>
   </div>
   <div class="wrap">
@@ -789,7 +793,7 @@ const saniChapter = () => `<section class="s2-ch s2-sani" id="section-b" aria-la
     <header class="s2-ch-head" data-reveal>
       <p class="s2-letter" aria-hidden="true">B</p>
       <div><p class="s2-kicker">Section B · ${esc(sections[1].kicker)}</p><h2 id="section-b-h">${esc(sani.name)}<span class="s2-h-sub">Single-use bioprocessing technologies</span></h2></div>
-      <div class="s2-ch-intro"><p class="s2-partner"><span class="s2-partner-k">Partner range</span>Made by SaniSure, USA. Distributed and supported in India by Synergy Mechanics.</p><p class="s2-lead-dark">${esc(sections[1].short)}</p>${paras(sani.about)}<div class="actions"><a class="btn" href="/solutions/sanisure-usa/">See the SaniSure range</a>${extLink(sani.website, 'btn btn-ghost')}</div></div>
+      <div class="s2-ch-intro"><p class="s2-partner"><span class="s2-partner-k">Partner range</span><span class="s2-partner-t">Made by SaniSure, USA. Distributed and supported in India by Synergy Mechanics.</span></p><p class="s2-lead-dark">${esc(sections[1].short)}</p>${paras(sani.about)}<div class="actions"><a class="btn" href="/solutions/sanisure-usa/">See the SaniSure range</a>${extLink(sani.website, 'btn btn-ghost')}</div></div>
     </header>
     ${flowDiagram()}
     <ul class="s2-sani-grid">${saniItems.map((c) => `<li class="s2-mini"><a class="pframe" href="${c.url}" tabindex="-1" aria-hidden="true">${s2Img(c.image, '', '(max-width: 600px) 46vw, 300px')}</a><div class="s2-mini-body"><h3><a href="${c.url}">${esc(c.menu)}</a></h3><p>${esc(c.lead)}</p><div class="s2-actions"><a class="s2-enq nojs-only" href="/contact/?product=${esc(c.enq)}">Enquire</a>${enqBtn(c.enq, 's2-enq')}</div></div></li>`).join('')}</ul>
@@ -857,8 +861,8 @@ const enquireSection = () => `<section class="s2-enquire on-dark" id="enquire" a
       <dl class="s2-contact">
         <div><dt>Email</dt><dd><a href="mailto:${site.contact.email}">${esc(site.contact.email)}</a></dd></div>
         <div><dt>Phone</dt><dd>${site.contact.phones.map(phoneLink).join('<br>')}</dd></div>
-        <div><dt>${esc(site.contact.head.name)}</dt><dd><a href="${s2Map(site.contact.head.lines)}" rel="noopener">${site.contact.head.lines.map(esc).join(', ')}</a></dd></div>
-        <div><dt>${esc(site.contact.factory.name)}</dt><dd><a href="${s2Map(site.contact.factory.lines)}" rel="noopener">${site.contact.factory.lines.map(esc).join(', ')}</a></dd></div>
+        <div><dt>${esc(site.contact.head.short)}</dt><dd>${site.contact.head.lines.map(esc).join(', ')}</dd></div>
+        <div><dt>${esc(site.contact.factory.short)}</dt><dd>${site.contact.factory.lines.map(esc).join(', ')}</dd></div>
       </dl>
     </div>
     <div class="s2-enq-form">${enquiryForm({ cls: 'form-dark' })}</div>
@@ -1033,6 +1037,7 @@ for (const p of products) {
       <div>
         <h1>${esc(p.title).replace(/(\S+-\S+)/g, '<span class="nb">$1</span>')}</h1>
         <p class="lead">${esc(p.lead)}</p>
+        ${p.slug === 'synsil-silicone-tubing' ? synComply('sc-prod') : ''}
         <div class="actions"><a class="btn" href="/contact/?product=${p.slug}">Ask about this product</a>${enqBtn(p.slug, 'enq-ghost')}<a class="btn btn-ghost" href="/contact/?product=${p.slug}&amp;topic=documents">Request documents</a></div>
       </div>
       ${productPhoto(p)}
@@ -1102,17 +1107,22 @@ ${storySplit(st['what-we-make'], true, frameFig(st['what-we-make'].photo, 'split
   <div class="ab-company-facts" data-reveal>
     <p class="kicker">Company details</p><h2 id="company-h">${esc(site.legalName.text)}</h2>
     <dl class="ab-dl">
-      <div><dt>Founded</dt><dd>${esc(String(site.founded))}</dd></div>
+      <div><dt>Legal name</dt><dd>${esc(site.legalName.text)}</dd></div>
+      <div><dt>CIN</dt><dd class="ab-id">${esc(site.cin)}</dd></div>
+      <div><dt>GSTIN</dt><dd class="ab-id">${esc(site.gstin)}</dd></div>
+      <div><dt>Registered office</dt><dd>${site.contact.head.lines.map(esc).join(', ')}</dd></div>
+      <div><dt>Factory</dt><dd>${site.contact.factory.lines.map(esc).join(', ')}</dd></div>
       <div><dt>Directors</dt><dd>${site.directors.map(esc).join('<br>')}</dd></div>
+      <div><dt>Founded</dt><dd>${esc(String(site.founded))}</dd></div>
       <div><dt>Certifications</dt><dd><a href="/quality-support/#certifications">ISO 9001:2015 and GMP</a></dd></div>
     </dl>
   </div>
   <div class="ab-company-where" data-reveal>
     <p class="kicker">Where we work</p><h2 id="where-h">Office in Thane, factory in Dombivli</h2>
     <ul class="ab-locs">
-      ${[site.contact.head, site.contact.factory].map((l) => `<li><span class="ab-pin" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></svg></span><div><h3>${esc(l.name)}</h3><p>${l.lines.map(esc).join(', ')}.</p></div></li>`).join('')}
+      ${[site.contact.head, site.contact.factory].map((l) => `<li><span class="ab-pin" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></svg></span><div><h3>${esc(l.name)}</h3><p>${l.lines.map(esc).join(', ')}.</p><p class="ab-map-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(l.lines.join(', '))}" target="_blank" rel="noopener">Open in Google Maps<span class="sr-only"> (${esc(l.short)}, opens in a new tab)</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=${encodeURIComponent(l.lines.join(', '))}" target="_blank" rel="noopener">Get directions<span class="sr-only"> to the ${esc(l.short.toLowerCase())} (opens in a new tab)</span></a></p></div><div class="ab-map"><iframe title="Map: ${esc(l.short)}" src="https://maps.google.com/maps?q=${encodeURIComponent(l.lines.join(', '))}&amp;output=embed" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></li>`).join('')}
     </ul>
-    <p><a class="text-link" href="/contact/">See contact details <span aria-hidden="true">→</span></a></p>
+    <p><a class="text-link" href="/contact/">Send an enquiry <span aria-hidden="true">→</span></a></p>
   </div>
 </div></section>
 ${pendingBlock((st['who-we-are'].items || []).concat([site.legalName]))}
@@ -1256,12 +1266,8 @@ ${enquiryForm()}
       <p>Valid for 30 days. Freight and packaging extra. <a href="/terms/#quotations">Quotation terms</a></p>
       <h2>${esc(site.contact.head.name)}</h2>
       <address>${site.contact.head.lines.map(esc).join('<br>')}</address>
-      <p><a href="${mapQ(site.contact.head.lines)}" rel="noopener">Open head office in Google Maps</a></p>
-      ${mapEmbed(site.contact.head.name, site.contact.head.lines)}
       <h2>${esc(site.contact.factory.name)}</h2>
       <address>${site.contact.factory.lines.map(esc).join('<br>')}</address>
-      <p><a href="${mapQ(site.contact.factory.lines)}" rel="noopener">Open factory in Google Maps</a></p>
-      ${mapEmbed(site.contact.factory.name, site.contact.factory.lines)}
     </aside>
   </div>
 </section>`
@@ -1397,13 +1403,13 @@ function withTm(html) {
         const name = t ? t[1].toLowerCase() : '';
         if (name === 'script' || name === 'style') skip = !chunk.startsWith('</');
         if (name === 'title' || name === 'textarea' || name === 'option') plain = !chunk.startsWith('</');
-        return chunk.replace(ATTR, (m, k, v) => `${k}="${v.replace(TM, '$1™').replace(REG, 'SaniSure®')}"`);
+        return chunk.replace(ATTR, (m, k, v) => `${k}="${v.replace(TM, '$1™').replace(REG, 'SaniSure®').replace(/synergy mechanics/gi, 'SYNERGY Mechanics')}"`);
       }
       if (skip) return chunk;
-      const t2 = chunk.replace(TM, '$1™').replace(REG, 'SaniSure®');
-      const SMN = '<span class="sm-syn">Synergy</span> Mechanics';
+      const t2 = chunk.replace(TM, '$1™').replace(REG, 'SaniSure®').replace(/synergy mechanics/gi, 'SYNERGY Mechanics');
+      const SMN = '<span class="sm-syn">SYNERGY</span> Mechanics';
       return plain ? t2 : t2
-        .replace(/Synergy Mechanics™?( Private Limited| Pvt\.? Ltd\.?)?/g, (m, legal) => legal ? `<span class="sm-name sm-legal"><span class="sm-nw">${SMN}</span>${legal}</span>` : `<span class="sm-name">${SMN}</span>`)
+        .replace(/SYNERGY Mechanics™?( Private Limited| Pvt\.? Ltd\.?)?/g, (m, legal) => legal ? `<span class="sm-name sm-legal"><span class="sm-nw">${SMN}</span>${legal}</span>` : `<span class="sm-name">${SMN}</span>`)
         .replace(/SynSil™/g, '<span class="ss">SynSil™</span>')
         .replace(/SaniSure®/g, '<span class="sn">SaniSure®</span>');
     })

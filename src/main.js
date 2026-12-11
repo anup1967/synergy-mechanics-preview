@@ -1709,3 +1709,69 @@ var smRank = (function () {
   size();
   go(+stage.getAttribute('data-step') || 1);
 })();
+
+/* Customer logo slider: continuous auto-scroll (paused on hover/focus), drag or swipe sideways, arrow buttons */
+(function () {
+  var root = document.querySelector('[data-logo-slider]');
+  if (!root) return;
+  var view = root.querySelector('.logo-marquee'), track = root.querySelector('.logos-track');
+  var prev = root.querySelector('[data-ls-prev]'), next = root.querySelector('[data-ls-next]');
+  if (!view || !track) return;
+  root.classList.add('is-live');
+  var html = document.documentElement, red = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var still = function () { return red.matches || html.getAttribute('data-motion') === 'paused'; };
+  var x = 0, half = 0, step = 0, speed = 32, hover = false, focus = false, drag = null, glide = null, last = 0, raf = 0, inView = true;
+  function measure() {
+    half = track.scrollWidth / 2;
+    var li = track.querySelector('li'); var gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap) || 16;
+    step = li ? li.getBoundingClientRect().width + gap : 200;
+  }
+  function wrap() { if (!half) return; while (x <= -half) x += half; while (x > 0) x -= half; }
+  function paint() { track.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)'; }
+  function tick(now) {
+    var dt = Math.min(.05, (now - (last || now)) / 1000); last = now;
+    if (glide) {
+      var t = Math.min(1, (now - glide.t0) / 450), e = 1 - Math.pow(1 - t, 3);
+      x = glide.from + (glide.to - glide.from) * e; if (t >= 1) glide = null;
+    } else if (!drag && !hover && !focus && !still()) {
+      x -= speed * dt;
+    }
+    wrap(); paint();
+    raf = inView && !document.hidden ? requestAnimationFrame(tick) : 0;
+  }
+  function run() { if (!raf && inView && !document.hidden) { last = 0; raf = requestAnimationFrame(tick); } }
+  function go(dir) { measure(); var from = x; if (glide) from = x; glide = { from: from, to: from - dir * step, t0: performance.now() }; run(); }
+  if (prev) prev.addEventListener('click', function () { go(-1); });
+  if (next) next.addEventListener('click', function () { go(1); });
+  view.addEventListener('mouseenter', function () { hover = true; });
+  view.addEventListener('mouseleave', function () { hover = false; });
+  root.addEventListener('focusin', function () { focus = true; });
+  root.addEventListener('focusout', function () { focus = false; });
+  view.addEventListener('pointerdown', function (e) {
+    if (e.button !== 0) return;
+    drag = { id: e.pointerId, sx: e.clientX, sy: e.clientY, x0: x, moved: false, lx: e.clientX, lt: performance.now(), v: 0 };
+    glide = null;
+  });
+  view.addEventListener('pointermove', function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
+    if (!drag.moved) {
+      if (Math.abs(dx) < 6 || Math.abs(dx) < Math.abs(dy)) { if (Math.abs(dy) > 10) drag = null; return; }
+      drag.moved = true; view.classList.add('is-drag'); try { view.setPointerCapture(e.pointerId); } catch (err) {}
+    }
+    var now = performance.now(); drag.v = (e.clientX - drag.lx) / Math.max(1, now - drag.lt); drag.lx = e.clientX; drag.lt = now;
+    x = drag.x0 + dx; wrap(); paint();
+  });
+  function end(e) {
+    if (!drag || (e && e.pointerId !== drag.id)) return;
+    var moved = drag.moved, v = drag.v; drag = null; view.classList.remove('is-drag');
+    if (moved && Math.abs(v) > .25) { glide = { from: x, to: x + v * 260, t0: performance.now() }; }
+    run();
+  }
+  view.addEventListener('pointerup', end); view.addEventListener('pointercancel', end); view.addEventListener('lostpointercapture', end);
+  view.addEventListener('click', function (e) { if (view.classList.contains('was-drag')) { e.preventDefault(); } }, true);
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { inView = en[0].isIntersecting; if (inView) run(); }).observe(root);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) run(); });
+  window.addEventListener('resize', function () { measure(); wrap(); paint(); });
+  measure(); paint(); run();
+})();

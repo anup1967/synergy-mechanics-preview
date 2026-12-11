@@ -134,8 +134,11 @@ export async function onRequestPost({ request, env }) {
     }
   }
 
-  if (!env.RESEND_API_KEY || !env.CONTACT_TO || !env.CONTACT_FROM) {
-    console.error('contact: missing RESEND_API_KEY, CONTACT_TO or CONTACT_FROM');
+  /* every enquiry goes to office@synergymechanics.com unless CONTACT_TO is set */
+  const CONTACT_TO = env.CONTACT_TO || 'office@synergymechanics.com';
+  const CONTACT_FROM = env.CONTACT_FROM || 'SYNERGY Mechanics Website <website@synergymechanics.com>';
+  if (!env.RESEND_API_KEY) {
+    console.error('contact: missing RESEND_API_KEY');
     return reply(503, false, 'Enquiries cannot be sent from the website right now.');
   }
 
@@ -173,8 +176,8 @@ export async function onRequestPost({ request, env }) {
       method: 'POST',
       headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        from: env.CONTACT_FROM,
-        to: env.CONTACT_TO.split(',').map((s) => s.trim()).filter(Boolean),
+        from: CONTACT_FROM,
+        to: CONTACT_TO.split(',').map((s) => s.trim()).filter(Boolean),
         reply_to: data.email,
         subject: `${brochure ? 'Brochure request' : data.products.length > 1 ? `Website enquiry: ${data.products.length} products` : `Website enquiry: ${interestLabel}`} (${data.name})`.slice(0, 200),
         text: lines.join('\n'),

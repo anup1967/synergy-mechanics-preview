@@ -142,7 +142,7 @@
   },
   "why": {
     "synsil-silicone-tubing": {
-      "default": "Platinum-cured silicone, 3 to 25 mm inside diameter, in 10 m or 30 m packs or cut to length. Reusable across batches."
+      "default": "Platinum-cured silicone, 3 to 25 mm inside diameter, in 10 m standard packs or cut to length. Reusable across batches."
     },
     "synsil-hoses": {
       "default": "Platinum-cured silicone hose in three types, PRH, WRH and WFH, from 0.25 to 2.5 in, for pressure, steam and vacuum."
@@ -154,7 +154,7 @@
       "default": "Hose assemblies with medical-grade 316L stainless steel fittings, crimped grease-free in our cleanroom, and custom molded silicone products."
     },
     "sanisure-tubing": {
-      "default": "SaniSure® tubing in platinum-cured silicone, TPE, FEP, Kynar and PFA, with custom sizes and lot traceability."
+      "default": "SaniSure® tubing in platinum-cured silicone, TPE, FEP, Kynar PVDF and PFA, with custom sizes and lot traceability."
     },
     "sanisure-mixed4sure": {
       "default": "A single-use mixing platform in ready-to-use bottles and carboys for small volumes."

@@ -44,18 +44,21 @@
       }
     ],
     "head": {
-      "name": "Head office",
+      "name": "Registered office and head office",
+      "short": "Head office",
       "lines": [
         "2nd Floor, Magnolia, Eden Woods Complex",
         "Gladys Alwares Road",
-        "Thane (West), Maharashtra 400610"
+        "Thane (W), Maharashtra – 400610, India"
       ]
     },
     "factory": {
       "name": "Factory",
+      "short": "Factory",
       "lines": [
         "W-95 & 96, Phase II, MIDC",
-        "Dombivli (East), Thane, Maharashtra 421203"
+        "Dombivli (E), Thane – 421203",
+        "Maharashtra, India"
       ]
     }
   },
@@ -69,10 +72,12 @@
     "email": "geeta@synergymechanics.com"
   },
   "directors": [
-    "Geeta Manoj Shetye",
-    "Vinod Chandrakant Devarbhavi"
+    "Vinod Chandrakant Devarbhavi",
+    "Geeta Manoj Shetye"
   ],
   "social": {
     "linkedin": "https://www.linkedin.com/company/synergy-mechanics-private-limited/"
-  }
+  },
+  "cin": "U29253MH2009PTC195700",
+  "gstin": "27AANCS4868A1Z3"
 }
