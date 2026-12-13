@@ -60,10 +60,21 @@ function toBase64(buffer) {
 }
 
 export async function onRequestPost({ request, env }) {
-  let form;
+    let form;
   try {
-    form = await request.formData();
-  } catch {
+    const ct = request.headers.get("content-type") || "";
+    if (ct.includes("application/json")) {
+      const data = await request.json();
+      form = new FormData();
+      for (const [k, v] of Object.entries(data || {}))
+        (Array.isArray(v) ? v : [v]).forEach((x) => {
+          if (x !== null && x !== undefined && typeof x !== "object") form.append(k, String(x));
+        });
+    } else {
+      form = await request.formData();
+    }
+  } catch (e) {
+    console.error("Parse failed", request.headers.get("content-type"), String(e));
     return json({ ok: false, error: "Invalid submission." }, 400);
   }
 
