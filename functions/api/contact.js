@@ -109,8 +109,10 @@ export async function onRequestPost({ request, env }) {
 
   const text = rows.map(([k, v]) => `${k}: ${v}`).join("\n") + `\n\nMessage:\n${d.message}\n`;
 
-  if (!env.RESEND_API_KEY)
-  return json({ ok: false, error: "RESEND_API_KEY is not set on this Worker." }, 500);
+    if (!env.RESEND_API_KEY)
+    return json({ ok: false, error: "RESEND_API_KEY is not set on this Worker." }, 500);
+
+  const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
     body: JSON.stringify({
