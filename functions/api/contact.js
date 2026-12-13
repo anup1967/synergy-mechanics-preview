@@ -1,10 +1,8 @@
 // Cloudflare Pages Function: POST /api/contact
 // Receives the site's JSON enquiry and emails it to the office through Resend.
 // Secrets: RESEND_API_KEY (required). Optional: TO_EMAIL, FROM_EMAIL, TURNSTILE_SECRET.
-
 const MAX_FILE = 10 * 1024 * 1024;
 const OK_TYPES = ["image/jpeg", "image/png", "image/webp"];
-
 const LABELS = {
   custom: "Custom order",
   "synsil-silicone-tubing": "SynSil silicone tubing",
@@ -20,7 +18,6 @@ const LABELS = {
   "sanisure-rc40": "RC-40",
   other: "Something else",
 };
-
 const esc = (s) =>
   String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const oneLine = (s, n = 120) => String(s).replace(/[\r\n]+/g, " ").slice(0, n);
@@ -108,11 +105,10 @@ export async function onRequestPost({ request, env }) {
     `<p style="color:#888;font-size:12px">Reply to this email to answer the sender directly.</p></div>`;
 
   const text = rows.map(([k, v]) => `${k}: ${v}`).join("\n") + `\n\nMessage:\n${d.message}\n`;
-
-    if (!env.RESEND_API_KEY)
+  if (!env.RESEND_API_KEY)
     return json({ ok: false, error: "RESEND_API_KEY is not set on this Worker." }, 500);
 
-  const res = await fetch("https://api.resend.com/emails", {
+  const res = await fetch("https://resend.com", {
     method: "POST",
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
     body: JSON.stringify({
@@ -126,12 +122,9 @@ export async function onRequestPost({ request, env }) {
     }),
   });
 
-    if (!res.ok) {
+  if (!res.ok) {
     const detail = await res.text();
     console.error("Resend error", res.status, detail);
     return json({ ok: false, error: "Resend " + res.status + ": " + detail.slice(0, 200) }, 502);
   }
   return json({ ok: true });
-}
-
-export const onRequest = () => json({ ok: false, error: "Method not allowed." }, 405);
