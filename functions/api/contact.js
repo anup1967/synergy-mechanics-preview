@@ -109,7 +109,8 @@ export async function onRequestPost({ request, env }) {
 
   const text = rows.map(([k, v]) => `${k}: ${v}`).join("\n") + `\n\nMessage:\n${d.message}\n`;
 
-  const res = await fetch("https://api.resend.com/emails", {
+  if (!env.RESEND_API_KEY)
+  return json({ ok: false, error: "RESEND_API_KEY is not set on this Worker." }, 500);
     method: "POST",
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
     body: JSON.stringify({
@@ -123,9 +124,10 @@ export async function onRequestPost({ request, env }) {
     }),
   });
 
-  if (!res.ok) {
-    console.error("Resend error", res.status, await res.text());
-    return json({ ok: false, error: "We could not send your enquiry. Please email office@synergymechanics.com." }, 502);
+    if (!res.ok) {
+    const detail = await res.text();
+    console.error("Resend error", res.status, detail);
+    return json({ ok: false, error: "Resend " + res.status + ": " + detail.slice(0, 200) }, 502);
   }
   return json({ ok: true });
 }
