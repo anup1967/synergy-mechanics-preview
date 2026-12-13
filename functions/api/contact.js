@@ -1,3 +1,4 @@
+import { makeToken } from "../../lib/token.js";
 // Cloudflare Pages Function: POST /api/contact
 // Receives the site's JSON enquiry and emails it to the office through Resend.
 // Secrets: RESEND_API_KEY (required). Optional: TO_EMAIL, FROM_EMAIL, TURNSTILE_SECRET.
@@ -127,7 +128,12 @@ export async function onRequestPost({ request, env }) {
     console.error("Resend error", res.status, detail);
     return json({ ok: false, error: "Resend " + res.status + ": " + detail.slice(0, 200) }, 502);
   }
-  return json({ ok: true });
+    const out = { ok: true };
+  if (b.brochure === true && env.DOWNLOAD_SECRET) {
+    const path = "/private-downloads/synergy-brochure.pdf";
+    out.downloadUrl = `${path}?t=${await makeToken(env.DOWNLOAD_SECRET, path)}`;
+  }
+  return json(out);
 }
 
 export const onRequest = () => json({ ok: false, error: "Method not allowed." }, 405);
