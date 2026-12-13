@@ -16,14 +16,14 @@ const NAMES = {
   company: ["company", "organisation", "organization"],
   email: ["email"],
   phone: ["phone", "telephone", "mobile"],
-  category: ["category", "product_category", "productCategory"],
+ category: ["interest", "category", "product_category", "productCategory"],
   application: ["application"],
   fluid: ["fluid", "material", "fluid_or_material", "fluidMaterial"],
   quantity: ["quantity", "qty"],
   message: ["message", "details", "requirement"],
   file: ["drawing", "file", "attachment"],
   products: ["products", "products[]", "product", "enquiry_products", "items"],
-  honeypot: ["website", "url", "hp", "_gotcha", "botcheck", "company_website"],
+  honeypot: ["hp_field", "website", "url", "hp", "_gotcha", "botcheck", "company_website"],
 };
 
 const pick = (form, keys) => {
