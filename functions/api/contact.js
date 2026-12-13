@@ -108,7 +108,7 @@ export async function onRequestPost({ request, env }) {
   if (!env.RESEND_API_KEY)
     return json({ ok: false, error: "RESEND_API_KEY is not set on this Worker." }, 500);
 
-  const res = await fetch("https://resend.com", {
+  const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
     body: JSON.stringify({
@@ -128,3 +128,6 @@ export async function onRequestPost({ request, env }) {
     return json({ ok: false, error: "Resend " + res.status + ": " + detail.slice(0, 200) }, 502);
   }
   return json({ ok: true });
+}
+
+export const onRequest = () => json({ ok: false, error: "Method not allowed." }, 405);
