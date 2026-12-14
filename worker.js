@@ -32,7 +32,7 @@ export default {
       const out = new Response(res.body, res);
       out.headers.set("Cache-Control", "private, no-store");
       out.headers.set("X-Robots-Tag", "noindex");
-      out.headers.set("Content-Disposition", 'attachment; filename="SynSil_Product_Brochure.pdf"');
+      out.headers.set("Content-Disposition", 'attachment; filename="Synergy-Brochure.pdf"');
       return out;
     }
 
