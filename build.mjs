@@ -134,6 +134,8 @@ ${robots}
 <link rel="manifest" href="/site.webmanifest">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0e2740">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/Inter-Medium.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="/fonts/Lora-Variable.woff" as="font" type="font/woff" crossorigin>
