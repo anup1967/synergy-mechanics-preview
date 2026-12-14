@@ -114,7 +114,7 @@ export async function onRequestPost({ request, env }) {
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
     body: JSON.stringify({
       from: `SYNERGY Mechanics Website <${env.FROM_EMAIL || "enquiries@synergymechanics.com"}>`,
-      to: [env.TO_EMAIL || "enquiry@synergymechanics.com"]
+      to: [env.TO_EMAIL || "enquiry@synergymechanics.com"],
       reply_to: d.email,
       subject: oneLine(`Website enquiry: ${d.name}${d.company ? " (" + d.company + ")" : ""}`),
       html,
