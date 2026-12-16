@@ -129,8 +129,13 @@ export async function onRequestPost({ request, env }) {
     return json({ ok: false, error: "Resend " + res.status + ": " + detail.slice(0, 200) }, 502);
   }
     const out = { ok: true };
-  if (b.brochure === true && env.DOWNLOAD_SECRET) {
-    const path = "/private-downloads/synergy-brochure.pdf";
+  const path = "/private-downloads/synergy-brochure.pdf";
+  // only hand out a link when the brochure file is actually on the site
+  let brochureOnSite = false;
+  if (b.brochure === true && env.DOWNLOAD_SECRET && env.ASSETS) {
+    try { const r = await env.ASSETS.fetch(new Request(new URL(path, request.url))); brochureOnSite = r.ok && (r.headers.get("content-type") || "").includes("pdf"); } catch (e) {}
+  }
+  if (brochureOnSite) {
     out.downloadUrl = `${path}?t=${await makeToken(env.DOWNLOAD_SECRET, path)}`;
   }
   return json(out);
