@@ -206,7 +206,7 @@ ${body}
         </address>
         <ul style="margin-top:.75rem">
           ${site.contact.phones.map((p) => `<li>${phoneLink(p)}</li>`).join('')}
-          <li><a href="mailto:${site.contact.email}">${esc(site.contact.email)}</a></li>
+          <li><a href="mailto:${site.contact.email}">${esc(site.contact.email).replace("@", "@<wbr>")}</a></li>
           <li>${liLink('Follow us on LinkedIn')}</li>
         </ul>
       </div>
@@ -861,7 +861,7 @@ const enquireSection = () => `<section class="s2-enquire on-dark" id="enquire" a
       <h2 id="enquire-h">${esc(home.cta.heading)}</h2>
       <p class="s2-lead">${esc(home.cta.text)}</p>
       <dl class="s2-contact">
-        <div><dt>Email</dt><dd><a href="mailto:${site.contact.email}">${esc(site.contact.email)}</a></dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:${site.contact.email}">${esc(site.contact.email).replace("@", "@<wbr>")}</a></dd></div>
         <div><dt>Phone</dt><dd>${site.contact.phones.map(phoneLink).join('<br>')}</dd></div>
         <div><dt>${esc(site.contact.head.short)}</dt><dd>${site.contact.head.lines.map(esc).join(', ')}</dd></div>
         <div><dt>${esc(site.contact.factory.short)}</dt><dd>${site.contact.factory.lines.map(esc).join(', ')}</dd></div>
@@ -1259,7 +1259,7 @@ ${enquiryForm()}
     </div>
     <aside class="details" aria-label="Contact details">
       <h2>Email</h2>
-      <p><a href="mailto:${site.contact.email}">${esc(site.contact.email)}</a></p>
+      <p><a href="mailto:${site.contact.email}">${esc(site.contact.email).replace("@", "@<wbr>")}</a></p>
       <h2>Phone</h2>
       <p>${site.contact.phones.map(phoneLink).join('<br>')}</p>
       <h2>LinkedIn</h2>
@@ -1356,7 +1356,7 @@ add('/search/', layout({
 
 // Legal pages (content/pages.json: privacy and terms; facts from the company's requirements, Dec 2026)
 const pc = site.privacyContact;
-const legalSection = (sec) => `<section class="legal-sec"${sec.id ? ` id="${sec.id}"` : ''}><h2>${esc(sec.heading)}</h2>${(sec.paragraphs || []).map((x) => `<p>${esc(x)}</p>`).join('')}${sec.list ? `<${sec.ordered ? 'ol' : 'ul'}>${sec.list.map((x) => `<li>${esc(x)}</li>`).join('')}</${sec.ordered ? 'ol' : 'ul'}>` : ''}${(sec.after || []).map((x) => `<p>${esc(x)}</p>`).join('')}${sec.contact ? `<address class="legal-contact"><strong>${esc(pc.name)}</strong>, ${esc(pc.role)}<br>${esc(site.legalName.text)}<br>${site.contact.head.lines.map(esc).join('<br>')}<br>Email: <a href="mailto:${pc.email}">${esc(pc.email)}</a></address>` : ''}${sec.email ? `<p><a href="mailto:${site.contact.email}">${esc(site.contact.email)}</a></p>` : ''}</section>`;
+const legalSection = (sec) => `<section class="legal-sec"${sec.id ? ` id="${sec.id}"` : ''}><h2>${esc(sec.heading)}</h2>${(sec.paragraphs || []).map((x) => `<p>${esc(x)}</p>`).join('')}${sec.list ? `<${sec.ordered ? 'ol' : 'ul'}>${sec.list.map((x) => `<li>${esc(x)}</li>`).join('')}</${sec.ordered ? 'ol' : 'ul'}>` : ''}${(sec.after || []).map((x) => `<p>${esc(x)}</p>`).join('')}${sec.contact ? `<address class="legal-contact"><strong>${esc(pc.name)}</strong>, ${esc(pc.role)}<br>${esc(site.legalName.text)}<br>${site.contact.head.lines.map(esc).join('<br>')}<br>Email: <a href="mailto:${pc.email}">${esc(pc.email)}</a></address>` : ''}${sec.email ? `<p><a href="mailto:${site.contact.email}">${esc(site.contact.email).replace("@", "@<wbr>")}</a></p>` : ''}</section>`;
 for (const key of ['privacy', 'terms']) {
   const l = pages[key];
   const other = key === 'privacy' ? { href: '/terms/', label: 'Terms and conditions' } : { href: '/privacy/', label: 'Privacy policy' };
